@@ -1,0 +1,46 @@
+
+ await call('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
+ const browser=(await send('Browser.getVersion',{})).product;
+ const device=hostGPU.gpu.auxAttributes?.glRenderer;
+ assert.match(device??'',/Metal Renderer.*Apple/i);
+ const rows=[],imgs={};
+ const shot=async(name,clip)=>{
+  const d=await call('Page.captureScreenshot',{format:'png',...(clip?{clip}:{})});
+  const png=Buffer.from(d.data,'base64');assert(png.length>30000,'blank '+name);
+  fs.writeFileSync(path.join(dir,name+'.png'),png);
+  imgs[name]={sha:crypto.createHash('sha256').update(png).digest('hex'),bytes:png.length};
+ };
+ const anchors=[['hero-initial','realHeroAt(0)'],['hero','realHeroAt(.75)'],['hero-moving','realHeroAt(2.15)'],
+                ['overpass-approach','bridgeQAFrame(14.5)'],['overpass-center','bridgeQAFrame(15.45)'],['intersection','bridgeQAFrame(5.25,"intersection")'],
+                ['wall','bridgeQAFrame(5.25,"wall")'],['tunnel','bridgeQAFrame(5.25,"tunnel")']];
+ const ranked=(a,p)=>a.slice().sort((x,y)=>x-y)[Math.round((a.length-1)*p)];
+ for(const [width,height] of [[1366,900],[390,844]]){
+  await call('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:false});
+  if(tag==='baseline'){
+   await go(name);
+   await wait('document.querySelector("#view3d")?.classList.contains("road-ready") && !!globalThis.dopplerGL');
+   await shot(tag+'-'+width+'-original-entry');
+  }
+  await go('qa-art-'+tag+'.html');
+  await wait('document.querySelector("#view3d")?.classList.contains("road-ready")&&typeof realHeroAt==="function"&&typeof bridgeQAInit==="function"&&typeof bridgeQAProof==="function"');
+  const init=await js('bridgeQAInit(0,60)');
+  assert.equal(init.XI,260);
+  const layout=await js(`(()=>{const rect=s=>{const b=document.querySelector(s).getBoundingClientRect();return [b.x,b.y,b.width,b.height]};return {canvas:rect('#view3d'),phone:rect('.phone'),judge:rect('.card.live'),start:document.querySelectorAll('#play').length,overflow:document.documentElement.scrollWidth-document.documentElement.clientWidth};})()`);
+  assert(layout.overflow===0&&layout.start===1);
+  for(const [key,cmd] of anchors){
+   const clip=await js(cmd);
+   const a=await js('bridgeQAProof()');assert(a.ctx&&a.calls>50&&a.tri>5e4);
+   if(key.startsWith('overpass'))assert(a.overlap===0&&a.miss>=.9);
+   await shot(tag+'-'+width+'-'+key,clip);
+   let pace;
+   if(['hero','overpass-center','tunnel'].includes(key)){
+    const render=key==='hero'?'realHeroAt(.65+i*.015)':key==='tunnel'?'bridgeQAFrame(5.25+i*.015,"tunnel")':'bridgeQAFrame(15.35+i*.015)';
+    const xs=await js('(async()=>{const out=[];let last=null;for(let i=0;i<34;i++){const ts=await new Promise(requestAnimationFrame),t=performance.now();'+render+';if(i>=7)out.push([performance.now()-t,ts-last]);last=ts;}return out;})()');
+    pace={cpu:ranked(xs.map(x=>x[0]),.5),cpu90:ranked(xs.map(x=>x[0]),.9),raf:ranked(xs.map(x=>x[1]),.5),raf90:ranked(xs.map(x=>x[1]),.9),samples:xs};
+   }
+   rows.push({width,height,key,init,clip,layout,camera:a.cam,bridge:a.bridge,terrain:a.terrain,clearance:a.miss,overlaps:a.overlap,drawCalls:a.calls,triangles:a.tri,pace});
+   console.log(JSON.stringify({width,key,calls:a.calls,triangles:a.tri,clearance:a.miss,cpu:pace?.cpu,cpu90:pace?.cpu90,raf:pace?.raf,raf90:pace?.raf90}));
+  }
+ }
+ assert.equal(exceptions.length,0,exceptions.join(';'));
+ fs.writeFileSync(path.join(dir,'art-proof-'+tag+'.json'),JSON.stringify({source:expected,tag,browser,device,rows,imgs,exceptions},null,2));

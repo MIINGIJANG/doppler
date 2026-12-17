@@ -1,0 +1,23 @@
+{
+  "hostGPU": {
+    "2d_canvas": "enabled",
+    "direct_rendering_display_compositor": "disabled_off_ok",
+    "gpu_compositing": "enabled",
+    "multiple_raster_threads": "enabled_on",
+    "opengl": "enabled_on",
+    "rasterization": "enabled",
+    "skia_graphite": "enabled_on",
+    "trees_in_viz": "disabled_off",
+    "video_decode": "enabled",
+    "video_encode": "enabled",
+    "webgl": "enabled",
+    "webgpu": "enabled",
+    "webnn": "disabled_off"
+  },
+  "metrics": [],
+  "saves": {},
+  "drive": "{\"clock\":\"0:00 / 0:20\",\"play\":\"일시정지\",\"gl\":true}",
+  "paused": "이어서",
+  "reset": "대기",
+  "exceptions": []
+}

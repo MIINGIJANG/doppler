@@ -1,0 +1,189 @@
+{
+  "chrome": "Chrome/159.0.8154.107",
+  "visits": [
+    {
+      "width": 1366,
+      "height": 900,
+      "before": {
+        "footer": true,
+        "oldNote": true,
+        "total": 2087,
+        "over": 0,
+        "visibleWarning": "실차 미검증 · 주행 판단에 사용하지 마세요.",
+        "warnRect": {
+          "x": 1050.484375,
+          "y": 643.953125,
+          "w": 268.515625,
+          "h": 24.5,
+          "b": 668.453125
+        },
+        "title": "시뮬레이션 환경 설정",
+        "source": false,
+        "focus": "BODY",
+        "url": null,
+        "speed": "60",
+        "controls": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "audio": 1914.5
+      },
+      "after": {
+        "footer": false,
+        "oldNote": false,
+        "total": 2059,
+        "over": 0,
+        "visibleWarning": "실차 미검증 · 주행 판단에 사용하지 마세요.",
+        "warnRect": {
+          "x": 1050.484375,
+          "y": 643.953125,
+          "w": 268.515625,
+          "h": 24.5,
+          "b": 668.453125
+        },
+        "title": "시뮬레이션 환경 설정",
+        "source": true,
+        "open": false,
+        "sourceHeight": 44,
+        "sourceText": "출처·라이선스",
+        "allContent": "\n        출처·라이선스\n        \n          구급차 차체 형상 참고 모델 생성 · Tripo H2.5 / 표면 재구성 · Blender\n          차내 합성 소음 레벨 참고: CAVEMOVE (Nikolaos Stefanakis 외) · 평균값을 합성 설정에 반영 · CC BY 4.0\n        \n      ",
+        "focus": "BODY",
+        "url": null,
+        "speed": "60",
+        "controls": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "anchored": "anaH",
+        "audio": 1966.5
+      }
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "before": {
+        "footer": true,
+        "oldNote": true,
+        "total": 3465,
+        "over": 0,
+        "visibleWarning": "실차 미검증 · 주행 판단에 사용하지 마세요.",
+        "warnRect": {
+          "x": 204,
+          "y": 1122.9375,
+          "w": 143,
+          "h": 41,
+          "b": 1163.9375
+        },
+        "title": "시뮬레이션 환경 설정",
+        "source": false,
+        "focus": "BODY",
+        "url": null,
+        "speed": "60",
+        "controls": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "audio": 3249.734375
+      },
+      "after": {
+        "footer": false,
+        "oldNote": false,
+        "total": 3370,
+        "over": 0,
+        "visibleWarning": "실차 미검증 · 주행 판단에 사용하지 마세요.",
+        "warnRect": {
+          "x": 204,
+          "y": 1122.9375,
+          "w": 143,
+          "h": 41,
+          "b": 1163.9375
+        },
+        "title": "시뮬레이션 환경 설정",
+        "source": true,
+        "open": false,
+        "sourceHeight": 44,
+        "sourceText": "출처·라이선스",
+        "allContent": "\n        출처·라이선스\n        \n          구급차 차체 형상 참고 모델 생성 · Tripo H2.5 / 표면 재구성 · Blender\n          차내 합성 소음 레벨 참고: CAVEMOVE (Nikolaos Stefanakis 외) · 평균값을 합성 설정에 반영 · CC BY 4.0\n        \n      ",
+        "focus": "BODY",
+        "url": null,
+        "speed": "60",
+        "controls": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "anchored": "anaH",
+        "audio": 3278.34375
+      }
+    },
+    {
+      "width": 320,
+      "height": 700,
+      "before": {
+        "footer": true,
+        "oldNote": true,
+        "total": 3998,
+        "over": 0,
+        "visibleWarning": "실차 미검증 · 주행 판단에 사용하지 마세요.",
+        "warnRect": {
+          "x": 32,
+          "y": 1492.234375,
+          "w": 241,
+          "h": 24.5,
+          "b": 1516.734375
+        },
+        "title": "시뮬레이션 환경 설정",
+        "source": false,
+        "focus": "BODY",
+        "url": null,
+        "speed": "60",
+        "controls": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "audio": 3760.96875
+      },
+      "after": {
+        "footer": false,
+        "oldNote": false,
+        "total": 3882,
+        "over": 0,
+        "visibleWarning": "실차 미검증 · 주행 판단에 사용하지 마세요.",
+        "warnRect": {
+          "x": 32,
+          "y": 1492.234375,
+          "w": 241,
+          "h": 24.5,
+          "b": 1516.734375
+        },
+        "title": "시뮬레이션 환경 설정",
+        "source": true,
+        "open": false,
+        "sourceHeight": 44,
+        "sourceText": "출처·라이선스",
+        "allContent": "\n        출처·라이선스\n        \n          구급차 차체 형상 참고 모델 생성 · Tripo H2.5 / 표면 재구성 · Blender\n          차내 합성 소음 레벨 참고: CAVEMOVE (Nikolaos Stefanakis 외) · 평균값을 합성 설정에 반영 · CC BY 4.0\n        \n      ",
+        "focus": "BODY",
+        "url": null,
+        "speed": "60",
+        "controls": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "anchored": "anaH",
+        "audio": 3789.578125
+      }
+    }
+  ],
+  "exceptions": []
+}

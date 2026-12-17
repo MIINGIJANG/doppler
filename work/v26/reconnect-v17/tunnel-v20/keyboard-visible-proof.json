@@ -1,0 +1,220 @@
+{
+  "browser": "Chrome/159.0.8154.107",
+  "results": [
+    {
+      "tag": "base",
+      "width": 1440,
+      "mode": "keyboard",
+      "active": "BODY",
+      "disabled": false,
+      "press": "true",
+      "button": "일시정지",
+      "panel": "0:00 / 0:17",
+      "focusVisible": false,
+      "sy": 0,
+      "controlVisible": true,
+      "focusOrigins": [
+        [
+          true,
+          0,
+          "play"
+        ]
+      ],
+      "restores": 1
+    },
+    {
+      "tag": "candidate",
+      "width": 1440,
+      "mode": "keyboard",
+      "active": "play",
+      "disabled": false,
+      "press": "true",
+      "button": "일시정지",
+      "panel": "0:00 / 0:17",
+      "focusVisible": true,
+      "sy": 0,
+      "controlVisible": true,
+      "focusOrigins": [
+        [
+          true,
+          0,
+          "play"
+        ]
+      ],
+      "restores": 2
+    },
+    {
+      "tag": "base",
+      "width": 390,
+      "mode": "keyboard",
+      "active": "BODY",
+      "disabled": false,
+      "press": "true",
+      "button": "일시정지",
+      "panel": "0:00 / 0:17",
+      "focusVisible": false,
+      "sy": 0,
+      "controlVisible": false,
+      "focusOrigins": [
+        [
+          true,
+          0,
+          "play"
+        ]
+      ],
+      "restores": 1
+    },
+    {
+      "tag": "candidate",
+      "width": 390,
+      "mode": "keyboard",
+      "active": "play",
+      "disabled": false,
+      "press": "true",
+      "button": "일시정지",
+      "panel": "0:00 / 0:17",
+      "focusVisible": true,
+      "sy": 711,
+      "controlVisible": true,
+      "focusOrigins": [
+        [
+          true,
+          0,
+          "play"
+        ]
+      ],
+      "restores": 2
+    },
+    {
+      "tag": "candidate",
+      "width": 1440,
+      "mode": "mouse",
+      "active": "BODY",
+      "disabled": false,
+      "press": "true",
+      "button": "일시정지",
+      "panel": "0:00 / 0:17",
+      "focusVisible": false,
+      "sy": 172,
+      "controlVisible": true,
+      "focusOrigins": [
+        [
+          true,
+          1,
+          "play"
+        ]
+      ],
+      "restores": 1
+    },
+    {
+      "tag": "candidate",
+      "width": 390,
+      "mode": "mouse",
+      "active": "BODY",
+      "disabled": false,
+      "press": "true",
+      "button": "일시정지",
+      "panel": "0:00 / 0:17",
+      "focusVisible": false,
+      "sy": 0,
+      "controlVisible": false,
+      "focusOrigins": [
+        [
+          true,
+          1,
+          "play"
+        ]
+      ],
+      "restores": 1
+    },
+    {
+      "tag": "candidate",
+      "width": 390,
+      "mode": "touch",
+      "active": "BODY",
+      "disabled": false,
+      "press": "true",
+      "button": "일시정지",
+      "panel": "0:00 / 0:17",
+      "focusVisible": false,
+      "sy": 0,
+      "controlVisible": false,
+      "focusOrigins": [
+        [
+          true,
+          1,
+          "play"
+        ]
+      ],
+      "restores": 1
+    },
+    {
+      "tag": "candidate",
+      "width": 390,
+      "mode": "tab",
+      "active": "rewind",
+      "disabled": false,
+      "press": "true",
+      "button": "일시정지",
+      "panel": "0:00 / 0:17",
+      "focusVisible": false,
+      "sy": 711,
+      "controlVisible": true,
+      "focusOrigins": [
+        [
+          true,
+          0,
+          "play"
+        ]
+      ],
+      "restores": 1
+    },
+    {
+      "tag": "candidate",
+      "width": 1440,
+      "mode": "other-focus",
+      "active": "rewind",
+      "disabled": false,
+      "press": "true",
+      "button": "일시정지",
+      "panel": "0:00 / 0:17",
+      "focusVisible": false,
+      "sy": 0,
+      "controlVisible": true,
+      "focusOrigins": [
+        [
+          true,
+          0,
+          "play"
+        ]
+      ],
+      "restores": 1
+    },
+    {
+      "tag": "candidate",
+      "width": 390,
+      "mode": "reset",
+      "active": "rewind",
+      "disabled": false,
+      "press": "false",
+      "button": "시작",
+      "panel": "대기",
+      "focusVisible": false,
+      "sy": 690,
+      "controlVisible": true,
+      "focusOrigins": [
+        [
+          true,
+          0,
+          "play"
+        ]
+      ],
+      "restores": 1
+    }
+  ],
+  "exceptions": [],
+  "exact": {
+    "base": "38017910fafb39ad266193018f32928d96cb15665a14e9e173fe2409fa813e8e",
+    "candidate": "42b575746c383d70744b9853302ca8c27e24412d75d8cb1edeff30660695f869"
+  }
+}

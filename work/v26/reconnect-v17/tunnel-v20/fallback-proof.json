@@ -1,0 +1,43 @@
+{
+  "smoke": {
+    "before": {
+      "vw": 390,
+      "scroll": 390,
+      "road": [
+        358,
+        514.828125
+      ],
+      "phone": 569.109375,
+      "controls": 1,
+      "link": 44,
+      "state": "대기",
+      "gl": false,
+      "tunnel": "true",
+      "active": "0:00 / 0:20",
+      "keyboardFocus": "play",
+      "pauseAndReset": true
+    },
+    "after": {
+      "vw": 390,
+      "scroll": 390,
+      "road": [
+        358,
+        514.828125
+      ],
+      "phone": 569.109375,
+      "controls": 1,
+      "link": 44,
+      "state": "대기",
+      "gl": false,
+      "tunnel": "true",
+      "active": "0:00 / 0:20",
+      "keyboardFocus": "play",
+      "pauseAndReset": true
+    }
+  },
+  "saves": {
+    "2d-before-390-first.png": "72e204f206cd037af10f74c847f7582af2fbcb385390d4b9bbd72beb37084c3a",
+    "2d-after-390-first.png": "4293c07167f605899fa5efa7cfe4eb2dcd3f608aaf7a792617b7c2dc1b13c2ce"
+  },
+  "exceptions": []
+}

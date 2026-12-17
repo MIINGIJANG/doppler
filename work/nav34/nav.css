@@ -1,0 +1,38 @@
+.viewer:has(#driveView:not([hidden])){display:grid;grid-template-columns:minmax(0,1fr) clamp(248px,21vw,334px);grid-template-rows:1fr auto}
+#navLive{position:relative;min-width:0;min-height:0;overflow:hidden;border-left:2px solid white;background:#e7eaee}
+#driveView[hidden]~#navLive,.focusDrive #navLive{display:none}
+.focusDrive .viewer:has(#driveView:not([hidden])){display:flex}
+.viewer .lvbar{grid-column:1/-1}
+#navLive .phone{position:absolute;inset:0;width:100%;height:100%}
+#navLive .ph-frame,#navLive .ph-screen{height:100%;padding:0;border-radius:0;box-shadow:none;aspect-ratio:auto}
+#navLive .ph-status,#navLive .ph-home{display:none}
+#navLive .ph-turn{top:41px;left:11px;right:11px;border-radius:16px}
+#navLive .ph-bot{bottom:12px;left:12px}
+#navLive .ph-ban{top:110px;left:11px;right:11px;border-radius:16px}
+#navLive .ph-ban small{display:none}
+#navLive .ph-spd{height:48px;flex-basis:48px}
+#navExpand{position:absolute;inset:0 0 auto;z-index:5;min-height:40px;justify-content:space-between;padding:0 15px;background:#f7faffeb;color:#122747;font-size:14px}
+#navExpand span{color:#305dba;font-size:12px}
+.ph-turn.keep{background:#be203c}
+.ph-ban{pointer-events:none}
+.ph-ban:not(.on){visibility:hidden}
+@media(max-width:1030px) and (min-width:720px){
+ .hero:has(#driveView:not([hidden])){grid-template-columns:1fr}
+ .hero:has(#driveView:not([hidden])) .side{display:grid;grid-template-columns:1fr 1fr}
+ .hero:has(#driveView:not([hidden])) .cabin{align-self:start}
+}
+@media(max-width:719px){
+ .viewer:has(#driveView:not([hidden])){grid-template-columns:1fr;grid-template-rows:1fr 224px auto;height:clamp(555px,81svh,740px)}
+ .focusDrive .viewer:has(#driveView:not([hidden])){height:100dvh}
+ #navLive{border:0;border-top:2px solid white}
+ #navLive .ph-turn{top:42px;right:auto;max-width:calc(100% - 22px);padding:7px 10px;gap:7px}
+ #navLive .ph-ti{height:32px;flex-basis:32px}
+ #navLive .ph-tt b{font-size:14px}
+ #navLive .ph-ban{top:99px;right:9px;left:9px;padding:6px 9px}
+ #navLive .ph-appi{height:26px;flex-basis:26px}
+ #navLive .ph-bot{bottom:7px}
+ #navLive .ph-spd{height:40px;flex-basis:40px}
+ #navLive .ph-spd b{font-size:16px}
+ .viewer:has(#driveView:not([hidden])) .cameraBar{left:8px;bottom:7px;transform:none}
+ .viewer:has(#driveView:not([hidden])) .cameraBar button{min-height:30px;padding-inline:9px}
+}

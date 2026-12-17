@@ -1,0 +1,237 @@
+{
+  "chrome": "Chrome/159.0.8154.107",
+  "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M2, Version 27.3 (Build 26C60))",
+  "layout": {
+    "1366-before": {
+      "w": 1366,
+      "overflow": 0,
+      "phone": 60,
+      "judge": "–",
+      "groups": [
+        "구급차 출발 차선",
+        "구급차 속도",
+        "사이렌 소리",
+        "긴급차량 종류",
+        "방음벽 여부, 둘 다 누를 수 있어요",
+        "도로 환경, 둘 다 누를 수 있어요",
+        "사이렌 없이 틀어 보기",
+        "내 차 속도",
+        "휴대폰 두는 방향",
+        "폰이 트는 음악",
+        "사이렌을 감지하면"
+      ],
+      "speedButtons": 4,
+      "offButtons": 2,
+      "emergency": [
+        "40",
+        "60",
+        "80",
+        "100"
+      ],
+      "scenarios": [
+        "crossL",
+        "crossR",
+        "opp3",
+        "opp2",
+        "oncoming",
+        "pass",
+        "approach",
+        "passR",
+        "over"
+      ],
+      "sirenCount": 1,
+      "sirenOn": "true",
+      "sirenEnabled": true,
+      "audio": 407.03125,
+      "setup": 632.1875,
+      "gl": true,
+      "paused": "시작",
+      "clock": "대기",
+      "fraction": 0,
+      "msg": ""
+    },
+    "1366-after": {
+      "w": 1366,
+      "overflow": 0,
+      "phone": 60,
+      "judge": "–",
+      "groups": [
+        "구급차 출발 차선",
+        "구급차 속도",
+        "사이렌 소리",
+        "긴급차량 종류",
+        "방음벽 여부, 둘 다 누를 수 있어요",
+        "도로 환경, 둘 다 누를 수 있어요",
+        "휴대폰 두는 방향",
+        "폰이 트는 음악",
+        "사이렌을 감지하면"
+      ],
+      "speedButtons": 0,
+      "offButtons": 0,
+      "emergency": [
+        "40",
+        "60",
+        "80",
+        "100"
+      ],
+      "scenarios": [
+        "crossL",
+        "crossR",
+        "opp3",
+        "opp2",
+        "oncoming",
+        "pass",
+        "approach",
+        "passR",
+        "over"
+      ],
+      "sirenCount": 1,
+      "sirenOn": "true",
+      "sirenEnabled": true,
+      "audio": 407.03125,
+      "setup": 557.1875,
+      "gl": true,
+      "paused": "시작",
+      "clock": "대기",
+      "fraction": 0,
+      "msg": ""
+    },
+    "390-before": {
+      "w": 390,
+      "overflow": 0,
+      "phone": 60,
+      "judge": "–",
+      "groups": [
+        "구급차 출발 차선",
+        "구급차 속도",
+        "사이렌 소리",
+        "긴급차량 종류",
+        "방음벽 여부, 둘 다 누를 수 있어요",
+        "도로 환경, 둘 다 누를 수 있어요",
+        "사이렌 없이 틀어 보기",
+        "내 차 속도",
+        "휴대폰 두는 방향",
+        "폰이 트는 음악",
+        "사이렌을 감지하면"
+      ],
+      "speedButtons": 4,
+      "offButtons": 2,
+      "emergency": [
+        "40",
+        "60",
+        "80",
+        "100"
+      ],
+      "scenarios": [
+        "crossL",
+        "crossR",
+        "opp3",
+        "opp2",
+        "oncoming",
+        "pass",
+        "approach",
+        "passR",
+        "over"
+      ],
+      "sirenCount": 1,
+      "sirenOn": "true",
+      "sirenEnabled": true,
+      "audio": 857.9375,
+      "setup": 1556.59375,
+      "gl": true,
+      "paused": "시작",
+      "clock": "대기",
+      "fraction": 0,
+      "msg": ""
+    },
+    "390-after": {
+      "w": 390,
+      "overflow": 0,
+      "phone": 60,
+      "judge": "–",
+      "groups": [
+        "구급차 출발 차선",
+        "구급차 속도",
+        "사이렌 소리",
+        "긴급차량 종류",
+        "방음벽 여부, 둘 다 누를 수 있어요",
+        "도로 환경, 둘 다 누를 수 있어요",
+        "휴대폰 두는 방향",
+        "폰이 트는 음악",
+        "사이렌을 감지하면"
+      ],
+      "speedButtons": 0,
+      "offButtons": 0,
+      "emergency": [
+        "40",
+        "60",
+        "80",
+        "100"
+      ],
+      "scenarios": [
+        "crossL",
+        "crossR",
+        "opp3",
+        "opp2",
+        "oncoming",
+        "pass",
+        "approach",
+        "passR",
+        "over"
+      ],
+      "sirenCount": 1,
+      "sirenOn": "true",
+      "sirenEnabled": true,
+      "audio": 857.9375,
+      "setup": 1347.21875,
+      "gl": true,
+      "paused": "시작",
+      "clock": "대기",
+      "fraction": 0,
+      "msg": ""
+    }
+  },
+  "sample": [
+    {
+      "width": 1366,
+      "scenario": "oncoming",
+      "ev": "40",
+      "moving": [
+        60,
+        "60 km/h"
+      ],
+      "sirenOff": "false",
+      "pauseAndReset": true,
+      "reset": [
+        60,
+        "–",
+        0
+      ]
+    },
+    {
+      "validationUnchanged": true,
+      "notice": "구급차가 내 차보다 시속 10km 이상 빨라야 뒤에서 따라와요."
+    },
+    {
+      "width": 390,
+      "scenario": "over",
+      "ev": "100",
+      "moving": [
+        60,
+        "60 km/h"
+      ],
+      "sirenOff": "false",
+      "pauseAndReset": true,
+      "reset": [
+        60,
+        "–",
+        0
+      ]
+    }
+  ],
+  "exceptions": [],
+  "exact": {
+    "before": "8eebd7b19aa7e1e4da6be143eb43906c18164352d255aac45a62e18d03debe8a",
+    "after": "76440121f9428ffb6a2267fedfffae5c12d5787d33ad699a13b72132bf77f0ff"
+  }
+}

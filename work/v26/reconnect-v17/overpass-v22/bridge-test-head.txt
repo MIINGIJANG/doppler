@@ -1,0 +1,71 @@
+const names={before:'v21-baseline.html',after:'overpass-clearance.html'};
+const version={before:'42b575746c383d70744b9853302ca8c27e24412d75d8cb1edeff30660695f869',after:'aa9bfe94f7915449396948b80053c4e34dc42851c116c5c60fba0237fe6e2e1c'};
+const insert=(h,a,b)=>{assert.equal(h.split(a).length,2,a);return h.replace(a,a+'\n'+b);};
+const outer=String.raw`
+;globalThis.bridgeQAInit=(seed,speed)=>{
+ const gen=simulateSteps('over',22050,'fb',{...opt,my:speed,ev:80,seed,live:true,music:true,wall:false,tunnel:false});let step,epochs=0;
+ do{step=gen.next();if(++epochs>15000)throw Error('fixture never resolves')}while(!step.done);
+ const L=step.value;
+ if(!L?.geo?.over)throw Error('Actual overpass geometry unavailable');
+ globalThis.bridgeQAL=L;
+ return {XI:L.geo.XI,dur:L.dur,a:L.geo.myX(0),b:L.geo.myX(L.dur),cars:L.geo.cars.length};
+};
+;globalThis.bridgeQAFrame=(t,mode='over')=>{
+ let L=globalThis.bridgeQAL;
+ if(mode!=='over'){
+  const cross=mode==='intersection', tunnel=mode==='tunnel', wall=mode==='wall'?'both':false, XI=100, myX=u=>84+(u-5.25)*11;
+  const pos=cross?(u=>[101.5,6-(u-5.25)*16,1]):(u=>[107+(u-5.25)*15,3.5,1]);
+  const cars=[[20,-3.5,1],[46,3.5,1],[33,7,-1]].map(([d,y,sign])=>({sign,pos:u=>[84+d+(u-5.25)*(sign===1?12:-13),y,1]}));
+  const geo={cross,over:false,from:1,z0:1,XI,wall,tunnel,xr:u=>pos(u)[0]-myX(u),y:3.5,dir:1,myX,yMe:()=>0,psi:()=>0,pos,cars,sharedTracks:true,scene:buildScene({cross,XI,z:0,wall,tunnel})};
+  L={geo,driveScene:geo,live:true,mySpd:()=>11,meta:{}};
+ }
+ simObj=L;mode==='over'?scenario='over':scenario=mode==='wall'?'oncoming':mode; livePaused={};
+ const cur=driveReading({detected:true,score:.8,slope:null,motion:'unknown',t,dir:[.8,.2,0,0,0,0,0,0],displayDir:0},L.geo);
+ V3.draw(cur,t);
+ const r=document.querySelector('#view3d').getBoundingClientRect();
+ return {x:Math.ceil(r.x),y:Math.ceil(r.y),width:Math.floor(r.width),height:Math.floor(r.height),scale:1};
+};
+`.replace("mode==='over'?scenario='over':scenario=mode==='wall'?'oncoming':mode;","mode==='over'?scenario='over':scenario=mode==='wall'?'oncoming':mode; globalThis.bridgeQAKind=mode;");
+const outerFixed=outer.replace("t,mode='over'","t,kind='over'").replaceAll("mode","kind").replace("simObj=L;","simObj=L;mode='sim';");
+const inner=String.raw`
+;globalThis.bridgeQAProof=()=>{
+ const gl=r.getContext(), ext=gl.getExtension('WEBGL_debug_renderer_info');
+ const actualRenderer=ext?gl.getParameter(ext.UNMASKED_RENDERER_WEBGL):gl.getParameter(gl.RENDERER);
+ const m=new T.Matrix4(),m2=new T.Matrix4(),bbox=new T.Box3(),bridge=new T.Box3();
+ const spans=[];
+ for(const x of blocks.children){
+  bbox.setFromObject(x);
+  if(bbox.isEmpty())continue;
+  bridge.union(bbox);
+  spans.push([...bbox.min.toArray(),...bbox.max.toArray()]);
+ }
+ let horizontal=0,miss=Infinity,scanned=0,active=0,overlap=0;
+ const samples=[];
+ if(!bridge.isEmpty())for(const {batch,records} of streetTiles){
+  if(!batch.geometry.boundingBox)batch.geometry.computeBoundingBox();
+  for(let i=0;i<records.length;i++){
+   batch.getMatrixAt(i,m);
+   if(Math.abs(m.determinant())<1e-10)continue;
+   ++active;
+   m2.multiplyMatrices(batch.matrixWorld,m);
+   bbox.copy(batch.geometry.boundingBox).applyMatrix4(m2);
+   if(bbox.max.x<=bridge.min.x||bbox.min.x>=bridge.max.x)continue;
+   ++scanned;
+   const clearance=Math.max(bridge.min.z-bbox.max.z,bbox.min.z-bridge.max.z);
+   miss=Math.min(miss,clearance);
+   if(clearance<-.0001){
+    ++horizontal;
+    const hasY=bbox.min.y<bridge.max.y && bbox.max.y>bridge.min.y;
+    if(hasY)++overlap;
+    if(samples.length<3)samples.push({lo:bbox.min.toArray(),hi:bbox.max.toArray()});
+   }
+  }
+ }
+ return {top:bridge.max.y,lo:bridge.min.z,hi:bridge.max.z,horizontal,overlap,active,scanned,miss:Number.isFinite(miss)?miss:null,bridge:spans,cam:cam.matrixWorld.toArray(),tri:r.info.render.triangles,calls:r.info.render.calls,renderer:actualRenderer,ctx:!gl.isContextLost(),samples};
+};
+`;
+for(const [tag,name] of Object.entries(names)){
+ const h=path.join(dir,name);assert.equal(digest(h),version[tag]);
+ const src=insert(insert(fs.readFileSync(h,'utf8'),'var lastShowR = null;',outerFixed),'new T.WebGLRenderer({antialias:true})',inner);
+ fs.writeFileSync(path.join(dir,'bridge-qa-'+tag+'.html'),src);
+}

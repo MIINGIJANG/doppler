@@ -1,0 +1,93 @@
+
+ const number=process.env.QA_RELEASE;
+ assert(['25','26'].includes(number));
+ const grouped=number==='26';
+ const name=grouped?'grouped-candidate.html':'route-candidate.html';
+ const exp=grouped?'7f37eb4510817283f9e36f7ae8fc71990dc2eda2ccb897e27a0124ecca62037e':'41ad4af300e1c0efdd41b24c75cd827c371531f3ec10c45bb8bc0d5375d0ef1f';
+ assert.equal(digest(path.join(dir,name)),exp);
+ assert.match(hostGPU.gpu.auxAttributes?.glRenderer??'',/Metal Renderer.*Apple/i);
+ const labels=['반대 방향','교차로','고가도로','내 방향'];
+ const routes=['opp3','opp2','oncoming','crossL','crossR','over','pass','approach','passR'];
+ const summary={chrome:(await send('Browser.getVersion',{})).product,exp,detail:[],smoke:[]};
+ const choose=async sel=>await js("document.querySelector("+JSON.stringify(sel)+").click();true");
+ const toggle=async s=>await js('document.querySelector('+JSON.stringify(s)+').getAttribute("aria-pressed")');
+ const cap=async named=>{
+  await js('document.querySelector("#setH").scrollIntoView({block:"start",behavior:"instant"});true');
+  await sleep(120);
+  const pic=await call('Page.captureScreenshot',{format:'png'});
+  fs.writeFileSync(path.join(dir,named+'.png'),Buffer.from(pic.data,'base64'));
+ };
+ const whole=async named=>{
+  const clip=await js(`(()=>{const r=document.querySelector("section[aria-labelledby=setH] .cols>.card:first-child").getBoundingClientRect();return {x:Math.ceil(scrollX+r.x),y:Math.ceil(scrollY+r.y),width:Math.floor(r.width),height:Math.floor(r.height),scale:1}})()`);
+  const pic=await call('Page.captureScreenshot',{format:'png',clip,captureBeyondViewport:true});
+  fs.writeFileSync(path.join(dir,named+'.png'),Buffer.from(pic.data,'base64'));
+ };
+ for(const [width,height] of [[1366,900],[390,844],[320,700]]){
+  await call('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:false});
+  await go(name);
+  await wait('document.querySelector("#view3d")?.classList.contains("road-ready")&&typeof dopplerGL==="function"&& document.querySelectorAll("[data-vt]").length===3');
+  const f=await js(`(()=>{
+   const a=s=>[...document.querySelectorAll(s)];
+   return {labels:a(".routeBoard .rb-label strong").map(x=>x.textContent.trim()),g:a(".routeBoard .rb-label>svg path").map(x=>x.getAttribute("d")),
+    buttons:a(".routeBoard [data-s]").map(x=>[x.dataset.s,x.getBoundingClientRect().width,x.getBoundingClientRect().height,x.getAttribute("aria-label")]),
+    groups:a(".setupBoard").map(x=>[x.dataset.setupBoard,x.querySelector(".sb-title")?.textContent.trim()]),
+    vc:a(".setupBoard[data-setup-board=emergency] [data-vt]").length,ec:a(".setupBoard[data-setup-board=emergency] [data-o]").length,
+    wc:a(".setupBoard[data-setup-board=environment] [data-wall]").length,rc:a(".setupBoard[data-setup-board=environment] [data-env]").length,
+    touch:a(".setupBoard button").map(x=>[x.getBoundingClientRect().width,x.getBoundingClientRect().height]),
+    removed:a('[data-s=horn],[data-s=noise],[data-o^="my:"]').length, overflow:document.documentElement.scrollWidth-innerWidth,
+    siren:a(".phone [data-lv=gS]").length,selected:a(".routeBoard [aria-pressed=true]").map(x=>x.dataset.s),speed:+document.querySelector("#phSpd").textContent};
+  })()`);
+  assert.deepEqual(f.labels,labels);assert.deepEqual(f.selected,['pass']);assert.deepEqual(f.buttons.map(x=>x[0]),routes);
+  assert(f.buttons.every(x=>x[1]>=44&&x[2]>=44&&x[3])&&f.overflow===0&&f.removed===0&&f.siren===1&&f.speed===60,JSON.stringify(f));
+  assert.match(f.g[0],/13/);assert.match(f.g[3],/3\\.1/);
+  if(grouped){
+   assert.deepEqual(f.groups,[['emergency','긴급차량 설정'],['environment','도로 환경 설정']]);assert.deepEqual([f.vc,f.ec,f.wc,f.rc],[3,7,2,2]);
+   assert(f.touch.every(x=>x[0]>=44&&x[1]>=44));
+  }else assert.equal(f.groups.length,0);
+  const notes={};
+  for(const k of routes){
+   await choose('.routeBoard [data-s="'+k+'"]');
+   const pair=await js(`[Array.from(document.querySelectorAll(".routeBoard [aria-pressed=true]")).map(x=>x.dataset.s),document.querySelector("#laneTxt").textContent.trim()]`);
+   assert.deepEqual(pair[0],[k]);
+   const expectations={crossL:/왼쪽 길/,crossR:/오른쪽 길/,opp3:/반대 방향 3차선/,opp2:/반대 방향 2차선/,oncoming:/반대 방향 1차선/,over:/머리 위/,pass:/내 방향 1차선/,approach:/내 차 바로 뒤/,passR:/내 방향 3차선/};
+   assert.match(pair[1],expectations[k]);notes[k]=pair[1];
+  }
+  const tab=async(key,code,n,t)=>{await call('Input.dispatchKeyEvent',{type:'keyDown',key,code,windowsVirtualKeyCode:n,text:t});await call('Input.dispatchKeyEvent',{type:'keyUp',key,code,windowsVirtualKeyCode:n});};
+  await js('document.querySelector(".routeBoard [data-s=crossL]").focus();true');
+  await tab('Tab','Tab',9);
+  assert(await js('document.activeElement.dataset.s==="crossR"&&document.activeElement.matches(":focus-visible")'));
+  if(grouped){
+   for(const [key,values] of [['ev',['40','60','80','100']],['siren',['wail','yelp','hilo']],['vt',['amb','fire','police']]]){
+    for(const v of values){
+     const stem=key==='vt'?'data-vt':'data-o',lookup=key==='vt'?v:key+':'+v;
+     await choose('.setupBoard[data-setup-board="emergency"] ['+stem+'="'+lookup+'"]');
+     const a=await js('Array.from(document.querySelectorAll('+JSON.stringify('.setupBoard[data-setup-board="emergency"] ['+stem+(key==='vt'?'': '^="'+key+':"')+'][aria-pressed=true]')+')).map(x=>x.getAttribute('+JSON.stringify(stem)+'))');
+     assert.deepEqual(a,[lookup]);
+    }
+   }
+   for(const s of ['[data-wall=L]','[data-wall=R]','[data-env=tunnel]','[data-env=truck]'])await choose(s);
+   for(const s of ['[data-wall=L]','[data-wall=R]','[data-env=tunnel]','[data-env=truck]']){assert.equal(await toggle(s),'true');}
+   for(const s of ['[data-wall=L]','[data-wall=R]','[data-env=tunnel]','[data-env=truck]','[data-vt=amb]','[data-o="siren:wail"]','[data-o="ev:80"]'])await choose(s);
+  }
+  await choose('.routeBoard [data-s=pass]');
+  if(width!==320){await cap('board-'+number+'-screen-'+width);if(grouped)await whole('board-'+number+'-full-settings-'+width);}
+  if((!grouped&&width===390)||(grouped&&width===1366)){
+   const routeName=grouped?'over':'crossR';
+   for(const s of ['#quietRun','.routeBoard [data-s='+routeName+']','#play'])await choose(s);
+   await wait('document.querySelector("#play").textContent==="일시정지"&&!!globalThis.driveOutput?.context',140);
+   const sink=await js('Promise.race([globalThis.driveOutput.context.setSinkId({type:"none"}).then(()=>true,e=>String(e)),new Promise(r=>setTimeout(()=>r("timeout"),2500))])');assert.equal(sink,true);
+   await wait('document.querySelector("#routeProgress").value>=.027&&document.querySelector("#driveSpeed").textContent==="60 km/h"',140);
+   const motion=await js(`({speed:+document.querySelector("#phSpd").textContent,judge:document.querySelector("#driveSpeed").textContent,
+    turn:document.querySelector("#phT2").textContent,live:document.querySelector("#routeProgress").value})`);
+   assert(motion.speed===60&&motion.judge==='60 km/h'&&motion.live>0);
+   if(!grouped)assert.match(motion.turn,/교차로/);
+   await choose('#play');await wait('document.querySelector("#play").textContent==="이어서"');
+   await choose('#rewind');await wait('document.querySelector("#runClock").textContent==="대기"');
+   summary.smoke.push({width,routeName,motion,pausedAndReset:true});
+  }
+  summary.detail.push({width,height,f,notes});
+  console.log(JSON.stringify({release:number,width,rows:f.labels,routeCount:f.buttons.length,group:f.groups,removedSettings:f.removed,overflow:f.overflow,minRoute:f.buttons.reduce((v,b)=>Math.min(v,b[1],b[2]),1e6),minSettings:f.touch.reduce((v,b)=>Math.min(v,b[0],b[1]),1e6),fixedEgo:f.speed}));
+ }
+ assert.equal(exceptions.length,0,exceptions.join(';'));
+ fs.writeFileSync(path.join(dir,'board-'+number+'-proof.json'),JSON.stringify({...summary,exceptions},null,2));
+ console.log(JSON.stringify({release:number,smoke:summary.smoke,exceptions}));
