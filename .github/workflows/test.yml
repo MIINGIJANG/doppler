@@ -1,0 +1,16 @@
+# 푸시·PR 마다 통합본을 다시 빌드해 같은지 확인하고 구문·설정 검사 실행
+name: 테스트
+on:
+  push:
+  pull_request:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: python3 work/v26/build.py
+      - run: cmp work/v26/v26.html Doppler-v24-3D.html
+      - run: python3 work/polish37/check.py Doppler-v24-3D.html

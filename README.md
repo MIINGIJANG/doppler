@@ -1,22 +1,66 @@
-# 도플러 · 주행 시뮬레이터
+# 도플러 (Doppler)
 
-긴급차량 사이렌 감지를 살펴보는 3D 브라우저 시뮬레이터입니다. 현재 Codex 통합본의 HTML·CSS·JavaScript를 한 파일에 담았습니다.
+[![Docs](https://img.shields.io/badge/Docs-GitHub_Pages-1d1d1f?style=flat-square&logo=github&logoColor=white)](https://miingijang.github.io/doppler/)
+[![Tests](https://img.shields.io/github/actions/workflow/status/MIINGIJANG/doppler/test.yml?style=flat-square&label=tests)](https://github.com/MIINGIJANG/doppler/actions/workflows/test.yml)
 
-`Doppler-v24-3D.html`을 브라우저에서 엽니다. 마이크 기능을 시험할 때는 이 디렉터리에서 `python3 -m http.server 8000`을 실행한 뒤 localhost에서 엽니다.
+도플러는 긴급차량 사이렌을 소리로 감지하는 앱을 시험해 보는 3D 브라우저 주행 시뮬레이터예요. 편도 3차선 도로에서 구급차가 출발하는 차선과 속도, 사이렌 종류, 창문, 음악을 고르고 출발하면 다가오는지와 어느 방향인지가 실시간으로 바뀌어요. 소리 분석 그래프와 160개 상황 성능 평가도 함께 볼 수 있어요. 교육·실험용이며 실제 주행 판단에 사용하면 안 돼요.
 
-교육·실험용이며 실제 주행 판단에 사용하지 마세요.
+**자세한 내용은 [프로젝트 개요 문서](docs/overview.md)를 참고하세요.**
 
-## 개발 원본과 다시 빌드하기
+<img src="docs/assets/demo-iphone.webp" width="560">
 
-- `outputs/`: 실행본·이전 데모와 Clay, Pearl, Rescue 모델의 Blender 원본, GLB 및 이미지.
-- `work/`: 초기 기획과 HTML, UI·3D 변경 코드, 빌드·테스트 스크립트 및 시뮬레이션 사례.
+## 시작하기
 
-저장소 루트에서 Python 3으로 통합본을 빌드합니다. Node.js가 있으면 이어서 구문과 주요 설정 보존을 검사할 수 있습니다.
+> [!NOTE]
+> 설치가 필요 없어요. `Doppler-v24-3D.html` 파일 하나로 돌아가서 브라우저로 열기만 하면 돼요.
 
-```sh
-python3 work/v26/build.py
-cmp work/v26/v26.html Doppler-v24-3D.html
-python3 work/polish37/check.py Doppler-v24-3D.html
+1. 저장소를 내려받으세요:
+
+```bash
+git clone https://github.com/MIINGIJANG/doppler.git
 ```
 
-브라우저 프로필·캐시, 로그, 원시 음원·대용량 중간 데이터, 비공개 발표·배포 기록은 포함하지 않았습니다. 이전 자산·검증 스크립트 일부에는 별도 도구나 테스트 입력이 필요합니다. 현재 시뮬레이터의 참고 자료와 크레딧은 HTML 안에 있습니다.
+2. 브라우저로 여세요:
+
+**MacOS:**
+
+```bash
+open doppler/Doppler-v24-3D.html
+```
+
+**Windows:**
+
+```bash
+start doppler\Doppler-v24-3D.html
+```
+
+3. **주행 시작**을 누르세요. 마이크 기능을 시험하려면 이 폴더에서 `python3 -m http.server 8000`을 실행한 뒤 localhost로 여세요.
+
+개발 원본으로 다시 빌드하는 방법은 [다시 빌드하기](docs/overview.md#3-다시-빌드하기)를 참고하세요.
+
+## 문서
+
+시뮬레이터 구성, 폴더 구조, 다시 빌드하는 방법, 한계와 출처는 [프로젝트 개요](docs/overview.md)에 정리돼 있어요.
+
+## 버그 제보
+
+문제를 발견하면 [GitHub 이슈](https://github.com/MIINGIJANG/doppler/issues)로 알려주세요. 어떤 시나리오에서 무엇을 했는지와 사용한 브라우저, 기기를 함께 적어주시면 빨리 고칠 수 있어요.
+
+## 데이터 수집, 사용, 보관
+
+도플러는 사용자의 정보를 모으지 않아요.
+
+### 데이터를 쓰는 방식
+
+로그인도, 서버도 없어요. 소리 분석은 모두 브라우저 안에서 일어나고, 마이크는 사용자가 마이크 기능을 켜고 허용했을 때만 써요. 화면 설정만 브라우저 저장소(localStorage)에 남겨요.
+
+### 개인정보 보호
+
+시뮬레이터가 소리나 설정을 외부로 보내지 않아요. 글꼴(Pretendard)만 CDN에서 불러오기 때문에 페이지를 열 때 해당 서버에 글꼴 요청이 가요. 브라우저 저장소의 설정은 사이트 데이터를 지우면 함께 지워져요.
+
+## 소개
+
+긴급차량 사이렌을 소리로 감지하는 앱을 시험하는 3D 브라우저 주행 시뮬레이터. HTML, CSS, JavaScript(three.js, Web Audio)로 만들었어요.
+
+- 문서: [프로젝트 개요](docs/overview.md)
+- 개발: 장민기 (mingijang@yu.ac.kr)
