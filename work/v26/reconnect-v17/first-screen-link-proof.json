@@ -1,0 +1,563 @@
+{
+  "actualWebGL": true,
+  "viewports": [
+    {
+      "width": 1366,
+      "height": 900,
+      "before": {
+        "viewport": [
+          1366,
+          900
+        ],
+        "scroll": 1351,
+        "road": {
+          "x": 16,
+          "y": 16,
+          "w": 754.484375,
+          "h": 668.453125,
+          "end": 684.453125,
+          "color": "rgb(25, 31, 40)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "display": "block",
+          "visible": true
+        },
+        "phone": {
+          "x": 786.484375,
+          "y": 16,
+          "w": 232,
+          "h": 502.953125,
+          "end": 518.953125,
+          "color": "rgb(25, 31, 40)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "display": "block",
+          "visible": true
+        },
+        "play": {
+          "x": 795.484375,
+          "y": 610.453125,
+          "w": 105,
+          "h": 40,
+          "end": 650.453125,
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgb(49, 130, 246)",
+          "display": "flex",
+          "visible": true
+        },
+        "jump": null,
+        "rows": 1,
+        "focus": "",
+        "state": "대기",
+        "hash": "",
+        "gl": true
+      },
+      "after": {
+        "viewport": [
+          1366,
+          900
+        ],
+        "scroll": 1351,
+        "road": {
+          "x": 16,
+          "y": 16,
+          "w": 754.484375,
+          "h": 668.453125,
+          "end": 684.453125,
+          "color": "rgb(25, 31, 40)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "display": "block",
+          "visible": true
+        },
+        "phone": {
+          "x": 786.484375,
+          "y": 16,
+          "w": 232,
+          "h": 502.953125,
+          "end": 518.953125,
+          "color": "rgb(25, 31, 40)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "display": "block",
+          "visible": true
+        },
+        "play": {
+          "x": 795.484375,
+          "y": 610.453125,
+          "w": 105,
+          "h": 40,
+          "end": 650.453125,
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgb(33, 104, 207)",
+          "display": "flex",
+          "visible": true
+        },
+        "jump": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "end": 0,
+          "color": "rgb(49, 130, 246)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "display": "none",
+          "visible": false
+        },
+        "rows": 1,
+        "focus": "",
+        "state": "대기",
+        "hash": "",
+        "gl": true
+      }
+    },
+    {
+      "width": 768,
+      "height": 900,
+      "before": {
+        "viewport": [
+          768,
+          900
+        ],
+        "scroll": 753,
+        "road": {
+          "x": 16,
+          "y": 16,
+          "w": 721,
+          "h": 540,
+          "end": 556,
+          "color": "rgb(25, 31, 40)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "display": "block",
+          "visible": true
+        },
+        "phone": {
+          "x": 16,
+          "y": 572,
+          "w": 236,
+          "h": 511.625,
+          "end": 1083.625,
+          "color": "rgb(25, 31, 40)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "display": "block",
+          "visible": false
+        },
+        "play": {
+          "x": 25,
+          "y": 1175.125,
+          "w": 107,
+          "h": 40,
+          "end": 1215.125,
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgb(49, 130, 246)",
+          "display": "flex",
+          "visible": false
+        },
+        "jump": null,
+        "rows": 1,
+        "focus": "",
+        "state": "대기",
+        "hash": "",
+        "gl": true
+      },
+      "after": {
+        "viewport": [
+          768,
+          900
+        ],
+        "scroll": 753,
+        "road": {
+          "x": 16,
+          "y": 16,
+          "w": 721,
+          "h": 540,
+          "end": 556,
+          "color": "rgb(25, 31, 40)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "display": "block",
+          "visible": true
+        },
+        "phone": {
+          "x": 16,
+          "y": 632,
+          "w": 236,
+          "h": 511.625,
+          "end": 1143.625,
+          "color": "rgb(25, 31, 40)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "display": "block",
+          "visible": false
+        },
+        "play": {
+          "x": 25,
+          "y": 1235.125,
+          "w": 107,
+          "h": 44,
+          "end": 1279.125,
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgb(33, 104, 207)",
+          "display": "flex",
+          "visible": false
+        },
+        "jump": {
+          "x": 16,
+          "y": 572,
+          "w": 125.40625,
+          "h": 44,
+          "end": 616,
+          "color": "rgb(23, 79, 154)",
+          "bg": "rgb(238, 244, 251)",
+          "display": "flex",
+          "visible": true
+        },
+        "rows": 1,
+        "focus": "",
+        "state": "대기",
+        "hash": "",
+        "gl": true,
+        "jumped": {
+          "playY": 396.125,
+          "state": "대기",
+          "focus": "play",
+          "height": 44
+        }
+      }
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "before": {
+        "viewport": [
+          390,
+          844
+        ],
+        "scroll": 375,
+        "road": {
+          "x": 16,
+          "y": 16,
+          "w": 343,
+          "h": 514.828125,
+          "end": 530.828125,
+          "color": "rgb(25, 31, 40)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "display": "block",
+          "visible": true
+        },
+        "phone": {
+          "x": 16,
+          "y": 546.828125,
+          "w": 160,
+          "h": 346.859375,
+          "end": 893.6875,
+          "color": "rgb(25, 31, 40)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "display": "block",
+          "visible": false
+        },
+        "play": {
+          "x": 25,
+          "y": 1037.9375,
+          "w": 69,
+          "h": 44,
+          "end": 1081.9375,
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgb(49, 130, 246)",
+          "display": "flex",
+          "visible": false
+        },
+        "jump": null,
+        "rows": 1,
+        "focus": "",
+        "state": "대기",
+        "hash": "",
+        "gl": true
+      },
+      "after": {
+        "viewport": [
+          390,
+          844
+        ],
+        "scroll": 375,
+        "road": {
+          "x": 16,
+          "y": 16,
+          "w": 343,
+          "h": 514.828125,
+          "end": 530.828125,
+          "color": "rgb(25, 31, 40)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "display": "block",
+          "visible": true
+        },
+        "phone": {
+          "x": 16,
+          "y": 606.828125,
+          "w": 160,
+          "h": 346.859375,
+          "end": 953.6875,
+          "color": "rgb(25, 31, 40)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "display": "block",
+          "visible": false
+        },
+        "play": {
+          "x": 25,
+          "y": 1097.9375,
+          "w": 69,
+          "h": 44,
+          "end": 1141.9375,
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgb(33, 104, 207)",
+          "display": "flex",
+          "visible": false
+        },
+        "jump": {
+          "x": 16,
+          "y": 546.828125,
+          "w": 125.40625,
+          "h": 44,
+          "end": 590.828125,
+          "color": "rgb(23, 79, 154)",
+          "bg": "rgb(238, 244, 251)",
+          "display": "flex",
+          "visible": true
+        },
+        "rows": 1,
+        "focus": "",
+        "state": "대기",
+        "hash": "",
+        "gl": true,
+        "jumped": {
+          "playY": 386.9375,
+          "state": "대기",
+          "focus": "play",
+          "height": 44
+        }
+      }
+    },
+    {
+      "width": 375,
+      "height": 812,
+      "before": {
+        "viewport": [
+          375,
+          812
+        ],
+        "scroll": 360,
+        "road": {
+          "x": 16,
+          "y": 16,
+          "w": 328,
+          "h": 495.3125,
+          "end": 511.3125,
+          "color": "rgb(25, 31, 40)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "display": "block",
+          "visible": true
+        },
+        "phone": {
+          "x": 62,
+          "y": 527.3125,
+          "w": 236,
+          "h": 511.625,
+          "end": 1038.9375,
+          "color": "rgb(25, 31, 40)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "display": "block",
+          "visible": false
+        },
+        "play": {
+          "x": 71,
+          "y": 1130.4375,
+          "w": 107,
+          "h": 40,
+          "end": 1170.4375,
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgb(49, 130, 246)",
+          "display": "flex",
+          "visible": false
+        },
+        "jump": null,
+        "rows": 1,
+        "focus": "",
+        "state": "대기",
+        "hash": "",
+        "gl": true
+      },
+      "after": {
+        "viewport": [
+          375,
+          812
+        ],
+        "scroll": 360,
+        "road": {
+          "x": 16,
+          "y": 16,
+          "w": 328,
+          "h": 495.3125,
+          "end": 511.3125,
+          "color": "rgb(25, 31, 40)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "display": "block",
+          "visible": true
+        },
+        "phone": {
+          "x": 62,
+          "y": 587.3125,
+          "w": 236,
+          "h": 511.625,
+          "end": 1098.9375,
+          "color": "rgb(25, 31, 40)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "display": "block",
+          "visible": false
+        },
+        "play": {
+          "x": 71,
+          "y": 1190.4375,
+          "w": 107,
+          "h": 44,
+          "end": 1234.4375,
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgb(33, 104, 207)",
+          "display": "flex",
+          "visible": false
+        },
+        "jump": {
+          "x": 16,
+          "y": 527.3125,
+          "w": 125.40625,
+          "h": 44,
+          "end": 571.3125,
+          "color": "rgb(23, 79, 154)",
+          "bg": "rgb(238, 244, 251)",
+          "display": "flex",
+          "visible": true
+        },
+        "rows": 1,
+        "focus": "",
+        "state": "대기",
+        "hash": "",
+        "gl": true,
+        "jumped": {
+          "playY": 373.4375,
+          "state": "대기",
+          "focus": "play",
+          "height": 44
+        }
+      }
+    },
+    {
+      "width": 390,
+      "height": 700,
+      "before": {
+        "viewport": [
+          390,
+          700
+        ],
+        "scroll": 375,
+        "road": {
+          "x": 16,
+          "y": 16,
+          "w": 343,
+          "h": 427,
+          "end": 443,
+          "color": "rgb(25, 31, 40)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "display": "block",
+          "visible": true
+        },
+        "phone": {
+          "x": 16,
+          "y": 459,
+          "w": 160,
+          "h": 346.859375,
+          "end": 805.859375,
+          "color": "rgb(25, 31, 40)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "display": "block",
+          "visible": false
+        },
+        "play": {
+          "x": 25,
+          "y": 950.109375,
+          "w": 69,
+          "h": 44,
+          "end": 994.109375,
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgb(49, 130, 246)",
+          "display": "flex",
+          "visible": false
+        },
+        "jump": null,
+        "rows": 1,
+        "focus": "",
+        "state": "대기",
+        "hash": "",
+        "gl": true
+      },
+      "after": {
+        "viewport": [
+          390,
+          700
+        ],
+        "scroll": 375,
+        "road": {
+          "x": 16,
+          "y": 16,
+          "w": 343,
+          "h": 427,
+          "end": 443,
+          "color": "rgb(25, 31, 40)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "display": "block",
+          "visible": true
+        },
+        "phone": {
+          "x": 16,
+          "y": 519,
+          "w": 160,
+          "h": 346.859375,
+          "end": 865.859375,
+          "color": "rgb(25, 31, 40)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "display": "block",
+          "visible": false
+        },
+        "play": {
+          "x": 25,
+          "y": 1010.109375,
+          "w": 69,
+          "h": 44,
+          "end": 1054.109375,
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgb(33, 104, 207)",
+          "display": "flex",
+          "visible": false
+        },
+        "jump": {
+          "x": 16,
+          "y": 459,
+          "w": 125.40625,
+          "h": 44,
+          "end": 503,
+          "color": "rgb(23, 79, 154)",
+          "bg": "rgb(238, 244, 251)",
+          "display": "flex",
+          "visible": true
+        },
+        "rows": 1,
+        "focus": "",
+        "state": "대기",
+        "hash": "",
+        "gl": true,
+        "jumped": {
+          "playY": 324.109375,
+          "state": "대기",
+          "focus": "play",
+          "height": 44
+        }
+      }
+    }
+  ],
+  "keyboardFocus": "play",
+  "drive": "0:00 / 0:20",
+  "paused": "이어서",
+  "reset": "대기"
+}

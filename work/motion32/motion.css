@@ -1,0 +1,60 @@
+:root{--out:cubic-bezier(.22,1,.36,1)}
+@media(prefers-reduced-motion:no-preference){
+ button,.secondary,.route,.switch,.switch:after{transition:color .2s,background-color .23s,border-color .25s,box-shadow .25s,transform .32s var(--out),scale .28s var(--out)}
+ button:not(:disabled):active{scale:.965;transition-duration:75ms}
+ .switch:after{transition:transform .32s cubic-bezier(.3,1.45,.5,1)}
+ [aria-pressed=true] .switch:after{animation:checkIn .32s var(--out)}
+ .switch:before{content:"";position:absolute;right:7px;top:6px;width:3px;height:6px;border:solid var(--blue);border-width:0 1.6px 1.6px 0;transform:rotate(43deg) scale(.2);z-index:1;opacity:0;transition:transform .22s var(--out),opacity .15s}
+ [aria-pressed=true] .switch:before{opacity:1;transform:rotate(43deg) scale(1);transition-delay:.14s}
+ .cameraBar{isolation:isolate}
+ .cameraBar button{position:relative;background:transparent!important;box-shadow:none!important;transition:color .18s,scale .2s}
+ .cameraBar button[aria-pressed=true]:before{content:"";position:absolute;inset:0;border-radius:10px;background:white;z-index:-1;box-shadow:0 1px 4px #0a16322b}
+ .cameraBar button[aria-pressed=false]:hover{background:#ffffff1a!important}
+ #quietRun svg,#focusView svg,.running #play:before,.paused #play:before,.toggles button[aria-pressed=true] svg{animation:swapIn .32s var(--out)}
+ .preparing #play{background-image:linear-gradient(105deg,transparent 32%,#ffffff46 48%,transparent 64%);background-size:260% 100%;animation:sweep 1.55s linear infinite}
+ .scene:has(#view3d:not(.road-ready)){background:linear-gradient(100deg,#dae1eb 35%,#f2f5fa 50%,#dae1eb 65%) 100% 0/260% 100%;animation:sweep 1.55s linear infinite}
+ dialog[open]{animation:unfold .33s var(--out);transform-origin:50% 30%}
+ dialog[open]::backdrop{animation:veil .25s ease-out}
+ #pickRoute[open] .route{animation:liftIn .36s var(--out) backwards}
+ #pickRoute .route:nth-child(2){animation-delay:.035s}
+ #pickRoute .route:nth-child(3){animation-delay:.07s}
+ #pickRoute .route:nth-child(4){animation-delay:.105s}
+ #msgPanel{transform:translateY(12px) scale(.97);filter:blur(2px);transition:opacity .17s,transform .28s var(--out),filter .21s}
+ #msgPanel.shown{transform:none;filter:none}
+ #duck:not(:empty){animation:liftIn .26s var(--out)}
+ #detailOpen svg,.condition svg:last-child,.headTools svg{transition:transform .32s var(--out)}
+ #detailOpen:hover svg,.condition button:hover svg:last-child{transform:translateX(3px)}
+ .headTools button:hover svg{transform:translateY(-2px)}
+ .live[data-detected=true] #state{animation:pingOnce .45s var(--out)}
+ #sirenInfo.invalid{animation:nudge .34s ease-out}
+ #driveFacts dd,#signalReadout strong{font-variant-numeric:tabular-nums}
+ .route{transition:transform .8s var(--out),box-shadow .3s,border-color .24s,background .24s}
+ .route:after{content:"";pointer-events:none;position:absolute;inset:0;opacity:0;background:radial-gradient(160px at var(--px) var(--py),#7baaff26,transparent);transition:opacity .3s}
+ .route.tilt{transform:perspective(1000px) translateY(-3px) rotateX(var(--rx)) rotateY(var(--ry));transition-duration:.4s;box-shadow:0 10px 26px #17356817}
+ .route.tilt:after{opacity:1}
+}
+@keyframes sweep{from{background-position:100% 0}to{background-position:0 0}}
+@keyframes swapIn{from{transform:rotate(-18deg) scale(.72);opacity:.4;filter:blur(2px)}}
+@keyframes checkIn{50%{scale:1.1}}
+@keyframes veil{from{opacity:0}}
+@keyframes unfold{from{opacity:.25;transform:translateY(14px) scale(.965);filter:blur(2px)}}
+@keyframes liftIn{from{opacity:.3;transform:translateY(9px) scale(.98)}}
+@keyframes nudge{25%,75%{transform:translateX(-3px)}50%{transform:translateX(3px)}}
+@keyframes pingOnce{from{box-shadow:0 0 0 0 #ff607a77}to{box-shadow:0 0 0 9px #ff607a00}}
+.timeline,nav{position:relative}
+.clockDigit{position:absolute;background:white;pointer-events:none;overflow:hidden;font-variant-numeric:tabular-nums;color:var(--sub);font-size:14px;font-weight:590}
+.clockDigit span{position:absolute;inset:0;display:grid;place-items:center;line-height:1}
+@media(max-width:719px){.clockDigit{font-size:12px}}
+@media(max-width:395px){.clockDigit{font-size:11px}}
+.slideRail{display:none}
+@media(prefers-reduced-motion:no-preference){
+ nav button[aria-current]:after,.cameraBar button[aria-pressed=true]:before{display:none}
+ .slideRail{display:block;position:absolute;left:0;pointer-events:none;bottom:-1px;height:3px;background:var(--blue);border-radius:4px}
+ .cameraBar .slideRail{top:4px;bottom:4px;height:auto;background:white;border-radius:10px;box-shadow:0 1px 4px #0a16322b;z-index:-1}
+ .slideRail.ready{transition:transform .25s var(--out),width .25s var(--out)}
+ nav button,.cameraBar button,.cameraBar svg{transition:color .25s var(--out)}
+ .cameraBar button:active,nav button:active{scale:1}
+ .cameraBar button[aria-pressed=false]:hover{background:transparent!important}
+ .route.tilt{transition:transform .4s var(--out),box-shadow .3s}
+ #driveSpeed{transform-origin:center}
+}

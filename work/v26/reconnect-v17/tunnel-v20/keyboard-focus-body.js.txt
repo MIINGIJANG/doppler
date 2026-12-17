@@ -1,0 +1,59 @@
+
+ const files={base:'tunnel-lined.html',candidate:'keyboard-focus-candidate.html'};
+ const expected={base:'38017910fafb39ad266193018f32928d96cb15665a14e9e173fe2409fa813e8e',candidate:'df9aa44f17c4e77b0e2f98eec6019b42263916a296f94dbbf45be7ca40699d4b'};
+ for(const [tag,name] of Object.entries(files))assert.equal(digest(path.join(dir,name)),expected[tag]);
+ const browser=await send('Browser.getVersion',{});
+ const results=[],select='[data-lv=gS]';
+ const key=async (k,code,v,t)=>{await call('Input.dispatchKeyEvent',{type:'keyDown',key:k,code,windowsVirtualKeyCode:v,text:t});await call('Input.dispatchKeyEvent',{type:'keyUp',key:k,code,windowsVirtualKeyCode:v});}
+ const tab=()=>key('Tab','Tab',9),enter=()=>key('Enter','Enter',13,'\r');
+ const focus=async s=>await js('document.querySelector('+JSON.stringify(s)+').focus();true');
+ const pt=async s=>await js('(()=>{const x=document.querySelector('+JSON.stringify(s)+');x.scrollIntoView({block:"center",behavior:"instant"});const r=x.getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2}})()');
+ const pointer=async(s,touch=false)=>{
+  const p=await pt(s);
+  if(touch){await call('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[p]});await call('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});}
+  else {await call('Input.dispatchMouseEvent',{type:'mousePressed',...p,button:'left',clickCount:1});await call('Input.dispatchMouseEvent',{type:'mouseReleased',...p,button:'left',clickCount:1});}
+ };
+ const read=async()=>await js(`(()=>{const e=document.activeElement,p=document.querySelector('#play');return {active:e.id||e.getAttribute('data-lv')||e.getAttribute('data-s')||e.tagName,disabled:p.disabled,press:p.getAttribute('aria-pressed'),button:p.textContent,panel:document.querySelector('#runClock').textContent,focusVisible:p.matches(':focus-visible'),sy:scrollY,focusOrigins:globalThis.qaSeen,restores:globalThis.qaRestores};})()`);
+ const quiet="for(const s of ['#quietRun','[data-s=oncoming]','[data-o=\"my:40\"]','[data-o=\"ev:100\"]'])document.querySelector(s).click();true";
+ const instrument="globalThis.qaSeen=[];globalThis.qaRestores=0;document.querySelector('#play').addEventListener('click',e=>qaSeen.push([e.isTrusted,e.detail,document.activeElement?.id]),true);document.querySelector('#play').addEventListener('focus',()=>qaRestores++);true";
+ const cases=[['base',1440,'keyboard'],['candidate',1440,'keyboard'],['base',390,'keyboard'],['candidate',390,'keyboard'],['candidate',1440,'mouse'],['candidate',390,'touch'],['candidate',390,'tab'],['candidate',1440,'other-focus'],['candidate',390,'reset']];
+ for(const [tag,width,mode] of cases){
+  await call('Emulation.setDeviceMetricsOverride',{width,height:width===1440?900:844,deviceScaleFactor:1,mobile:false});
+  await call('Emulation.setCPUThrottlingRate',{rate:mode==='keyboard'||mode==='mouse'||mode==='touch'?1:4});
+  await call('Emulation.setTouchEmulationEnabled',{enabled:mode==='touch',maxTouchPoints:mode==='touch'?1:0});
+  await go(files[tag]);
+  await wait('document.querySelector("#view3d")?.classList.contains("road-ready")');
+  await js(quiet);await js(instrument);
+  if(mode==='mouse'||mode==='touch')await pointer('#play',mode==='touch');
+  else {
+   if(width===390){await focus('.jumpDrive');await enter();await wait('document.activeElement.id==="play"');}
+   else {await focus(select);await tab();await wait('document.activeElement.id==="play"');}
+   const bef=await read();assert(bef.button==='시작'&&bef.active==='play'&&bef.focusVisible);
+   await enter();
+  }
+  if(['tab','other-focus','reset'].includes(mode)){
+   for(let i=0;i<140;i++){if(await js('document.querySelector("#play").disabled'))break;await sleep(5);}
+   assert(await js('document.querySelector("#play").disabled'),mode+' did not catch preparation');
+   if(mode==='tab')await tab();
+   else if(mode==='other-focus')await focus('#rewind');
+   else await pointer('#rewind');
+  }
+  if(mode!=='reset')await wait('!document.querySelector("#play").disabled && document.querySelector("#play").textContent==="일시정지"',150);
+  else {await wait('!document.querySelector("#play").disabled && document.querySelector("#runClock").textContent==="대기"');await sleep(320);}
+  const x=await read();
+  assert(x.focusOrigins?.[0]?.[0]===true,JSON.stringify(x));
+  if(mode==='keyboard'&&tag==='candidate'){
+   assert.equal(x.active,'play');assert(x.focusVisible);assert.equal(x.restores,2);
+   const pic=await call('Page.captureScreenshot',{format:'png'});fs.writeFileSync(path.join(dir,'focus-held-'+width+'.png'),Buffer.from(pic.data,'base64'));
+   await enter();await wait('document.querySelector("#play").textContent==="이어서"');
+  } else {
+   assert.notEqual(x.active,'play',mode+' unexpectedly restored focus');
+   if(mode==='other-focus'||mode==='reset')assert.equal(x.active,'rewind');
+   if(mode==='reset')assert.equal(x.panel,'대기');
+   if(mode==='keyboard'){const pic=await call('Page.captureScreenshot',{format:'png'});fs.writeFileSync(path.join(dir,'focus-dropped-'+width+'.png'),Buffer.from(pic.data,'base64'));}
+  }
+  results.push({tag,width,mode,...x});
+  console.log(JSON.stringify({tag,width,mode,active:x.active,focusVisible:x.focusVisible,restores:x.restores,focusOrigins:x.focusOrigins,button:x.button}));
+ }
+ assert.equal(exceptions.length,0,exceptions.join(';'));
+ fs.writeFileSync(path.join(dir,'keyboard-focus-proof.json'),JSON.stringify({browser:browser.product,results,exceptions,exact:expected},null,2));

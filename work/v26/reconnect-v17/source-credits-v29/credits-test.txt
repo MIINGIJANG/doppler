@@ -1,0 +1,54 @@
+
+ assert.match(hostGPU.gpu.auxAttributes?.glRenderer??'',/Metal Renderer.*Apple/i);
+ await call('Accessibility.enable',{});
+ const versions={before:['v28-baseline.html','ed541398655ea7eac08a09b79560ba195d38ed2585115d89b8b87f3fee8c31d7'],after:['credits-candidate.html','33d8909367ecdded1b07f5d02e1d5102b8d12756a1f2954f7800480bb2a3dfdc']};
+ for(const [tag,[f,h]] of Object.entries(versions))assert.equal(digest(path.join(dir,f)),h);
+ const proof={chrome:(await send('Browser.getVersion',{})).product,visits:[]};
+ const read=async()=>await js(`(()=>{
+ const q=s=>document.querySelector(s),b=s=>{const e=q(s),r=e?.getBoundingClientRect();return r?{x:r.x,y:r.y,w:r.width,h:r.height,b:r.bottom}:null};
+ const text=s=>q(s)?.textContent.trim();
+ const s=q('#sourceCredits');return {footer:!!q('.dashboardWrap footer'),oldNote:document.body.innerText.includes('창문과 음악은 휴대폰 아래에서 주행 중에도 바꿀 수 있어요.'),
+  total:document.documentElement.scrollHeight,over:document.documentElement.scrollWidth-document.documentElement.clientWidth,
+  visibleWarning:text('#demo .panelCaution'),warnRect:b('#demo .panelCaution'),title:text('section[aria-labelledby=setH] .sech h2'),
+  source:!!s,open:s?.open,sourceHeight:b('#sourceCredits summary')?.h,sourceText:s?.innerText,allContent:s?.textContent,
+  focus:document.activeElement?.tagName,url:document.activeElement?.getAttribute('href'),speed:text('#phSpd'),
+  controls:['#quietRun','#mic','#simSave','#file'].map(x=>document.querySelectorAll(x).length),
+  anchored:s?.closest('section')?.getAttribute('aria-labelledby'), audio:b('section[aria-labelledby=anaH]').b};
+ })()`);
+ const keyboard=async (key,code,num,txt)=>{await call('Input.dispatchKeyEvent',{type:'keyDown',key,code,windowsVirtualKeyCode:num,text:txt});await call('Input.dispatchKeyEvent',{type:'keyUp',key,code,windowsVirtualKeyCode:num});};
+ const open=()=>keyboard('Enter','Enter',13,'\r'),tab=()=>keyboard('Tab','Tab',9);
+ const cap=async(n)=>{const r=await call('Page.captureScreenshot',{format:'png'});fs.writeFileSync(path.join(dir,n+'.png'),Buffer.from(r.data,'base64'));};
+ for(const [width,height] of [[1366,900],[390,844],[320,700]]){
+  await call('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:false});
+  const row={width,height};
+  for(const [v,[f]] of Object.entries(versions)){
+   await go(f);
+   await wait('document.querySelector("#view3d")?.classList.contains("road-ready") && !!document.querySelector("#phSpd")');
+   const a=await read();
+   assert(a.warnRect?.h>0&&a.visibleWarning==='실차 미검증 · 주행 판단에 사용하지 마세요.'&&a.over===0);
+   assert.deepEqual(a.controls,[1,1,1,1]);assert.equal(a.speed,'60');
+   row[v]=a;
+   if(v==='before'){assert(a.footer&&a.oldNote&&!a.source);continue;}
+   assert(!a.footer&&!a.oldNote&&a.source&&!a.open&&a.anchored==='anaH'&&a.sourceHeight>=44&&a.total<=row.before.total-20,JSON.stringify({a,before:row.before}));
+   assert(!a.sourceText.includes('CAVEMOVE')&&a.allContent.includes('CAVEMOVE (Nikolaos Stefanakis 외)')&&a.allContent.includes('Tripo H2.5')&&a.allContent.includes('Blender')&&a.allContent.includes('평균값을 합성 설정에 반영'));
+   await js('document.querySelector("#simSave").focus();true');
+   await tab();
+   const focus=await read();assert.equal(focus.focus,'SUMMARY');
+   if(width===390)await cap('credits-closed-390');
+   await open();
+   const expanded=await read();
+   assert(expanded.open&&expanded.sourceText.includes('CAVEMOVE')&&expanded.sourceText.includes('CC BY 4.0'));
+   if(width===390)await cap('credits-open-390');
+   await tab();assert.equal((await read()).url,'https://doi.org/10.5281/zenodo.13594242');
+   await tab();assert.equal((await read()).url,'https://creativecommons.org/licenses/by/4.0/');
+   await js('document.querySelector("#sourceCredits summary").focus();true');await open();
+   assert(!(await read()).open);
+   const mute=await js('document.querySelector("#quietRun").click();document.querySelector("#quietRun").getAttribute("aria-pressed")');
+   assert.equal(mute,'true');
+   if(width===390||width===1366){await js('document.querySelector("#setH").scrollIntoView({block:"start",behavior:"instant"});true');await sleep(100);await cap('short-heading-'+width);}
+  }
+  proof.visits.push(row);
+  console.log(JSON.stringify({width,height,footerGone:!row.after.footer,helperGone:!row.after.oldNote,safety:row.after.visibleWarning,shrink:row.before.total-row.after.total,sourceControlH:row.after.sourceHeight,overflow:row.after.over}));
+ }
+ assert.equal(exceptions.length,0,exceptions.join(';'));
+ fs.writeFileSync(path.join(dir,'credits-proof.json'),JSON.stringify({...proof,exceptions},null,2));

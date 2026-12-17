@@ -1,0 +1,58 @@
+:root{--base:#f2f5f9;--ink:#142038;--sub:#52647c;--line:#dfe6ef;--blue:#195ce4;--soft:#eaf1ff;--shadow:0 1px 2px #112e5605,0 6px 20px #112e5606}
+body{font-kerning:normal}
+h2,.cardHead h2{font-weight:720;letter-spacing:-.035em}
+button{touch-action:manipulation}
+button:focus-visible,.secondary:focus-within{outline:3px solid #528eff;outline-offset:3px}
+.headTools button:nth-child(2),.secondary,.mainBtn,.iconbtn,.seg button,.rb-choice{border-radius:11px}
+.ic,.lens svg{stroke-linejoin:round;stroke-linecap:round}
+.viewer,.route,.card.cabin,.mix{border-color:var(--line)}
+.card.live{background:radial-gradient(ellipse at 48% 36%,#193961 0%,#102747 50%,#0b1a32 100%);box-shadow:0 6px 18px #122d5212}
+#signalReadout strong,dd{font-weight:720;letter-spacing:-.035em;font-variant-numeric:tabular-nums}
+#driveFacts .unit{font-weight:560;color:var(--sub);font-size:.64em;letter-spacing:0}
+#runClock{font-weight:620;color:#4b5b72}
+#driveFacts dt,#signalReadout>div{font-weight:560}
+#driveFacts dd{line-height:1.25}
+#state{font-variant-numeric:tabular-nums}
+.live[data-detected=true] #state{background:#ca2448}
+.live[data-detected=true] .radar .hot .wf{fill:#a72c50}
+.radar .rp{opacity:.72}
+.radar .hot .rp{opacity:1}
+#detailOpen b{white-space:nowrap;font-weight:620}
+#detailOpen #sub{margin-right:auto}
+#play{box-shadow:inset 0 1px 0 #ffffff2a,0 3px 7px #155be51e}
+.running #play{background:#182f51}
+#play[data-speed-error=true]{background:#405474}
+.route:has([aria-pressed=true]){background:#f7faff;box-shadow:inset 0 0 0 .5px var(--blue),0 4px 14px #2767d60b}
+.route:has([aria-pressed=true]) .preview h3{color:#154fcd}
+.route .preview p{line-height:1.35}
+.route .rb-choice[aria-pressed=true],.seg button[aria-pressed=true]{box-shadow:0 2px 5px #1358bd20}
+.keyHints{display:flex;align-items:center;gap:14px;color:var(--sub);font-size:12px}
+.keyHints span{display:flex;align-items:center;gap:5px}
+.keyHints kbd{padding:1px 6px;border:1px solid #d9e1ec;border-bottom-width:2px;border-radius:5px;background:white;font:600 11px/1.5 system-ui;letter-spacing:0}
+#routes .sectionHead{justify-content:flex-start}
+.sectionHead .condition{margin-left:auto}
+@media(max-width:1050px),(pointer:coarse){.keyHints{display:none}}
+@media(min-width:1121px){
+ .dashboardWrap{padding-top:20px}
+ .barWidth{height:66px}
+ .lvbar{padding:14px 18px}
+ #driveFacts dd{font-size:24px}
+ .sectionHead{gap:24px}
+}
+@media(hover:hover){
+ #play:not(:disabled):hover{filter:brightness(1.08)}
+ .iconbtn:hover{color:var(--blue)}
+}
+@media(prefers-reduced-motion:no-preference){
+ .cameraBar button:active svg,.headTools button:active svg,.iconbtn:active svg{transform:scale(.88)}
+ .iconbtn svg,.cameraBar button svg,.headTools button svg{transition:transform .23s var(--out)}
+ .route.tilt:after{opacity:.7}
+ .route.tilt{transform:perspective(1000px) translateY(-2px) rotateX(var(--rx)) rotateY(var(--ry))}
+ .route .preview svg{transition:transform .34s var(--out)}
+ .route.tilt .preview svg{transform:translateY(-2px)}
+ #play:before{transition:clip-path .2s var(--out)}
+ .radar .wf{transition:fill .15s}
+ dialog[open]{animation-duration:.26s}
+ #msgPanel.shown{transform:translateY(0)}
+ #msgPanel:not(.shown){transform:translateY(7px) scale(.985)}
+}

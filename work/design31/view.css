@@ -1,0 +1,53 @@
+#driveView{position:relative;isolation:isolate;container-type:inline-size}
+.lens{background:#142238cf;color:#fff;border-radius:14px;box-shadow:0 3px 10px #13223f24,inset 0 0 0 1px #ffffff26;backdrop-filter:blur(16px) saturate(1.18);-webkit-backdrop-filter:blur(16px) saturate(1.18);display:flex;align-items:center;font-size:13px;font-weight:620;letter-spacing:-.018em;white-space:nowrap}
+.view-tools,.cameraBar,.focusStatus{position:absolute;z-index:2}
+.view-tools{display:flex;align-items:center;inset:16px 16px auto;justify-content:space-between;pointer-events:none}
+.view-tools button{height:40px;gap:8px;padding:0 13px;pointer-events:auto}
+.view-tools .currentRoad svg:last-child{width:14px;color:#dfe6f4}
+.lens svg{display:block;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.cameraBar{left:16px;bottom:16px;padding:4px;gap:1px}
+.cameraBar button{color:#e8edf7;display:flex;align-items:center;justify-content:center;gap:5px;font-size:13px;border-radius:10px;padding:0 12px;min-height:33px;transition:background .15s,color .15s}
+.cameraBar [aria-pressed=true]{color:#112449;background:#fff;box-shadow:0 1px 3px #12283922}
+.cameraBar [aria-pressed=true] svg{color:var(--blue)}
+#focusView{justify-content:center;width:40px;padding:0}
+#focusView[aria-pressed=true] svg:first-child,#focusView[aria-pressed=false] svg+svg{display:none}
+@media(hover:hover){button.lens:hover{background:#0b172cf5}.cameraBar button[aria-pressed=false]:hover{background:#ffffff21;color:#fff}}
+.lens:focus-visible,.lens button:focus-visible{outline:3px solid #90c6ff;outline-offset:2px}
+.focusStatus{display:none;bottom:16px;right:16px;padding:0 16px;min-height:42px;font-variant-numeric:tabular-nums}
+#focusSpeed{font-weight:700;font-size:16px}
+#focusRead{display:flex;align-items:center;gap:7px;margin-left:14px;padding-left:14px;border-left:1px solid #ffffff42}
+#focusRead:before{content:"";display:block;width:6px;height:6px;border-radius:50%;background:#a7c5ee}
+.focusStatus.alert{background:#a71733ed}
+.alert #focusRead:before{background:white}
+body.focusDrive{overflow:hidden}
+.focusDrive .viewer{position:fixed;z-index:8;inset:0;height:100dvh;min-height:0;border:none;border-radius:0;background:#151e2c}
+.focusDrive .focusStatus{display:flex}
+.focusDrive .lvbar{padding:12px max(16px,calc((100vw - 980px)/2)) max(12px,env(safe-area-inset-bottom));background:#fff}
+.focusDrive #feedback{bottom:90px}
+#pickRoute{width:min(94vw,660px)}
+#pickRoute .scroller{padding:18px}
+#pickRoute .route{min-width:0}
+#pickRoute .preview{cursor:pointer}
+.lvbar.analyzing #play:before{clip-path:none;width:12px;height:12px;border-radius:2px}
+#mic.activeInput{background:#fff2f2;color:#bd2441;border-color:#ffc9cc}
+#mic.activeInput:before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+@container(max-width:635px){
+ .view-tools{inset:12px 12px auto}
+ .cameraBar{left:50%;transform:translateX(-50%);bottom:10px}
+ .cameraBar button{min-height:34px;padding-inline:10px}
+ .focusStatus{inset:64px auto auto 12px;min-height:35px;padding-inline:11px;font-size:12px}
+ #focusSpeed{font-size:13px}
+}
+@media(max-width:719px){
+ body:not(.focusDrive) #roadPicker{display:none}
+ .view-tools{justify-content:flex-end}
+ .focusDrive .view-tools{justify-content:space-between}
+ .focusDrive .lvbar{padding-inline:10px}
+ #pickRoute .scroller{padding:12px}
+}
+@media(max-height:480px) and (orientation:landscape){
+ .focusDrive .lvbar{padding-block:6px}
+ .focusDrive .lvbar button{min-height:38px}
+ .focusDrive .cameraBar{left:9px;bottom:9px;transform:none}
+ .focusDrive .cameraBar button{padding-inline:7px}
+}

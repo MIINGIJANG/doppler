@@ -1,0 +1,56 @@
+
+ const data={},pix={};
+ const cap=async(name,clip)=>{
+  const b=Buffer.from((await call('Page.captureScreenshot',{format:'png',...(clip?{clip}:{})})).data,'base64');
+  assert(b.length>45000,'blank '+name);
+  fs.writeFileSync(path.join(dir,name+'.png'),b);
+  return crypto.createHash('sha256').update(b).digest('hex');
+ };
+ const widths=[[1366,900],[390,844]],fixtures=[[0,60],[17,40],[53,80]];
+ for(const [width,height] of widths)for(const tag of (width===1366?['before','after']:['after','before'])){
+  await call('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:false});
+  await go('bridge-qa-'+tag+'.html');
+  await wait('document.querySelector("#view3d")?.classList.contains("road-ready") && typeof bridgeQAProof==="function"&&typeof bridgeQAInit==="function"');
+  for(const mode of ['standard','intersection','wall','tunnel']){
+   const clip=await js('bridgeQAFrame(5.25,'+JSON.stringify(mode)+')');
+   pix[tag+'-'+width+'-'+mode]=await cap(tag+'-'+width+'-'+mode,clip);
+  }
+  for(const [seed,speed] of fixtures){
+   const g=await js('bridgeQAInit('+seed+','+speed+')');
+   assert(g.a===0&&g.b>g.XI&&g.cars>0);
+   const dur=g.dur,point=g.XI/(speed/3.6);
+   const ts=Array.from({length:15},(_,i)=>i*dur/14).concat([point-2.3,point-1.1,point-.15,point+.9,point+2.25]);
+   if(speed===60)for(const mx of [255.999,256,256.001])ts.push(mx/(speed/3.6));
+   const measures=await js('('+JSON.stringify(ts)+').map(t=>{const c=bridgeQAFrame(t);return bridgeQAProof()})');
+   const closest=Math.min(...measures.map(x=>x.miss??1000));
+   assert(measures.every(x=>x.ctx&&x.calls>0&&x.tri>1000&&x.bridge.length>9&&x.scanned>100&&/Metal Renderer.*Apple/.test(x.renderer)));
+   if(tag==='after')assert(measures.every(x=>x.horizontal===0&&x.overlap===0&&x.miss>=.9),JSON.stringify({width,seed,closest,rows:measures.filter(x=>x.horizontal||x.miss<.9)}).slice(0,2500));
+   else assert(measures.some(x=>x.horizontal>30&&x.overlap>30),JSON.stringify({width,seed,measure:measures[0]}).slice(0,2500));
+   if(seed===0){
+    for(const [label,t] of [['early',point-2.3],['approach',point-1.1],['under',point-.15],['after',point+.9]]){
+     const clip=await js('bridgeQAFrame('+t+')');
+     pix[tag+'-'+width+'-'+label]=await cap(tag+'-'+width+'-'+label,clip);
+    }
+    const p=await js('(async()=>{const s=[];let last=null;for(let i=0;i<22;i++){const a=await new Promise(requestAnimationFrame),b=performance.now();bridgeQAFrame('+point+'-.8+i*.015);if(i>=4)s.push([performance.now()-b,a-last]);last=a}return s})()');
+    const median=a=>a.sort((x,y)=>x-y)[Math.floor(a.length/2)];
+    console.log('pacing',JSON.stringify({width,tag,CPU:median(p.map(x=>x[0])),raf:median(p.map(x=>x[1]))}));
+    data[tag+'-'+width+'-pace']=p;
+   }
+   data[tag+'-'+width+'-'+seed]={g,ts,measures};
+   console.log('geometry',JSON.stringify({tag,width,seed,route:[0,dur],closest,camFrames:ts.length,maxOverlaps:Math.max(...measures.map(x=>x.overlap)),drawCalls:measures[10].calls}));
+  }
+ }
+ for(const [width] of widths){
+  for(const mode of ['standard','intersection','wall','tunnel'])assert.equal(pix['before-'+width+'-'+mode],pix['after-'+width+'-'+mode],mode+' changed');
+  for(const [seed] of fixtures){
+   const a=data['before-'+width+'-'+seed],b=data['after-'+width+'-'+seed];
+   assert.deepEqual(a.g,b.g);assert.deepEqual(a.ts,b.ts);
+   for(let i=0;i<a.measures.length;i++){
+    assert.deepEqual(a.measures[i].bridge,b.measures[i].bridge);
+    assert.deepEqual(a.measures[i].cam,b.measures[i].cam);
+   }
+  }
+ }
+ assert.equal(exceptions.length,0,exceptions.join(';'));
+ fs.writeFileSync(path.join(dir,'overpass-webgl-proof.json'),JSON.stringify({device:hostGPU.gpu.auxAttributes?.glRenderer,chrome:(await send('Browser.getVersion',{})).product,results:data,images:pix,exceptions},null,2));
+ console.log('PASS: identical preserved views, actual overpass bounds/camera; 0 overlap for all 3 seeds at both widths');
