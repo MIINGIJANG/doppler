@@ -63,4 +63,4 @@ start doppler\Doppler-v24-3D.html
 긴급차량 사이렌을 소리로 감지하는 앱을 시험하는 3D 브라우저 주행 시뮬레이터. HTML, CSS, JavaScript(three.js, Web Audio)로 만들었어요.
 
 - 문서: [프로젝트 개요](docs/overview.md)
-- 개발: 장민기 (mingijang@yu.ac.kr)
+- 개발: 장민기 (min030415y11@icloud.com)
