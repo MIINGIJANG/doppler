@@ -61,12 +61,12 @@ footer .w{display:flex;flex-direction:column;align-items:center;gap:8px;text-ali
 <h1 class="rv">사이렌이 어디서<br>오는지.</h1>
 <p class="lead rv">구급차가 다가오는 도로를 3D로 달리며 사이렌 소리의 방향과 접근을 감지해요.</p>
 <div class="ctas rv"><a class="btn p" href="https://github.com/MIINGIJANG/doppler">GitHub에서 보기</a><a class="btn s" href="https://github.com/MIINGIJANG/doppler/blob/main/docs/overview.md">프로젝트 개요 보기 ›</a></div>
-<img class="dev rv" src="https://raw.githubusercontent.com/MIINGIJANG/doppler/main/docs/assets/demo-iphone.webp" alt="도플러 화면">
+<img class="dev" src="https://raw.githubusercontent.com/MIINGIJANG/doppler/main/docs/assets/demo-iphone.webp" alt="도플러 화면">
 </header>
 <section id="features"><h2 class="rv">짧게 보고,<br>바로 확인해요.</h2><div class="bento"><div class="card"><p class="n">01</p><h3>도로를 골라요</h3><p>반대 방향, 교차로, 고가도로, 내 방향 시나리오에서 구급차 출발 차선과 속도를 정해요.</p></div><div class="card"><p class="n">02</p><h3>소리로 감지해요</h3><p>차 안 마이크 두 개로 사이렌의 방향과 접근 여부를 실시간으로 추정해요.</p></div><div class="card"><p class="n">03</p><h3>브라우저에서만 돌아가요</h3><p>파일 하나로 열 수 있고 소리 분석도 기기 안에서 해요. 실차 검증은 아직이에요.</p></div></div></section>
 <section id="start"><h2 class="rv">시작하기</h2><ol class="steps rv"><li><span>저장소를 내려받고 <b>Doppler-v24-3D.html</b>을 브라우저로 여세요.</span></li><li><span>마이크를 시험하려면 <b>python3 -m http.server 8000</b>을 실행해 localhost로 여세요.</span></li><li><span><b>주행 시작</b>을 눌러 시나리오를 재생하세요.</span></li></ol></section>
 </main>
-<footer><div class="w"><span>개발: 장민기</span><span><a href="https://github.com/MIINGIJANG/doppler/blob/main/LICENSE">MIT License</a> · <a href="https://github.com/MIINGIJANG/doppler/issues">문제 제보</a> · <a href="https://github.com/MIINGIJANG/doppler/blob/main/SECURITY.md">보안</a></span></div></footer>
+<footer><div class="w"><span>개발: 장민기</span><span><a href="https://github.com/MIINGIJANG/doppler/blob/main/LICENSE">MIT License</a> · <a href="https://github.com/MIINGIJANG/doppler/issues">문제 제보</a> · <a href="https://github.com/MIINGIJANG/doppler/blob/main/SECURITY.md">보안</a></span><span>iPad Pro는 Apple Inc.의 상표예요.</span></div></footer>
 <script>
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
 document.querySelectorAll('.rv,.card').forEach((el,i)=>{if(el.classList.contains('card')){el.classList.add('rv');el.style.transitionDelay=(i%3)*80+'ms'}io.observe(el)});
