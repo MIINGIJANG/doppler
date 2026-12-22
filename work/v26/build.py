@@ -796,4 +796,79 @@ s=_sync_view(s)
 _sys.path.insert(0,str(r.parent.joinpath('polish37').resolve()))
 from build_view import apply as _finish_ui
 s=_finish_ui(s)
+_sys.path.insert(0,str(r.parent.joinpath('ui38').resolve()))
+from build38 import apply as _dashboard
+s=_dashboard(s)
+_sys.path.insert(0,str(r.parent.joinpath('review39').resolve()))
+from build39 import apply as _replay39
+s=_replay39(s)
+_sys.path.insert(0,str(r.parent.joinpath('nav40').resolve()))
+from nav40 import apply as _navigation40
+s=_navigation40(s)
+_sys.path.insert(0,str(r.parent.joinpath('clay41').resolve()))
+from clay41 import apply as _clay41
+s=_clay41(s)
+_sys.path.insert(0,str(r.parent.joinpath('final42').resolve()))
+from final42 import apply as _final42
+s=_final42(s)
+_sys.path.insert(0,str(r.parent.joinpath('refine43').resolve()))
+from refine43 import apply as _refine43
+s=_refine43(s)
+_sys.path.insert(0,str(r.parent.joinpath('nav44').resolve()))
+from nav44 import apply as _nav44
+s=_nav44(s)
+_sys.path.insert(0,str(r.parent.joinpath('auto45').resolve()))
+from auto45 import apply as _auto45
+s=_auto45(s)
+_sys.path.insert(0,str(r.parent.joinpath('city46').resolve()))
+from city46 import apply as _city46
+s=_city46(s)
+_sys.path.insert(0,str(r.parent.joinpath('light47').resolve()))
+from light47 import apply as _light47
+s=_light47(s)
+_sys.path.insert(0,str(r.parent.joinpath('qa48').resolve()))
+from qa48 import apply as _qa48
+s=_qa48(s)
+_sys.path.insert(0,str(r.parent.joinpath('weak49').resolve()))
+from weak49 import apply as _weak49
+s=_weak49(s)
+_sys.path.insert(0,str(r.parent.joinpath('weak50').resolve()))
+from weak50 import apply as _weak50
+s=_weak50(s)
+_sys.path.insert(0,str(r.parent.joinpath('extract52').resolve()))
+from extract52 import apply as _extract52
+s=_extract52(s)
+_sys.path.insert(0,str(r.parent.joinpath('bridge55').resolve()))
+from bridge55 import apply as _bridge55
+s=_bridge55(s)
+_sys.path.insert(0,str(r.parent.joinpath('yelp53').resolve()))
+from yelp53 import apply as _yelp53
+s=_yelp53(s)
+_sys.path.insert(0,str(r.parent.joinpath('all56').resolve()))
+from all56 import apply as _all56
+s=_all56(s)
+_sys.path.insert(0,str(r.parent.joinpath("corner57").resolve()))
+from corner57 import apply as _corner57
+s=_corner57(s)
+_sys.path.insert(0,str(r.parent.joinpath("return58").resolve()))
+from return58 import apply as _return58
+s=_return58(s)
+_sys.path.insert(0,str(r.parent.joinpath("review59").resolve()))
+from review59 import apply as _review59
+s=_review59(s)
+_sys.path.insert(0,str(r.parent.joinpath("arch60").resolve()))
+from arch60 import apply as _arch60
+s=_arch60(s)
+_sys.path.insert(0,str(r.parent.joinpath("scene61").resolve()))
+from scene61 import apply as _scene61
+s=_scene61(s)
+_sys.path.insert(0,str(r.parent.joinpath("light62").resolve()))
+from light62 import apply as _light62
+s=_light62(s)
+_sys.path.insert(0,str(r.parent.joinpath("speed63").resolve()))
+from speed63 import apply as _speed63
+s=_speed63(s)
+_sys.path.insert(0,str(r.parent.joinpath("motion64").resolve()))
+from motion64 import apply as _motion64
+s=_motion64(s)
 (r/'v26.html').write_text(s)

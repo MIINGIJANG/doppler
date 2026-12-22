@@ -1,0 +1,151 @@
+:root{--base:#eef2f7;--surface:#fff;--dock:#15243a;--blue:#165fe4;--shadow:0 3px 14px #15264009}
+#themeSwitch{height:40px;width:40px;min-height:40px;border-radius:50%;background:var(--fill);color:var(--ink)}
+#themeSwitch svg{width:19px;height:19px;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linejoin:round;stroke-linecap:round}
+#themeSwitch[aria-pressed=false] .sun,#themeSwitch[aria-pressed=true] .moon{display:none}
+.headTools{gap:12px}
+.top{background:var(--surface)}
+.viewer:has(#driveView:not([hidden])){background:transparent;border:0;box-shadow:none;overflow:visible;row-gap:12px}
+#driveView{border-radius:20px 0 0 20px;overflow:hidden}
+#navLive{border-radius:0 20px 20px 0;border-left:3px solid var(--base)}
+#navExpand{background:var(--surface);color:var(--ink)}
+#navExpand span{color:var(--blue);font-weight:650}
+.viewer .lvbar{padding:9px 15px;gap:16px;background:var(--surface);border-radius:18px;border:1px solid var(--line);box-shadow:0 5px 16px #182d4c0b}
+.viewer:has(#audioView:not([hidden])) .lvbar{border:none;box-shadow:none}
+.viewer .lvbar #play{border-radius:12px;min-height:44px}
+.viewer .timeline{min-width:0}
+#runClock{color:var(--sub)}
+#routeProgress{height:5px;background:var(--line)}
+#routeProgress::-webkit-progress-bar{background:var(--line)}
+#routeProgress::-webkit-progress-value{background:var(--blue)}
+#routeProgress::-moz-progress-bar{background:var(--blue)}
+.clockDigit{background:var(--surface)}
+.side{gap:12px}
+.card.live{background:radial-gradient(ellipse at 50% 41%,#183d65,#102540 54%,#0a192e 96%);padding:18px 20px 0;box-shadow:0 5px 16px #132a4510}
+.cardHead{min-height:33px}
+#state{font-size:12px;padding:7px 11px}
+#liveTitle{font-size:17px;gap:8px}
+.live .radar .rl{fill:#c9daef;font-size:15px;font-weight:570}
+.radar .dc .rp{display:none}
+.radar .wf{fill:#6a9aca}
+.live .radar .dc .arc{fill:none;stroke:#4978aa;stroke-width:5;opacity:.58;stroke-linecap:round}
+.live[data-sectors=true] .radar .dc.hot .arc{stroke:#ff6b81;opacity:1;stroke-width:7}
+.live[data-sectors=true] .radar .dc.hot .wf{fill:url(#alertFan)}
+.live[data-sectors=true] .radar .dc.hot .rl{fill:white;font-weight:780}
+.live[data-sectors=true] .radar .dc.hot .rp{display:block;fill:#fff;font-weight:760;font-size:15px}
+.live .radar .centerAuto{transform:scale(1.12)}
+.live[data-detected=true] .vehicleRing{stroke:#ff738b;opacity:.86}
+.live[data-detected=true] #state{background:#bd193d}
+#signalReadout{background:#98b7df0e;border:1px solid #b5c8ed19;border-radius:13px;padding:9px 2px;margin-block:3px 10px;font-size:12px}
+#signalReadout:after{top:calc(50% - 14px)}
+#signalReadout strong{font-size:19px}
+#detailOpen{min-height:41px;font-size:12px;color:#cee1f6;border:0}
+#detailOpen b{color:white}
+#detailOpen .ic{flex-shrink:0}
+.cabin{padding:16px 19px 10px}
+#driveFacts{padding-bottom:11px}
+.toggles{padding-top:5px}
+.routes{margin-top:18px}
+.sectionHead .condition button{background:var(--surface);border:1px solid var(--line);padding:0 12px;border-radius:11px}
+#routes .sectionHead{margin-bottom:11px}
+#routes .routeBoard{gap:12px}
+.route{border-radius:16px}
+.route:has([aria-pressed=true]) .preview h3{color:var(--blue)}
+.route:has([aria-pressed=true]) .preview h3:after{display:inline-block;content:"";width:6px;height:6px;background:currentColor;border-radius:50%;margin:0 0 3px 7px}
+.preview{height:80px}
+.preview:focus-visible{outline:2px solid var(--blue);outline-offset:-3px;border-radius:12px}
+#laneTxt{text-align:center;color:var(--sub);font-size:13px}
+.focusDrive .viewer:has(#driveView:not([hidden])){background:#0d192b;row-gap:0}
+.focusDrive #driveView{border-radius:0}
+.focusDrive .viewer .lvbar{margin:0 auto max(10px,env(safe-area-inset-bottom));width:min(940px,calc(100% - 24px))}
+.focusDrive .focusStatus{bottom:15px}
+.focusDrive #feedback{bottom:90px}
+@media(min-width:1031px){
+ .hero{grid-template-columns:minmax(0,1fr) clamp(316px,26vw,410px);gap:16px}
+ .viewer:has(#driveView:not([hidden])){grid-template-columns:minmax(0,1fr) clamp(250px,21vw,332px)}
+ .dial{min-height:210px}
+}
+@media(min-width:720px) and (max-width:1030px){
+ .hero:has(#driveView:not([hidden])) .side{grid-template-columns:1.32fr 1fr}
+ .hero:has(#driveView:not([hidden])) .card.live{display:grid;grid-template: auto 1fr auto / 1.36fr 1fr;column-gap:10px;padding:10px 15px 0}
+ .hero:has(#driveView:not([hidden])) :is(.cardHead,#detailOpen){grid-column:1/-1}
+ .hero:has(#driveView:not([hidden])) .dial{min-height:142px}
+ .hero:has(#driveView:not([hidden])) #signalReadout{display:flex;flex-direction:column;justify-content:space-evenly;gap:8px}
+ .hero:has(#driveView:not([hidden])) #signalReadout:after{display:none}
+ .hero:has(#driveView:not([hidden])) .cabin{align-self:stretch;display:grid;align-content:space-evenly}
+ .viewer .lvbar{gap:8px;padding:9px}
+ #routes .routeBoard{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:719px){
+ .headTools{gap:0}
+ #themeSwitch{width:36px;height:36px;min-height:36px}
+ .card.live{padding:13px 15px 0}
+ #driveView{border-radius:16px 16px 0 0}
+ #navLive{border-left:0;border-radius:0 0 16px 16px}
+ .viewer:has(#driveView:not([hidden])){row-gap:0;grid-template-rows:minmax(230px,1fr) 290px auto}
+ .viewer .lvbar{gap:7px;margin-top:9px;padding:7px 10px;border-radius:15px}
+ .viewer .lvbar #play{min-width:86px;padding-inline:8px}
+ .live .radar .rl{font-size:17px}
+ #signalReadout{align-self:center;padding:13px 7px;min-height:133px}
+ .sectionHead .condition button{padding:0 8px;gap:6px}
+ .preview{height:73px}
+ #routes .routeBoard{gap:9px}
+ .focusDrive .focusStatus{bottom:auto}
+}
+@media(max-width:365px){
+ .brand{gap:5px;font-size:19px}
+ .headTools button,.headTools button:nth-child(2){width:37px}
+ #routeHeading{font-size:16px}
+ .sectionHead .condition button{font-size:11px}
+ .viewer .lvbar{gap:5px;padding-inline:7px}
+}
+html[data-appearance=dark]{color-scheme:dark;--base:#0b111b;--surface:#151f30;--card:var(--surface);--ink:#eef4ff;--sub:#b5c4dc;--mute:#97abc8;--fill:#22324a;--line:#2b3b53;--soft:#1a345b;--blue:#82b6ff;--red:#ff7186;--shadow:0 3px 12px #03091435}
+[data-appearance=dark] :is(.headTools,dt,.preview p,.toggles button,.lab,.iconbtn,.secondary,.legend,.panelCaution,.condition button){color:var(--sub)}
+[data-appearance=dark] :is(dialog,.headTools button:nth-child(2),.secondary,#chartEmpty,.dialogTop,.dialogEnd){background:var(--surface);border-color:var(--line);color:var(--ink)}
+[data-appearance=dark] :is(.rb-choice,.seg button,.iconbtn:hover,#phoneDock,.phoneActions){background:var(--fill);color:var(--ink)}
+[data-appearance=dark] .route:has([aria-pressed=true]){background:#162941;border-color:#629dee}
+[data-appearance=dark] .route:has([aria-pressed=true]) .rb-choice[aria-pressed=false]{background:#223d5e;color:#c6e1ff}
+[data-appearance=dark] :is(.mainBtn,.rb-choice[aria-pressed=true],.seg button[aria-pressed=true],.toggles [aria-pressed=true] .switch){background:#2262d5;color:#fff}
+[data-appearance=dark] .running #play{background:#305680}
+[data-appearance=dark] .ph-screen{color:#172331}
+[data-appearance=dark] .ph-screen .ph-turn,[data-appearance=dark] .ph-ban{color:white}
+[data-appearance=dark] .keyHints kbd{background:var(--fill);border-color:var(--line)}
+[data-appearance=dark] .plan{filter:brightness(.82) saturate(.92)}
+[data-appearance=dark] .card.live{box-shadow:inset 0 0 0 1px #2a4061}
+[data-appearance=dark] .switch{background:#42516b}
+[data-appearance=dark] .switch:before{border-color:#2465ed}
+[data-appearance=dark] .clockDigit{color:var(--sub)}
+@media(prefers-reduced-motion:no-preference){
+ .vehicleRing{transition:stroke .17s,opacity .17s}
+ .radar .arc{transition:stroke .15s,opacity .15s}
+ #themeSwitch svg{animation:swapIn .24s var(--out)}
+}
+@container(max-width:315px){
+ .viewer:has(#driveView:not([hidden])) .cameraBar{flex-direction:column;gap:2px}
+}
+@media(min-width:720px) and (max-width:1030px){
+ .hero:has(#driveView:not([hidden])) .card.live{min-height:0}
+ .hero:has(#driveView:not([hidden])) .dial{height:clamp(168px,22vw,210px)}
+ .hero:has(#driveView:not([hidden])) #signalReadout:after{display:none}
+}
+[data-appearance=dark] .plan{filter:none}
+[data-appearance=dark] .plan>path[fill="#d9e0ec"]{fill:#33455d}
+[data-appearance=dark] .plan>path[stroke=white]{stroke:#9facc0}
+[data-appearance=dark] .ph-screen{background:#192639;color:#edf4ff}
+[data-appearance=dark] .ph-screen .ph-bot{background:#172338;box-shadow:0 3px 13px #0004}
+[data-appearance=dark] .ph-screen .ph-spd{color:#a0ccff;background:#253c60}
+[data-appearance=dark] .ph-screen .ph-spd small,[data-appearance=dark] .tripInfo{color:#bdcfea}
+[data-appearance=dark] .tripInfo b{color:#fff}
+[data-appearance=dark] .tripLine{background:#344560}
+[data-appearance=dark] .ph-icons{filter:invert(1)}
+[data-appearance=dark] .ph-turn.normal,[data-appearance=dark] .ph-turn.approach{background:#122c4e}
+[data-appearance=dark] .ph-home{background:#f2f5fa}
+[data-appearance=dark] .brand{color:#f2f6fc}
+[data-appearance=dark] .secondary:hover,[data-appearance=dark] .rb-choice[aria-pressed=false]:hover{background:#304464;color:#fff}
+[data-appearance=dark] .live #detailOpen{color:#dce9fa}
+[data-appearance=dark] #navLive .ph-bot,[data-appearance=dark] #phoneDock .ph-bot{background:#172338}
+[data-appearance=dark] #navLive .ph-spd{background:#253c60;color:#a0ccff}
+[data-appearance=dark] #navLive .ph-spd small{color:#bdcfea}
+@container(max-width:315px){
+ .cameraBar .slideRail{display:none}
+ .cameraBar button[aria-pressed=true]{background:white!important}
+}

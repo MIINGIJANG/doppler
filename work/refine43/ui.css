@@ -1,0 +1,86 @@
+:root{--card43:18px;--small43:12px;--lift43:0 3px 14px #14284509;--base:#f2f4f7}
+:root[data-appearance=dark]{--base:#10141c;--surface:#1a212d;--fill:#252f3e;--sub:#afbbcd;--line:#303c4e;--lift43:0 4px 14px #0002}
+.top{box-shadow:0 1px 0 var(--line);border:0}
+.barWidth .brand{font-size:22px;letter-spacing:-.05em}
+.headTools button,.top nav button{font-weight:650}
+:is(.headTools,.dialogTop,.lvbar,.cardHead,.cameraBar) .ic{width:19px;height:19px;stroke-width:1.8}
+:is(.route,.card,.viewer .lvbar){border:0;border-radius:var(--card43);box-shadow:var(--lift43)}
+.route{background:var(--surface);padding:12px}
+.route:has([aria-pressed=true]){box-shadow:inset 0 0 0 1.5px var(--blue)}
+.route:has([aria-pressed=true]) .preview h3:after{display:none}
+.route .preview h3,.drawer .scroller h3{font-size:15px;font-weight:700}
+#routes .sectionHead h2,#liveTitle,.dialogTop h2{font-weight:720;font-size:17px;letter-spacing:-.035em}
+.viewer .lvbar{padding:10px 12px;gap:10px}
+.viewer .lvbar #rewind{order:-1}
+.viewer .lvbar #play{min-width:106px}
+.viewer .timeline{flex:1;display:grid;grid-template-columns:minmax(24px,1fr) auto;gap:12px;align-items:center}
+.viewer .timeline #routeProgress{width:100%}
+#runClock,#liveScore,#liveDir,#driveSpeed,#state,#focusSpeed,.bandLabels,.reportGrid{font-variant-numeric:tabular-nums}
+.viewer #runClock{min-width:88px;text-align:center;white-space:nowrap;font-size:12px}
+.viewer .lvbar #openReport{color:var(--ink);background:var(--fill);border-radius:var(--small43);min-height:40px}
+.card.live{background:linear-gradient(155deg,#192e49,#0d1c30);transition:box-shadow .28s ease}
+.card.live[data-detected=true]{box-shadow:inset 0 0 0 2px #fc687b80,0 4px 16px #bd173015}
+#signalReadout{border:0;background:#ffffff0b;border-radius:var(--small43)}
+#signalReadout #liveDir{font-size:20px;font-weight:720;color:white}
+#signalReadout #liveScore{font-size:17px;color:#c7d9f3}
+#signalReadout strong{line-height:1.4;min-height:28px}
+.card.live[data-sectors=true] #liveDir{color:#ff9faa}
+#state{transition:background-color .22s,color .22s}
+#settings .dialogTop{border:none;padding-bottom:12px}
+.jump43{display:flex;gap:4px;margin:0 18px 12px;padding:4px;background:var(--fill);border-radius:14px}
+.jump43 button{flex:1;min-height:36px;border-radius:10px;font-size:13px;color:var(--sub);font-weight:650}
+.jump43 button[aria-pressed=true]{background:var(--surface);color:var(--ink);box-shadow:var(--lift43)}
+#settings .scroller{background:var(--base);padding:12px 16px;overscroll-behavior:contain}
+#settings .scroller section{margin:0 0 12px;padding:16px;border:0;background:var(--surface);border-radius:var(--card43);box-shadow:var(--lift43);outline:none}
+#settings .scroller section:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+#settings .field .lab{font-size:14px;font-weight:620}
+#settings .dialogEnd{padding-bottom:max(14px,env(safe-area-inset-bottom))}
+#driveReport .reportGrid{gap:10px}
+#driveReport .reportGrid div{border-radius:var(--small43)}
+#driveReport #firstAlert{color:var(--blue)}
+#driveReport #bands{height:20px;border-radius:6px;margin:12px 0 5px}
+#bands i.known{box-shadow:inset 0 -9px var(--blue)}
+#bands b{position:absolute;top:0;bottom:0;width:2px;background:var(--ink);box-shadow:0 0 0 1px var(--surface);z-index:1}
+#driveReport .help,#rateNote{line-height:1.55;font-size:13px}
+.focusDrive .viewer .lvbar{border-radius:20px;box-shadow:0 8px 24px #0003}
+.focusDrive .focusStatus{backdrop-filter:blur(16px)}
+button{touch-action:manipulation}
+button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+@media(min-width:720px){.barWidth{height:60px}.headTools{gap:6px}}
+@media(hover:hover){.route:hover{background:color-mix(in srgb,var(--blue) 4%,var(--surface))}.jump43 button:hover,.headTools button:hover{color:var(--blue)}}
+@media(prefers-reduced-motion:no-preference){
+ :is(.lvbar,.jump43,.headTools,.route,.cameraBar,.dialogEnd) button{transition:scale .14s,background-color .18s,color .18s}
+ button:enabled:active{scale:.97}
+ .route{transition:box-shadow .21s,background .18s}
+ #settings[open]{animation:enter43 .24s var(--out)}
+ #settings[data-leaving]::backdrop{animation:veil .17s reverse both}
+ .preparing #routeProgress{opacity:.8;animation:load43 .85s ease-in-out infinite alternate}
+ #driveReport[open] #bands{animation:band43 .36s ease-out}
+}
+@keyframes enter43{from{transform:translateX(100%)}}
+@keyframes load43{to{opacity:.4}}
+@keyframes band43{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+@media(max-width:719px){
+ :root{--card43:15px}
+ .barWidth{grid-template-rows:48px 42px}
+ .barWidth .brand{font-size:20px}
+ .headTools button,#themeSwitch{width:40px;height:40px;min-height:40px}
+ .viewer .lvbar{padding:6px 8px;gap:5px}
+ .viewer .lvbar #play{min-width:80px;padding-inline:8px}
+ .viewer .lvbar .iconbtn{width:38px;min-width:38px;height:42px}
+ .viewer .lvbar #openReport{padding-inline:8px;min-width:0}
+ .viewer .timeline{grid-template-columns:1fr;gap:3px}
+ .viewer #runClock{font-size:11px;min-width:0;letter-spacing:-.04em}
+ .route button,.drawer .seg button{min-height:40px}
+ .route{padding:10px}
+ #routes .routeBoard{gap:9px}
+ .sectionHead .keyHints{display:none}
+ .focusDrive .viewer:has(#driveView:not([hidden])){height:100dvh;min-height:0}
+ .focusDrive .viewer .lvbar{width:calc(100% - 12px);margin-bottom:max(6px,env(safe-area-inset-bottom))}
+}
+@media(max-width:370px){.viewer .lvbar .timeline{grid-row:1;grid-column:1/-1;grid-template-columns:1fr auto;gap:8px}.viewer .lvbar{display:grid;grid-template-columns:auto 1fr auto auto}.viewer .lvbar #rewind{order:0}}
+#settings .seg button[aria-pressed=true]{background:#235ed1;color:white;border-color:transparent}
+#settings .jump43 button[aria-pressed=true]{color:var(--blue);font-weight:720}
+[data-appearance=dark] #settings .jump43 button[aria-pressed=true]{color:#a5caff}
+@media(max-width:719px){#chooseScenario{min-height:40px;flex-shrink:0}}
+@media(max-width:370px){.barWidth nav{gap:6px}.barWidth nav button:not(#chooseScenario){font-size:12px}}

@@ -13,4 +13,5 @@ jobs:
           node-version: "22"
       - run: python3 work/v26/build.py
       - run: cmp work/v26/v26.html Doppler-v24-3D.html
-      - run: python3 work/polish37/check.py Doppler-v24-3D.html
+      - run: node work/motion64/test.cjs Doppler-v24-3D.html
+      - run: node work/motion64/brake.mjs Doppler-v24-3D.html

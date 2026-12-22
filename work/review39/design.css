@@ -1,0 +1,64 @@
+#driveReport{width:min(94vw,495px)}
+#driveReport .scroller{padding:15px 22px 22px}
+#reportSummary,#rateNote,.bandLabels,.reportKey{color:var(--sub);font-size:13px;line-height:1.55}
+#reportSummary{font-weight:620}
+.reportGrid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-block:16px}
+.reportGrid div{padding:13px 15px;font-size:13px;color:var(--sub);background:var(--base);border-radius:14px}
+.reportGrid strong{display:block;font-size:23px;font-weight:700;color:var(--ink);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.reportKey,.reviewLinks,.bandLabels,.scrubRow,.rates,.indicators{display:flex;align-items:center;gap:12px}
+.reportKey span:before{content:'';display:inline-block;width:8px;height:8px;margin-right:6px;border-radius:50%;background:#ed4668}
+.reportKey span+span:before{background:var(--blue)}
+#bands{height:12px;position:relative;margin:8px 0 3px;border-radius:8px;background:var(--fill);overflow:hidden}
+#bands i{position:absolute;top:0;bottom:0;background:#ed4668}
+#bands i.known{box-shadow:inset 0 -5px var(--blue)}
+.bandLabels{justify-content:space-between;font-size:11px}
+#rateNote{margin-top:12px}
+.reviewLinks{margin-top:18px;gap:8px}
+.reviewLinks button{flex:1;font-size:14px;padding-inline:6px;min-height:44px}
+#openReport{color:var(--blue);font-size:13px;background:var(--soft);border-radius:10px;padding:0 12px;white-space:nowrap;min-height:38px}
+#driveView[hidden]~.lvbar #openReport{display:none}
+.replayBar{grid-column:1/-1;padding:9px 17px 10px;background:var(--surface);color:var(--ink);border-radius:18px;border:1px solid var(--line);box-shadow:var(--shadow)}
+.scrubRow{justify-content:center}
+.scrubRow b{font-size:13px;color:var(--blue)}
+#reviewSeek{flex:1;min-width:36px;accent-color:var(--blue);cursor:pointer;height:28px}
+#reviewClock{font-size:13px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.scrubRow button{min-height:38px;font-size:13px}
+.rates{gap:0;background:var(--fill);padding:3px;border-radius:11px}
+.rates button{width:50px;min-height:32px;border-radius:8px;color:var(--sub)}
+.rates [aria-pressed=true]{background:var(--surface);box-shadow:0 2px 5px #12284912;color:var(--blue)}
+#reviewPlay{min-width:96px}
+#reportAgain{margin-left:auto;color:var(--blue)}
+#reviewExit{color:var(--ink)}
+.focusDrive .replayBar{width:min(940px,98%);margin:0 auto 8px}
+.indicators{justify-content:space-between;gap:6px;padding-top:6px;border-top:1px solid var(--line);margin-top:4px;color:var(--sub);font-size:12px;font-weight:580}
+.indicators button{width:64px;min-height:33px;border-radius:10px;background:var(--fill);color:var(--sub)}
+.indicators svg{width:26px;height:18px;fill:currentColor}
+.indicators button[aria-pressed=true]{color:#995606;background:#ffe6b6}
+.reviewing :is(.indicators,.toggles){display:none}
+.reviewing .cabin:after{content:'녹화 구간 복기 중 · 실시간 제어 꺼짐';display:block;font-size:12px;color:var(--sub);text-align:center;padding:13px 0}
+.reviewing .dial{max-height:300px}
+@media(prefers-reduced-motion:no-preference){
+ .live[data-detected=true] .vehicleRing{animation:ping39 1.65s ease-out 2}
+ .live[data-sectors=true] .dc.hot .arc{animation:sector39 .46s var(--out)}
+ .lvbar.running~* .indicators button[aria-pressed=true]{animation:none}
+}
+@keyframes ping39{0%{transform:scale(.96);opacity:1}90%{transform:scale(1.24);opacity:.12}}
+@keyframes sector39{from{stroke-width:11;opacity:.45}}
+@media(max-width:719px){
+ .replayBar{padding:6px 9px;margin-top:8px}
+ .scrubRow{gap:7px}
+ .scrubRow button,.scrubRow b,#reviewClock{font-size:12px}
+ #reviewPlay{min-width:65px;padding-inline:5px}
+ .rates button{width:34px}
+ #openReport{padding:0 7px;font-size:12px}
+ .viewer .lvbar{gap:6px}
+ .viewer:has(.replayBar:not([hidden])){height:clamp(640px,88svh,822px)}
+}
+@media(max-width:370px){
+ .rates button{width:28px}
+ .scrubRow{gap:5px}
+ #driveReport .scroller{padding-inline:12px}
+ .reportGrid strong{font-size:19px}
+ .viewer .lvbar:has(#openReport:not([hidden])) #play{min-width:69px;font-size:12px;padding:3px}
+ .viewer .lvbar:has(#openReport:not([hidden])) .iconbtn{width:34px}
+}

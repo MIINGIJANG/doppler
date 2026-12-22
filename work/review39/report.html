@@ -1,0 +1,15 @@
+<dialog id="driveReport" aria-labelledby="reportTitle">
+ <div class="dialogTop"><h2 id="reportTitle">주행 리포트</h2><button class="iconbtn close" aria-label="닫기" data-close>✕</button></div>
+ <div class="scroller">
+  <div id="reportSummary"></div>
+  <div class="reportGrid">
+   <div>최초 감지<strong id="firstAlert"></strong></div><div>최초 감지 거리<strong id="firstDistance"></strong></div>
+   <div>감지 유지 시간<strong id="alertTime"></strong></div><div>8방향 일치율<strong id="hitRate"></strong></div>
+  </div>
+  <div class="reportKey"><span>사이렌 감지</span><span>방향 표시</span></div>
+  <div id="bands" aria-hidden="true"></div><div class="bandLabels"><span>0초</span><span id="reportEnd"></span></div>
+  <p id="rateNote"></p>
+  <p class="help">모의 주행에서 음원과 내 차의 위치를 비교한 결과입니다. 실제 도로에서의 감지 성능을 보장하지 않습니다.</p>
+  <div class="reviewLinks"><button id="viewStart" class="secondary">처음부터 보기</button><button id="viewFirst" class="mainBtn">감지 직전 보기</button></div>
+ </div>
+</dialog>

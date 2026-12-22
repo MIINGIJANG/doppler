@@ -13,6 +13,7 @@
 
 | Revision date <img width="10%"> | Version # <img width="10%"> | Description <img width="10%"> | Author <img width="10%"> |
 | --- | --- | --- | --- |
+| 2026년 12월 21일 | 개발판 64 | 장면·조명·교통 움직임 개선 | 장민기 |
 | 2026년 12월 17일 목요일 <img height="50"> | v1.0 | 소스코드 공개 · 문서 정리 | 장민기 |
 
 ---
@@ -26,7 +27,7 @@
 | 실행본 | `Doppler-v24-3D.html` (HTML·CSS·JavaScript 한 파일, 약 4MB) |
 | 3D | three.js (MIT)를 파일 안에 포함 |
 | 소리 분석 | FFT 기반 분석기와 차 안 마이크 2개 패턴 모델 (브라우저 안에서 실행) |
-| 빌드 | Python 3 (`work/v26/build.py`), 검사는 `work/polish37/check.py` |
+| 빌드 | Python 3 (`work/v26/build.py`), 검사는 `work/motion64/test.cjs` |
 | 테스트 | 통합본 재빌드 일치 확인 + 구문·설정 검사 (GitHub Actions) |
 | 서버 · 로그인 | 없음 |
 
@@ -50,7 +51,8 @@
 ```sh
 python3 work/v26/build.py
 cmp work/v26/v26.html Doppler-v24-3D.html
-python3 work/polish37/check.py Doppler-v24-3D.html
+node work/motion64/test.cjs Doppler-v24-3D.html
+node work/motion64/brake.mjs Doppler-v24-3D.html
 ```
 
 브라우저 프로필·캐시, 로그, 원시 음원·대용량 중간 데이터, 비공개 발표·배포 기록은 포함하지 않았습니다. 이전 자산·검증 스크립트 일부에는 별도 도구나 테스트 입력이 필요합니다.

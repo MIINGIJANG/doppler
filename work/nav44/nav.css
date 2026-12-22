@@ -1,0 +1,17 @@
+.ph-screen #phBan .ph-appi[data-sector]:not([data-sector=hold]) svg{display:none}
+.ph-screen #phBan .ph-appi[data-sector]:not([data-sector=hold])::after{content:"";display:block;background:white;width:18px;height:18px;clip-path:polygon(50% 0,96% 46%,83% 59%,60% 36%,60% 100%,40% 100%,40% 36%,17% 59%,4% 46%);transform:rotate(var(--turn))}
+.ph-screen .ph-turn.slowing .ph-ti{background:#965103}
+.ph-screen .ph-turn.slowing .ph-lanes svg:nth-child(2){background:#ffe1ac;color:#623501}
+.ph-screen .ph-spd #phSpd{font-weight:760;font-size:23px}
+.ph-screen .ph-bot .ph-spd.stopped{background:#ffebdf;color:#923e19}
+.ph-screen .ph-bot .ph-spd.stopped small{color:#853d20}
+.ph-screen #tripTitle{font-size:15px;letter-spacing:-.035em;font-variant-numeric:tabular-nums}
+.ph-screen #tripTime{font-size:11.5px}
+.ph-screen .tripLine{height:3px}
+@media(max-width:719px){
+ #navLive #phBan{top:92px;padding:6px 9px}
+ #navLive #phBan .ph-appi{height:28px;flex-basis:28px}
+ #navLive #phBan.small .ph-appi{height:23px;flex-basis:23px}
+ #navLive #phBan .ph-bt b{font-size:12px}
+ #navLive #phBan .ph-bt span{font-size:12px;line-height:1.35}
+}
