@@ -13,6 +13,7 @@
 
 | Revision date <img width="10%"> | Version # <img width="10%"> | Description <img width="10%"> | Author <img width="10%"> |
 | --- | --- | --- | --- |
+| 2026년 12월 27일 일요일 <img height="50"> | v1.2 (개발판 75) | Blender 차량·거리 모델, 화면 구성 전면 개편 | 장민기 |
 | 2026년 12월 21일 월요일 <img height="50"> | v1.1 (개발판 64) | 장면·조명·교통 움직임 개선 | 장민기 |
 | 2026년 12월 17일 목요일 <img height="50"> | v1.0 | 소스코드 공개 · 문서 정리 | 장민기 |
 
@@ -24,7 +25,7 @@
 
 | 항목 | 내용 |
 |------|------|
-| 실행본 | `Doppler-v24-3D.html` (HTML·CSS·JavaScript 한 파일, 약 4MB) |
+| 실행본 | `Doppler-v24-3D.html` (HTML·CSS·JavaScript 한 파일, 약 5.4MB) |
 | 3D | three.js (MIT)를 파일 안에 포함 |
 | 소리 분석 | FFT 기반 분석기와 차 안 마이크 2개 패턴 모델 (브라우저 안에서 실행) |
 | 빌드 | Python 3 (`work/v26/build.py`), 검사는 `work/motion64/test.cjs` |
@@ -38,7 +39,7 @@
 | 경로 | 내용 |
 |------|------|
 | `Doppler-v24-3D.html` | 현재 실행본 |
-| `outputs/` | 이전 데모와 Clay, Pearl, Rescue 모델의 Blender 원본, GLB, 이미지 |
+| `outputs/` | 현재 모델 원본(Road-75), 이전 데모와 Clay, Pearl, Rescue 모델의 Blender 원본, GLB, 이미지 |
 | `work/` | 초기 기획, HTML, UI·3D 변경 코드, 빌드·테스트 스크립트, 시뮬레이션 사례 |
 | `docs/` | 소개 페이지와 이미지 |
 
@@ -62,6 +63,7 @@ node work/motion64/brake.mjs Doppler-v24-3D.html
 ## 4. 한계와 출처
 
 - 실차 검증은 하지 않았고 시뮬레이션 결과입니다. 교육·실험용이며 실제 주행 판단에 사용하지 마세요.
-- 구급차 차체 형상은 Tripo H2.5로 만든 참고 모델을 Blender로 재구성했습니다.
+- 차량, 건물, 나무, 가로 시설 모델은 Blender(Python 코드, `work/model75`)로 직접 만들었습니다. 이전 개발판의 구급차(`outputs/Rescue*`)는 Tripo H2.5로 만든 참고 모델을 재구성한 것입니다.
+- 차량과 간판의 글자는 Pretendard (SIL Open Font License 1.1)입니다.
 - 차내 합성 소음 레벨에는 CAVEMOVE (Nikolaos Stefanakis 외) 평균값을 반영했고, 해당 데이터는 CC BY 4.0입니다.
 - 3D 렌더링에는 three.js (MIT License)를 포함합니다. 참고 자료와 크레딧은 HTML 안 "출처·라이선스"에도 있습니다.

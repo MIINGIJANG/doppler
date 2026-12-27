@@ -12,6 +12,8 @@ def lod(mesh,ratio):
         o=bpy.data.objects.new('l',me);bpy.context.scene.collection.objects.link(o);m=o.modifiers.new('d','DECIMATE');m.ratio=ratio
         e=bpy.data.meshes.new_from_object(o.evaluated_get(bpy.context.evaluated_depsgraph_get()));e.calc_loop_triangles()
         if not len(e.loop_triangles):continue
+        lo,hi=p.min(0),p.max(0)   # 줄이면서 원래 크기 밖으로 튀어나간 점을 되돌린다
+        for v in e.vertices:v.co=np.clip(v.co,lo,hi).tolist()
         T=BVHTree.FromPolygons([tuple(v) for v in p.tolist()],[tuple(t) for t in i.tolist()]);P=[];N=[];C=[];I=[];M={}
         for t in e.loop_triangles:
             f=e.polygons[t.polygon_index].normal

@@ -11,9 +11,13 @@
 
 ## 2026-12-27 개발 브랜치
 
-[인수인계와 빌드 방법](CLAUDE.md) · [주행 화면](work/qa73/drive.jpg) · [통합 검사](work/qa73/verify.sh)
+[인수인계와 빌드 방법](CLAUDE.md) · [주행 화면](work/qa75/drive.jpg) · [통합 검사](work/qa73/verify.sh)
 
-카메라와 터널 조명, 내비게이션, 도시 모델, 교통 흐름, 구급차 양보, 경고 재확인과 판단 상세를 업데이트했어요.
+차량 8종과 건물, 나무, 가로 시설을 Blender로 새로 만들고 하늘과 빛을 바꿨어요. 휴대폰 첫 화면에서 도로 장면, 감지 결과, 재생 버튼이 함께 보이도록 화면을 다시 짰어요.
+
+<img src="work/qa75/start.jpg" width="240"> <img src="work/qa75/drive.jpg" width="240"> <img src="work/qa75/cross.jpg" width="240">
+
+카메라와 터널 조명, 내비게이션, 교통 흐름, 구급차 양보, 경고 재확인도 함께 업데이트했어요.
 
 ## 이전 개발 기록 (2026-12-21)
 

@@ -137,4 +137,5 @@ for(const end of [-255,235]){""")
     R("ambient.color.setHex(night47?0xa4c5ff:useDusk?0xb6ceff:0xe6f0ff).lerp(amber60,warmth60)","ambient.color.setHex(night47?0xb4c8f0:useDusk?0xc8d2f4:0xe6f0ff).lerp(amber60,warmth60)")
     R("ego.visible=route.visible=senseMarker.visible=false\n","ego.visible=route.visible=senseMarker.visible=false;rearCity75.visible=true;for(const {batch} of streetTiles)batch.visible=false\n")
     R("ego.visible=route.visible=true;senseMarker.visible=marker","ego.visible=route.visible=true;senseMarker.visible=marker;rearCity75.visible=false;for(const {batch} of streetTiles)batch.visible=true")
+    R("top=W<620?53:15","top=W<620?64:18")
     return s
