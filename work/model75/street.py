@@ -238,4 +238,13 @@ def jetfan():
     for y in (-1.38,1.38):P.append(Part('metal',prism('d',[(.32*math.cos(2*math.pi*i/14),.32*math.sin(2*math.pi*i/14)) for i in range(14)],'y',y-.01,y+.01),hexc(0x22262a),flat=True,keep=True))
     for y in (-.9,.9):P.append(Part('metal',box('h',(0,y,.62),(.08,.10,.46)),hexc(0x5d666d)))
     return P
-PROPS=dict(tree_round=lambda:tree('round'),tree_tall=lambda:tree('tall'),shrub=shrub,lamp=lamp,bench=bench,planter=planter,signal_pole=signal_pole,signal_head=signal_head,jetfan=jetfan)
+def person():
+    """걷는 사람. 겉옷(wall)은 자리마다 색이 바뀌고, 다리와 팔은 화면에서 흔든다. 앞은 +y"""
+    P=[];skin=hexc(0xc99a7c);hair=hexc(0x1d1815);pant=hexc(0x2a3038);shoe=hexc(0x15171a)
+    P.append(Part('wall',rbox('torso',4,3,5,lambda a,b,c:(a*(.175+.045*ss(-.2,.9,c)-.07*ss(.80,1,c)),b*(.105+.02*c-.03*ss(.8,1,c))-.01,1.16+c*.31),r=.4,edge=1),(1,1,1)))
+    for q in (-1,1):
+        P.append(Part('wall',sweep('arm',[(q*.225,0,1.43),(q*.262,-.01,1.20),(q*.265,.05,.97)],[.058,.048,.038],5),(1,1,1)));P.append(Part('trim',rbox('hand',3,3,3,lambda a,b,c:(q*.265+a*.028,.07+b*.035,.92+c*.05),r=.5,edge=1),skin))
+        P.append(Part('trim',sweep('leg',[(q*.092,0,.93),(q*.10,.015,.50),(q*.10,-.02,.09)],[.092,.066,.050],5),pant));P.append(Part('trim',rbox('shoe',3,4,3,lambda a,b,c:(q*.10+a*.046,.045+b*.13,.045+c*.045),r=.4,edge=1),shoe))
+    P.append(Part('trim',sweep('neck',[(0,0,1.44),(0,.01,1.55)],.05,6),skin));P.append(Part('trim',rbox('head',3,3,3,lambda a,b,c:(a*.078,.015+b*.095,1.63+c*.115),r=.7,edge=1),skin));P.append(Part('trim',rbox('hair',3,3,2,lambda a,b,c:(a*.088,-.008+b*.098,1.685+c*.082),r=.7,edge=1),hair))
+    return P
+PROPS=dict(person=person,tree_round=lambda:tree('round'),tree_tall=lambda:tree('tall'),shrub=shrub,lamp=lamp,bench=bench,planter=planter,signal_pole=signal_pole,signal_head=signal_head,jetfan=jetfan)

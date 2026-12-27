@@ -48,10 +48,14 @@ def archedge(y,R,z0,z1,front=True,extra=.06+.05,n=8):
     return [(y-q*r*math.cos(t),R+.01+r*math.sin(t)) for t in np.linspace(a[0],a[1],n)]
 class Skin:
     """겉면을 차례로 도려내며 재질을 나눈다. 안쪽 심이 유리나 어두운 틈으로 보인다"""
-    def __init__(s,body,arches=(),gap=.016,wheels=()):s.wheels=wheels;s.src=body;s.skin=boolean(body,arches) if arches else body;s.core=boolean(shrink(body,gap),arches) if arches else shrink(body,gap);s.parts=[]
+    def room(s,y0,y1,z0,z1,d=.07):
+        """안을 비운다. 유리 너머로 실내가 보이게 된다"""
+        keep=pr('y',rect(-9,9,z0,z1),y0,y1);s.hole=[boolean(shrink(s.src,d),[keep],'INTERSECT')];s.wide=[boolean(shrink(s.src,d-.012),[pr('y',rect(-9,9,z0-.012,z1+.012),y0-.012,y1+.012)],'INTERSECT')]
+        s.core=boolean(s.core,s.hole)
+    def __init__(s,body,arches=(),gap=.016,wheels=()):s.hole=None;s.wheels=wheels;s.src=body;s.skin=boolean(body,arches) if arches else body;s.core=boolean(shrink(body,gap),arches) if arches else shrink(body,gap);s.parts=[]
     def pocket(s,group,cut,color=WHITE):
         cut=cut if isinstance(cut,list) else [cut];s.skin=boolean(s.skin,cut)
-        for c in cut:s.parts.append(Part(group,boolean(s.core,[c],'INTERSECT'),color,src=s.src,deg=.7,ao=color!=hexc(0xaeb7bf)));
+        for c in cut:s.parts.append(Part(group,boolean(s.core,[c],'INTERSECT'),color,src=s.src,deg=.7,ao=color!=hexc(0xaeb7bf),occlude=not(s.hole and group=='glass')));
         s.core=boolean(s.core,cut)
     def seam(s,cuts):s.skin=boolean(s.skin,cuts)
     def band(s,cut,color,group='detail'):
@@ -62,7 +66,14 @@ class Skin:
                 v=Vector((0,p.y-y,p.z-r-.01))
                 if v.length<r+.085 and n.dot(v)<-.25*v.length:return (.02,.022,.026)
             return color
-        s.parts.append(Part(group,s.skin,coat,src=s.src,deg=.7,angle=30));s.parts.append(Part('detail',s.core,core,src=s.src,deg=.7));return s.parts
+        if s.hole:s.skin=boolean(s.skin,s.wide)
+        s.parts.append(Part(group,s.skin,coat,src=s.src,deg=.7,angle=30));
+        # 안쪽 벽은 밝은 내장재, 겉에서 보이는 틈은 검은색
+        inner=lambda p,n:hexc(0xb9bcbc) if s.hole and s.near(p) else core
+        s.parts.append(Part('detail',s.core,inner if s.hole else core,src=None if s.hole else s.src,deg=.7,angle=30));return s.parts
+    def near(s,p):
+        if not hasattr(s,'tree'):o=s.hole[0].data;o.calc_loop_triangles();s.tree=BVHTree.FromPolygons([v.co.copy() for v in o.vertices],[tuple(k.vertices) for k in o.loop_triangles])
+        return s.tree.find_nearest(p)[3]<.004
 def arches(axles,R,W,inner=.62,extra=.06):return [cyl('a',(y,R+.01),R+extra,q*inner,q*(W+.4),28) for y in axles for q in (-1,1)]
 def liners(axles,R,W,inner=.63,extra=.042):
     out=[]
@@ -110,6 +121,27 @@ def clip(p,a,b):
 def grille(y,z0,z1,w,n,out,color=TRIM):
     for i in range(n):out.append(Part('detail',box('g',(0,y,z0+(z1-z0)*(i+.5)/n),(w,.03,(z1-z0)/n*.45)),color,flat=True))
 
+CLOTH=hexc(0x3c4654);GREY=hexc(0xc9cdcf);STEEL=hexc(0x9aa3aa)
+def seat_(P,x,y,z,w=.24,h=.66,c=CLOTH,head=True):
+    add=lambda o,col=c:P.append(Part('cabin',o,col))
+    add(rbox('c',4,4,2,lambda a,b,k:(x+a*w,y+b*.23,z+k*.06),r=.35,edge=1));add(rbox('b',4,2,4,lambda a,b,k:(x+a*w*(1-.12*(k+1)/2),y-.24+b*.05-.07*(k+1)/2,z+.05+h*(k+1)/2),r=.35,edge=1))
+    if head:add(rbox('r',3,2,2,lambda a,b,k:(x+a*.12,y-.33+b*.04,z+h+.17+k*.075),r=.45,edge=1))
+def dash_(P,y,z,w,wheel=-.42):
+    P.append(Part('cabin',rbox('dash',8,4,3,lambda a,b,k:(a*w,y+b*.20-.06*a*a,z-.12+k*.13),r=.3,edge=1),hexc(0x23282e)));P.append(Part('cabin',box('sc',(.12,y-.215,z-.03),(.34,.02,.17)),hexc(0x1d3a5c),flat=True))
+    c=Vector((wheel,y-.36,z-.02));u=Vector((1,0,0));v=Vector((0,-.55,.83)).normalized()
+    P.append(Part('cabin',sweep('w',[tuple(c+(u*math.cos(q)+v*math.sin(q))*.21) for q in np.linspace(0,2*math.pi,14,endpoint=False)],.017,5,closed=True),hexc(0x1b1f24)));P.append(Part('cabin',sweep('sp',[tuple(c-u*.2),tuple(c),tuple(c+u*.2)],.022,5),hexc(0x1b1f24)))
+def trimline(q,W,y0,y1,z,s=.03,c=None,x=.004):return Part('detail',box('t',(q*(W+x),(y0+y1)/2,z),(.022,y1-y0,s)),c or TRIM,flat=True)
+def flare(ax,R,W,extra=.085):
+    """바퀴 둘레 검은 몰딩"""
+    out=[]
+    for y in ax:
+        for q in (-1,1):out.append(Part('detail',sweep('fl',[(q*(W-.004),y+(R+extra)*math.cos(a),R+.01+(R+extra)*math.sin(a)) for a in np.linspace(-.12,math.pi+.12,15)],.024,5),TRIM))
+    return out
+def cells(P,y,z,x0,x1,n,h=.085,d=.17):
+    """경광등 안의 칸막이와 양 끝 마개"""
+    for i in range(n+1):
+        x=x0+(x1-x0)*i/n;w=.03 if 0<i<n else .055;P.append(Part('detail',box('cell',(x,y-.05*(x/ max(abs(x0),abs(x1)))**2,z),(w,d*2+.012,h*2+.010)),DARK if 0<i<n else SILVER,flat=True))
+
 def wipers(b,L):
     b.data.calc_loop_triangles();t=BVHTree.FromPolygons([v.co.copy() for v in b.data.vertices],[tuple(k.vertices) for k in b.data.loop_triangles]);P=[]
     for (x0,y0),(x1,y1) in L:
@@ -124,7 +156,7 @@ def ambulance():
     W=1.02;ax=(2.0,-1.55);R=.39;F=2.86;B=-2.86
     top=[(-2.9,2.56),(-2.4,2.62),(.7,2.64),(1.05,2.58),(1.40,2.30),(1.78,1.86),(2.14,1.42),(2.30,1.27),(2.55,1.18),(2.9,1.02)]
     b=slab('amb',(16,44,17),B,F,.30,2.62,W,r=.19,top=top,front=.26,back=.03,lean=.085,plan=.07)
-    sk=Skin(b,arches(ax,R,W),wheels=[(y,R) for y in ax])
+    sk=Skin(b,arches(ax,R,W),wheels=[(y,R) for y in ax]);sk.room(-2.72,1.98,.86,2.56)
     sk.pocket('glass',pr('z',[(.86*k,2.16-.08*k*k) for k in np.linspace(1,-1,13)]+[(.76*k,1.30+.06*k*k) for k in np.linspace(-1,1,13)],1.30,3))
     for q in (-1,1):
         sk.pocket('glass',pr('x',[(1.99,1.35),(1.90,1.50),(1.40,2.09),(.90,2.09),(.90,1.35)],q*.7,q*1.4,.055))
@@ -132,7 +164,7 @@ def ambulance():
         sk.pocket('glass',pr('y',rect(*sorted((q*.10,q*.80)),1.52,2.10),B-.3,B+.25,.06))
         sk.pocket('ruby',pr('y',rect(*sorted((q*.905,q*1.3)),.92,1.42),B-.3,B+.16))
         sk.pocket('head',pr('y',[(q*x,z) for x,z in [(.46,.93),(1.3,1.0),(1.3,1.10),(.80,1.075),(.46,.97)]],F-.55,F+.4))
-        sk.pocket('glass',pr('y',[(q*x,z) for x,z in [(.46,.87),(1.3,.90),(1.3,.99),(.46,.92)]],F-.55,F+.4))
+        sk.pocket('detail',pr('y',[(q*x,z) for x,z in [(.46,.87),(1.3,.90),(1.3,.99),(.46,.92)]],F-.55,F+.4),hexc(0x0c0f13))
     sk.pocket('detail',pr('y',[(-.60,.66),(.60,.66),(.66,.88),(-.66,.88)],F-.4,F+.4,.03),DARK)
     sk.pocket('detail',pr('y',rect(-.50,.50,.34,.52),F-.4,F+.4,.04),DARK)
     for q in (-1,1):sk.pocket('head',pr('y',rect(*sorted((q*.62,q*.82)),.50,.58),F-.5,F+.4,.02))
@@ -159,15 +191,33 @@ def ambulance():
     for box_ in (pr('y',rect(-1.3,1.3,0,.46),F-.8,F+.4),pr('y',rect(-1.3,1.3,0,.52),B-.4,B+.5),pr('x',rect(-2.4,2.2,0,.44),-1.4,1.4)):sk.band(box_,TRIM)
     P=sk.done()
     P+=liners(ax,R,W)+mirrors(1.20,1.72,1.52)
-    P.append(hood_text('구급차',.20,b,2.40,RED))
+    P.append(hood_text('구급차',.21,b,2.38,RED))
+    # 운전석과 환자실
+    for q in (-1,1):seat_(P,q*.48,.78,1.02)
+    dash_(P,1.62,1.36,.86,-.48)
+    P.append(Part('cabin',box('wall',(0,.26,1.70),(1.86,.05,1.66)),GREY,flat=True));P.append(Part('cabin',box('win',(0,.291,1.95),(.70,.01,.42)),hexc(0x31404c),flat=True))
+    P.append(Part('cabin',box('cab',(.72,-1.35,1.38),(.42,2.6,1.0)),GREY,flat=True));P.append(Part('cabin',box('cab2',(.78,-1.35,2.24),(.30,2.6,.36)),hexc(0xe3e5e4),flat=True))
+    for y in np.arange(-2.4,-.2,.55):P.append(Part('cabin',box('gap',(.505,y,1.38),(.008,.02,.92)),hexc(0x6d767c),flat=True))
+    P.append(Part('cabin',box('bed',(-.12,-1.55,1.28),(.56,1.86,.12)),hexc(0xe67a22),flat=True));P.append(Part('cabin',box('bedf',(-.12,-1.55,1.12),(.50,1.7,.05)),STEEL,flat=True));P.append(Part('cabin',rbox('pil',4,3,2,lambda x,y,z:(-.12+x*.22,-.86+y*.15,1.38+z*.05),r=.4,edge=1),hexc(0xf0f1ef)))
+    P.append(Part('cabin',box('bn',(-.74,-1.5,1.10),(.32,1.7,.44)),hexc(0x2f5f86),flat=True))
+    for x in (-.35,.35):P.append(Part('head',box('lt',(x,-1.35,2.545),(.10,2.2,.012)),(1,1,1),flat=True,occlude=False))
+    # 바깥 세부: 문 레일, 경첩, 손잡이, 물받이, 옆등, 흙받이
+    P+=flare(ax,R,W)
+    for q in (-1,1):
+        P.append(trimline(q,W,-2.30,-.40,1.335,.028,hexc(0x8b949b)));P.append(trimline(q,W-.075,-2.7,.9,2.535,.022,hexc(0xc4cacd)));P.append(trimline(q,W,-1.0,1.42,.545,.05,TRIM))
+        for y in (-2.45,-1.35,-.25):P.append(Part('detail',box('side',(q*(W-.052),y,2.44),(.03,.20,.07)),DARK,flat=True));P.append(Part('beacon',box('sl',(q*(W-.035),y,2.44),(.02,.165,.045)),(1,1,1),flat=True))
+        for y in (1.30,-2.70):P.append(Part('detail',box('mk',(q*(W+.004),y,.92),(.014,.09,.035)),AMBER,flat=True))
+        for z in (.72,1.44,2.02):P.append(Part('detail',box('hinge',(q*.905,B-.012,z),(.06,.035,.12)),hexc(0xd9dcdd)))
+        P.append(Part('detail',box('flap',(q*.86,-2.04,.36),(.26,.02,.30)),DARK,flat=True));P.append(Part('detail',box('rl',(q*.30,B-.022,2.02),(.02,.02,.5)),STEEL,flat=True))
+    cells(P,.72,2.757,-.70,.70,6,.076,.150)
     # 와이퍼 두 개
     P+=wipers(b,[((.62,2.10),(.02,1.90)),((-.10,2.12),(-.70,1.90))])
     fy=lambda x:F-.24*(abs(x)/W)**2.2
     for z,w in ((.715,.60),(.77,.62),(.825,.64)):P.append(Part('detail',sweep('sl',[(x,fy(x)-.006,z) for x in np.linspace(-w,w,9)],.011,5),SILVER))
-    P.append(Part('detail',box('pl',(0,F+.004,.43),(.50,.03,.105)),PLATE,flat=True))
+    
     for q in (-1,1):P.append(Part('beacon',rbox('gl',6,3,3,lambda x,y,z:(q*.36+x*.12,F-.03+y*.035-.02*x*q,.93+z*.032),r=.4)))
     for q,y in ((-1,.95),(1,.95),(1,-.22)):P.append(Part('detail',box('hd',(q*(W+.012),y+.02,1.29 if y>0 else 1.36),(.03,.17,.035)),DARK))
-    P.append(Part('detail',box('step',(0,B-.06,.42),(1.7,.20,.07)),TRIM));P.append(Part('detail',box('pl',(0,B-.005,.50),(.50,.03,.105)),PLATE,flat=True))
+    P.append(Part('detail',box('step',(0,B-.06,.42),(1.7,.20,.07)),TRIM));
     P+=[rear_text('구급차',.255,B-.012,2.20,RED)]
     for q in (-1,1):
         P.append(side_text('구급차',.40,q,b,.26,1.56,RED))
@@ -183,7 +233,7 @@ def ambulance():
 def firetruck():
     W=1.20;R=.50;ax=(2.35,-1.75);F=3.75;B=-3.75;CAB=1.35
     c=slab('cab',(16,18,18),CAB,F,.42,2.92,W,r=.14,top=[(CAB,2.90),(3.05,2.88),(3.45,2.72),(3.75,2.5)],front=.16,lean=.045,plan=.04)
-    sk=Skin(c,arches((ax[0],),R,W,.7,.075),wheels=[(ax[0],R)])
+    sk=Skin(c,arches((ax[0],),R,W,.7,.075),wheels=[(ax[0],R)]);sk.room(CAB+.08,F-.12,1.20,2.78)
     sk.pocket('glass',pr('y',[(-1.02,1.48),(1.02,1.48),(.94,2.48),(-.94,2.48)],F-.5,F+.5,.08))
     for q in (-1,1):
         sk.pocket('glass',pr('x',[(2.56,1.56),(3.40,1.56),(3.40,1.78),(3.26,2.44),(2.56,2.44)],q*.8,q*1.6,.06));sk.pocket('glass',pr('x',rect(1.56,2.32,1.56,2.44),q*.8,q*1.6,.06))
@@ -213,7 +263,16 @@ def firetruck():
         for y0,y1,z0 in ((-3.55,-2.50,.86),(-1.02,-.02,.86),(.10,1.08,.86),(-2.38,-1.14,1.30)):
             for z in np.arange(z0+.09,2.28,.115):P.append(Part('detail',box('s',(q*(W-.012),(y0+y1)/2,z),(.012,y1-y0-.05,.03)),hexc(0x7d868f),flat=True))
     for z in np.arange(1.12,2.2,.115):P.append(Part('detail',box('s',(0,B+.012,z),(1.18,.012,.03)),hexc(0x7d868f),flat=True))
-    P+=liners(ax,R,W,.72,.058)+mirrors(1.38,3.30,2.0,1.3)
+    P+=liners(ax,R,W,.72,.058)+mirrors(1.38,3.30,2.0,1.3)+flare(ax,R,W,.095)
+    for q in (-1,1):seat_(P,q*.62,2.70,1.36,.26)
+    for x in (-.80,-.27,.27,.80):seat_(P,x,1.78,1.36,.23,.62,hexc(0x30363d))
+    dash_(P,3.38,1.62,1.02,-.62)
+    for q in (-1,1):
+        P.append(Part('detail',sweep('grab',[(q*(W+.035),2.40,1.15),(q*(W+.05),2.42,1.5),(q*(W+.035),2.44,1.95)],.016,6),SILVER))
+        for y in (-3.3,-1.75,-.2):P.append(Part('beacon',box('sl',(q*(W+.005),y,2.36),(.02,.20,.06)),(1,1,1),flat=True))
+        for y in (-3.02,-.52,.59):P.append(Part('detail',box('bar',(q*(W+.012),y,.905),(.03,.62,.035)),SILVER,flat=True))
+    cells(P,3.0,3.032,-.93,.93,8,.088,.175)
+    for q in (-1,1):P.append(Part('detail',sweep('wp',[(q*.12,F+.0,1.50),(q*.70,F-.07,1.66)],.013,4),DARK))
     # 사다리
     for h,x0 in ((3.12,.30),):
         for q in (-1,1):P.append(Part('detail',box('lr',(.36+q*x0,-1.35,h),(.05,4.5,.09)),SILVER))
@@ -227,7 +286,7 @@ def firetruck():
         P.append(Part('beacon',rbox('gl',6,3,3,lambda x,y,z:(q*.76+x*.11,F-.01+y*.05-.13*.4,1.30+z*.035),r=.4)))
     P.append(Part('detail',box('tray',(0,F+.06,.79),(1.3,.20,.05)),DARK));P.append(Part('detail',sweep('hr',[(-.55,F+.06,.85),(.55,F+.06,.85)],.05,10),hexc(0xb9a06a)))
     for z in (.95,1.03,1.11,1.19,1.27):P.append(Part('detail',box('gs',(0,F-.012,z),(1.14,.02,.022)),SILVER,flat=True))
-    P.append(Part('detail',box('step',(0,B-.10,.60),(2.3,.24,.09)),TRIM));P.append(Part('detail',box('pl',(0,B-.012,.80),(.5,.03,.11)),PLATE,flat=True))
+    P.append(Part('detail',box('step',(0,B-.10,.60),(2.3,.24,.09)),TRIM));
     P.append(rear_text('소방차',.30,B-.012,2.70,WHITE))
     for q in (-1,1):P.append(side_text('소방차',.36,q,b,-1.25,2.70,WHITE))
     P.append(Part('detail',rbox('base',14,4,3,lambda x,y,z:(x*.95,3.0+y*.20-.06*x*x,2.92+z*.04),r=.35),DARK));P.append(Part('beacon',rbox('bar',18,4,4,lambda x,y,z:(x*.93,3.0+y*.17-.06*x*x,3.03+z*.085),r=.45)))
@@ -251,16 +310,16 @@ def police():
 def truck():
     W=1.20;R=.47;ax=(3.0,-2.0,-3.0);F=4.5;B=-4.33
     c=slab('cab',(16,16,18),2.42,F,.42,2.92,1.18,r=.14,top=[(2.42,2.86),(3.5,2.82),(4.0,2.62),(4.5,2.35)],front=.16,lean=.05,plan=.05)
-    sk=Skin(c,arches((ax[0],),R,1.18,.7,.075),wheels=[(ax[0],R)])
+    sk=Skin(c,arches((ax[0],),R,1.18,.7,.075),wheels=[(ax[0],R)]);sk.room(2.52,F-.16,1.20,2.70)
     sk.pocket('glass',pr('y',[(-1.0,1.50),(1.0,1.50),(.90,2.36),(-.90,2.36)],F-.6,F+.5,.08))
     for q in (-1,1):
-        sk.pocket('glass',pr('x',[(3.02,1.52),(4.00,1.52),(4.00,1.68),(3.80,2.36),(3.02,2.36)],q*.8,q*1.6,.06));sk.pocket('head',pr('y',[(q*x,z) for x,z in roundpoly([(.62,.80),(1.4,.80),(1.4,1.00),(.56,.96)],.03)],F-.5,F+.4));sk.pocket('glass',pr('y',[(q*x,z) for x,z in [(.60,.74),(1.4,.74),(1.4,.795),(.61,.795)]],F-.5,F+.4));sk.pocket('head',pr('y',rect(*sorted((q*.70,q*.92)),.48,.57),F-.4,F+.4,.02))
+        sk.pocket('glass',pr('x',[(3.02,1.52),(4.00,1.52),(4.00,1.68),(3.80,2.36),(3.02,2.36)],q*.8,q*1.6,.06));sk.pocket('head',pr('y',[(q*x,z) for x,z in roundpoly([(.62,.80),(1.4,.80),(1.4,1.00),(.56,.96)],.03)],F-.5,F+.4));sk.pocket('detail',pr('y',[(q*x,z) for x,z in [(.60,.74),(1.4,.74),(1.4,.795),(.61,.795)]],F-.5,F+.4),DARK);sk.pocket('head',pr('y',rect(*sorted((q*.70,q*.92)),.48,.57),F-.4,F+.4,.02))
     sk.pocket('detail',pr('y',rect(-.86,.86,1.02,1.36),F-.4,F+.4,.04),DARK)
     sk.seam(door([(2.92,1.16),(3.30,1.12),*archedge(3.0,R,1.0,.72,False),(4.08,.72),(4.10,1.70),(3.87,2.46),(2.92,2.46)],.06))
     sk.band(pr('z',rect(-2,2,0,9),0,.62),TRIM);P=sk.done('paint')
     fy=lambda x:F-.16*(abs(x)/1.18)**2.2
     for z in (1.09,1.17,1.25):P.append(Part('detail',sweep('sl',[(x,fy(x)-.008,z) for x in np.linspace(-.82,.82,9)],.014,5),SILVER))
-    P.append(Part('detail',box('pl',(0,F-.004,.52),(.50,.03,.11)),PLATE,flat=True))
+    
     for q in (-1,1):P.append(Part('detail',sweep('wp',[(q*.10,F-.01,1.46),(q*.62,F-.10,1.56)],.012,4),DARK))
     for q in (-1,1):P.append(Part('detail',box('hd',(q*1.19,3.10,1.40),(.03,.18,.04)),DARK))
     f=rbox('fair',10,8,6,lambda x,y,z:(x*1.02,2.98+y*.55,3.08+z*.30*(1-.75*ss(-.3,1,y))-.28*ss(-.3,1,y)*.6),r=.3);P.append(Part('paint',f))
@@ -273,30 +332,47 @@ def truck():
         for x in (.22,.62):P.append(Part('detail',box('bar',(q*x,B-.03,2.35),(.035,.035,2.4)),SILVER))
         P.append(Part('ruby',box('tl',(q*.92,B-.02,.80),(.34,.05,.12))));P.append(Part('detail',box('flap',(q*.95,B+.35,.45),(.45,.02,.5)),DARK))
         P.append(Part('detail',box('guard',(q*1.10,.1,.72),(.05,2.7,.34)),hexc(0x9aa3ab)));P.append(Part('detail',box('chev',(q*.92,B-.005,1.06),(.42,.02,.10)),RED,flat=True))
-    P.append(Part('detail',box('chas',(0,-1.0,.78),(.9,6.4,.22)),DARK));P.append(Part('detail',box('bmp',(0,B+.03,.62),(2.2,.10,.13)),TRIM));P.append(Part('detail',box('pl',(0,B-.03,.80),(.5,.03,.11)),PLATE,flat=True))
-    P+=mirrors(1.36,3.95,1.95,1.35)
+    P.append(Part('detail',box('chas',(0,-1.0,.78),(.9,6.4,.22)),DARK));P.append(Part('detail',box('bmp',(0,B+.03,.62),(2.2,.10,.13)),TRIM));
+    P+=mirrors(1.36,3.95,1.95,1.35)+flare(ax[:1],R,1.18,.095)
+    for q in (-1,1):seat_(P,q*.60,3.02,1.36,.27)
+    dash_(P,3.92,1.62,1.0,-.60)
+    for q in (-1,1):
+        for y in np.linspace(-3.8,1.8,7):P.append(Part('detail',box('mk',(q*(W+.034),y,1.05),(.012,.10,.035)),AMBER,flat=True))
+        P.append(Part('detail',rbox('tank',5,8,5,lambda x,y,z:(q*.88+x*.24,1.72+y*.42,.72+z*.24),r=.4),STEEL))
+        P.append(Part('detail',box('step',(q*1.10,3.62,.60),(.16,.44,.05)),DARK));P.append(Part('detail',sweep('grab',[(q*1.215,2.86,1.3),(q*1.235,2.86,1.7),(q*1.215,2.86,2.1)],.016,6),SILVER))
     return P,dict(front=ax[0],rear=ax[1],R=R,W=W,axles=ax)
 
 def bus():
     W=1.20;R=.47;ax=(2.15,-2.35);F=4.0;B=-4.0
     b=slab('bus',(14,34,18),B,F,.34,3.10,W,r=.15,front=.14,back=.05,lean=.035,plan=.02)
-    sk=Skin(b,arches(ax,R,W,.7,.07),wheels=[(y,R) for y in ax])
+    sk=Skin(b,arches(ax,R,W,.7,.07),wheels=[(y,R) for y in ax]);sk.room(B+.45,F-.14,1.02,2.94)
     sk.pocket('glass',pr('y',rect(-1.10,1.10,1.12,2.62),F-.6,F+.5,.10));sk.pocket('glass',pr('y',rect(-.98,.98,1.72,2.62),B-.5,B+.3,.08))
     for q in (-1,1):
         for y0,y1 in (((-3.72,-.78),(.78,2.66)) if q>0 else ((-3.72,3.60),)):sk.pocket('glass',pr('x',rect(y0,y1,1.50,2.58),q*.8,q*1.6,.08))
-        sk.pocket('ruby',pr('y',rect(*sorted((q*.96,q*1.4)),.86,1.42),B-.3,B+.20,.02));sk.pocket('head',pr('y',[(q*x,z) for x,z in roundpoly([(.64,.72),(1.4,.72),(1.4,.93),(.72,.90)],.04)],F-.45,F+.4));sk.pocket('glass',pr('y',[(q*x,z) for x,z in [(.58,.655),(1.4,.655),(1.4,.715),(.60,.715)]],F-.45,F+.4));sk.pocket('head',pr('y',rect(*sorted((q*.62,q*.80)),.42,.49),F-.4,F+.4,.015))
+        sk.pocket('ruby',pr('y',rect(*sorted((q*.96,q*1.4)),.86,1.42),B-.3,B+.20,.02));sk.pocket('head',pr('y',[(q*x,z) for x,z in roundpoly([(.64,.72),(1.4,.72),(1.4,.93),(.72,.90)],.04)],F-.45,F+.4));sk.pocket('detail',pr('y',[(q*x,z) for x,z in [(.58,.655),(1.4,.655),(1.4,.715),(.60,.715)]],F-.45,F+.4),DARK);sk.pocket('head',pr('y',rect(*sorted((q*.62,q*.80)),.42,.49),F-.4,F+.4,.015))
     sk.pocket('glass',pr('x',rect(2.84,3.68,.44,2.58),.8,1.6,.06));sk.pocket('glass',pr('x',rect(-.60,.60,.44,2.58),.8,1.6,.05))
     sk.seam(door([(2.78,.38),(3.74,.38),(3.74,2.66),(2.78,2.66)],.07,(1,))+door([(-.68,.38),(.68,.38),(.68,2.66),(-.68,2.66)],.06,(1,)))
     sk.band(pr('z',rect(-2,2,-9,9),0,.50),TRIM);sk.band(pr('x',rect(-9,9,1.16,1.24),-2,2),hexc(0xf2f4f5))
     sk.band(pr('z',rect(-2,2,-9,9),2.92,3.4),hexc(0xeef1f3));P=sk.done('paint')
     for q in (-1,1):
         for y in ((-2.74,-1.76,1.72) if q>0 else (-2.5,-1.25,0,1.25,2.5)):P.append(Part('detail',box('p',(q*(W-.022),y,2.04),(.02,.05,1.06)),DARK,flat=True))
-    P+=liners(ax,R,W,.72,.055)+mirrors(1.30,3.86,2.35,1.2)
+    P+=liners(ax,R,W,.72,.055)+mirrors(1.30,3.86,2.35,1.2)+flare(ax,R,W,.09)
+    blue=hexc(0x2c4f86)
+    for y in np.arange(-3.0,2.3,.86):
+        for x in (-.86,-.42)+(() if -.9<y<.9 else (.62,)):seat_(P,x,y,1.30,.20,.50,blue,False)
+    seat_(P,-.62,3.12,1.30,.25);dash_(P,3.66,1.44,1.02,-.62)
+    for x in (-.18,.34):
+        P.append(Part('cabin',sweep('rail',[(x,-3.3,2.72),(x,2.6,2.72)],.016,5),hexc(0xd8a21c)))
+        for y in np.arange(-2.6,2.7,1.72):P.append(Part('cabin',sweep('pole',[(x,y,1.05),(x,y,2.86)],.016,5),hexc(0xd8a21c)))
+    P.append(Part('head',box('lt',(.08,-.4,2.925),(.16,6.0,.01)),(1,1,1),flat=True,occlude=False))
+    for q in (-1,1):
+        for y in (-3.0,-.2,2.9):P.append(Part('detail',box('mk',(q*(W+.004),y,.78),(.014,.10,.035)),AMBER,flat=True))
+        P.append(trimline(q,W,-3.7,3.6,.62,.03,TRIM))
     for y,z,h_ in ((3.26,1.51,2.1),(0,1.51,2.1)):P.append(Part('detail',box('dl',(W-.006,y,z),(.03,.07,h_)),PILLAR,flat=True))
     P.append(Part('detail',rbox('ac',10,14,3,lambda x,y,z:(x*.72,-.5+y*1.5,3.17+z*.10),r=.25),hexc(0xdfe4e8)))
     P.append(Part('detail',box('signb',(0,F-.01,2.79),(1.62,.05,.24)),DARK));P.append(Part('detail',facing(text('74  시청',.17,lambda u,v:(-u,F+.02,2.79+v),AMBER),(0,1,0)),AMBER,flat=True,keep=True,ao=False))
     for q in (-1,1):P.append(Part('detail',sweep('wp',[(q*.08,F+.004,1.15),(q*.66,F-.03,1.30)],.012,4),TRIM))
-    P.append(Part('detail',box('plf',(0,F+.0,.60),(.50,.03,.11)),PLATE,flat=True));P.append(Part('detail',box('pl',(0,B-.012,.70),(.5,.03,.11)),PLATE,flat=True))
+    
     for z in np.arange(.95,1.6,.09):P.append(Part('detail',box('v',(0,B-.004,z),(1.3,.012,.035)),TRIM,flat=True))
     return P,dict(front=ax[0],rear=ax[1],R=R,W=W)
 MAKE=dict(amb=ambulance,fire=firetruck,police=police,truck=truck,bus=bus)

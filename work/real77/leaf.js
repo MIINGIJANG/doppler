@@ -6,14 +6,14 @@ leaf75.onBeforeCompile=function(p,q){
   #ifdef USE_INSTANCING
   hue75=fract(sin(dot(floor(instanceMatrix[3].xz*vec2(1.,.125)+instanceMatrix[0].xz*9.),vec2(12.9,78.2)))*437.5);
   #endif`)
- p.fragmentShader='varying float hue75;varying vec3 at76;uniform vec4 sun76;uniform float night75;uniform sampler2D leafMap75;\n'+p.fragmentShader.replace('#include <emissivemap_fragment>','{vec3 e76=normalize(at76-cameraPosition);totalEmissiveRadiance+=diffuseColor.rgb*vec3(1.1,1.1,.40)*sun76.w*shade77*(.06+.36*pow(max(dot(e76,sun76.xyz),0.),3.));totalEmissiveRadiance+=diffuseColor.rgb*vec3(1.,.74,.42)*night75*.55*smoothstep(7.5,3.,at76.y);}').replace('#include <color_fragment>',`
+ p.fragmentShader='varying float hue75;varying vec3 at76;uniform vec4 sun76;uniform float night75;uniform sampler2D leafMap75;\n'+p.fragmentShader.replace('#include <emissivemap_fragment>','{vec3 e76=normalize(at76-cameraPosition);totalEmissiveRadiance+=diffuseColor.rgb*vec3(1.1,1.1,.40)*mix(1.,.62,step(.8,sun76.w))*sun76.w*shade77*(.17+.40*pow(max(dot(e76,sun76.xyz),0.),3.));totalEmissiveRadiance+=diffuseColor.rgb*vec3(1.,.74,.42)*night75*.55*smoothstep(7.5,3.,at76.y);}').replace('#include <color_fragment>',`
   vec4 leaf=texture2D(leafMap75,vColor.rg,-.9);
   // 멀어질수록 축소된 그림에서 잎이 사라지지 않게 문턱을 낮춘다
   float d77=length(at76-cameraPosition),edge75=max(fwidth(leaf.a),.0001),cut77=mix(.42,.40,smoothstep(12.,70.,d77)),cover75=clamp((leaf.a-cut77)/edge75+.5,0.,1.);
   if(cover75<.03)discard;
-  float shade77=vColor.b*vColor.b*1.15+.10;
+  float shade77=vColor.b*vColor.b*1.05+.24;
   vec3 tint77=mix(vec3(.80,.86,.74),vec3(1.05,.98,.80),hue75);
-  diffuseColor.rgb=leaf.rgb*leaf.rgb*tint77*1.62*shade77*(.72+.5*fract(vColor.b*37.))+leaf.rgb*.10*shade77;diffuseColor.rgb*=mix(.45,1.35,smoothstep(.16,.52,leaf.g));diffuseColor.a=cover75;
+  diffuseColor.rgb=leaf.rgb*leaf.rgb*tint77*1.62*shade77*(.72+.5*fract(vColor.b*37.))*mix(vec3(1.),vec3(1.22,1.05,.62),step(.72,fract(vColor.b*91.)))+leaf.rgb*.10*shade77;diffuseColor.rgb*=mix(.45,1.35,smoothstep(.16,.52,leaf.g));diffuseColor.a=cover75;
  `).replace('#include <normal_fragment_begin>',`#include <normal_fragment_begin>
   normal=normalize(vNormal);
  `)

@@ -50,13 +50,13 @@ def cluster(items,cr,R,seed,size,n):
         I+=[(k_,k_+1,k_+2),(k_,k_+2,k_+3)]
     return (np.array(P,'f4'),np.array(N,'f4'),np.array(C,'f4'),np.array(I,'u4'))
 def leaves(kind):
-    _,T,cr,R=grow(kind);return cluster(T,cr,R,5,1.02 if kind=='round' else .86,400 if kind=='round' else 330)
+    _,T,cr,R=grow(kind);return cluster(T,cr,R,5,(.80 if kind=='round' else .70),620 if kind=='round' else 480)
 def shrub():
     P=[];deep=hexc(0x1b2c16)
     for x,y in((0,-.95),(.04,-.22),(-.02,.48),(.02,1.06)):P.append(Part('core',rbox('s',3,3,2,lambda a,b,c,x=x,y=y:(x+a*.34,y+b*.36,.26+c*.24),r=.6,edge=1),deep,angle=180))
     return P
 def shrub_leaves():
     rr=random.Random(3);T=[]
-    for i in range(74):
+    for i in range(120):
         y=rr.uniform(-1.3,1.4);a=rr.uniform(-1.5,1.5);x=.42*math.sin(a);T.append((V((x*rr.uniform(.6,1),y,.18+.34*math.cos(a)*rr.uniform(.7,1))),V((math.sin(a),rr.uniform(-.4,.4),math.cos(a)+.2)).normalized(),2))
-    return cluster(T,V((0,.05,.15)),V((.62,1.65,.75)),8,.56,74)
+    return cluster(T,V((0,.05,.15)),V((.62,1.65,.75)),8,.42,120)

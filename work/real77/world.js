@@ -16,12 +16,17 @@ const world77=`
    return d.y<-.02?vec3(.05):vec3(.10,.096,.092)+vec3(.24,.23,.21)*wall+vec3(3.4,2.9,2.2)*row*dash*step(.03,d.y);
   }
   vec3 c=skyAt77(d);
-  if(d.y<0.)c=mix(vec3(.150,.150,.155)*(.10+day76*1.1),c,smoothstep(-.10,.0,d.y));
+  // 노면: 차 바로 아래는 제 그림자로 어둡고 멀어질수록 밝다
+  if(d.y<0.){float w=p.y/max(.02,-d.y);c=mix(mix(vec3(.014,.014,.017),vec3(.29,.285,.28)*(.07+day76),smoothstep(.25,2.6,w*length(d.xz))),c,smoothstep(-.05,.0,d.y));}
   float x=-5.25+s*16.6,k=(x-p.x)/(abs(d.x)<.015?.015*s:d.x);vec3 q=p+d*k;
+  // 멀거나 휜 면에서는 띠를 흐리게 읽어 줄무늬로 깨지지 않게 한다
+  vec2 fw=fwidth(vec2(q.z*5.82,q.y*6.));lod=max(lod,log2(max(max(fw.x,fw.y),1.)));
   if(k>0.&&q.y<31.5&&q.y>-.6){
    float z=(q.z-meters76)/352.;vec4 b=textureLod(strip77,vec2(fract(s>0.?z:-z),(clamp(q.y,.1,31.)/32.+(s>0.?1.:0.))*.5),lod+min(3.,k*.012));
    c=mix(c,b.rgb/max(b.a,.02),smoothstep(.0,.6,b.a)*exp(-k*.0045));
   }
+  // 밤: 가로등이 차체 위로 흐른다
+  if(night76>0.&&k>0.){float lamp=smoothstep(1.3,.15,length(vec2(fract((q.z-meters76)/16.+.5)*16.-8.,(q.y-6.6)*1.4)));c+=vec3(3.4,2.4,1.4)*lamp*night76;}
   return c;
  }`
 const share77=p=>Object.assign(p.uniforms,{meters76:street76.meters,night76:street76.night,tun76:street76.tun,day76:street76.day},Object.fromEntries(['sky77','strip77','turn77','photo77','top77','low77','gain77','sun77'].map(k=>[k,u77[k]])))
@@ -37,6 +42,8 @@ function coat77(mat,o){
     #if NUM_DIR_LIGHTS>0
      e+=directLight.color*(${o.glint||'26.'}*pow(max(dot(rr,sun77.xyz),0.),1400.)+.55*pow(max(dot(rr,sun77.xyz),0.),60.));
     #endif
+    ${o.flake?`outgoingLight=mix(outgoingLight,diffuseColor.rgb*(.10+world77(at77,normalize(rr+n*.18),2.4)*1.75),${o.flake});`:''}
+    ${o.lit?`{float z=fract((at77.z-meters76)/16.+.5)-.5;outgoingLight+=diffuseColor.rgb*vec3(1.,.74,.46)*night76*(1.-tun76)*(.10+.30*exp(-z*z*22.))*(.35+.65*max(0.,n.y)+.25*abs(n.x));}`:''}
     ${o.clear?`float a=${o.clear}+(1.-${o.clear})*f;outgoingLight=(outgoingLight*${o.clear}*(1.-f)+e*f)/a;diffuseColor.a=a;`:'outgoingLight=outgoingLight*(1.-f)+e*f;'}}
    #include <opaque_fragment>`)
   if(o.more)o.more(p)

@@ -7,8 +7,8 @@ function road77(program,renderer){
   vec2 q77=vec2(asphalt62.x,asphalt62.y-meters62);float away77=length(cameraPosition-vec3(asphalt62.x,0.,asphalt62.y)),wet77=smoothstep(.60,.30,roughness);
   vec3 a77=texture2D(road77,q77/2.6).rgb,b77=texture2D(road77,mat2(.8,.6,-.6,.8)*q77/8.7).rgb,l77=texture2D(lane77,vec2((q77.x+16.25)/22.,q77.y/88.)).rgb;
   vec3 c77=mix(a77,b77,.18+.45*smoothstep(7.,34.,away77));
-  float tone77=mix(1.,l77.r*l77.r*4.,.80);
-  diffuseColor.rgb*=c77*1.02*tone77*mix(.40,1.,l77.g);
+  float tone77=mix(1.,l77.r*l77.r*4.,.42);
+  diffuseColor.rgb*=c77*1.02*tone77*mix(.74,1.,smoothstep(.0,.55,l77.g));
   float pool77=wet77*smoothstep(.40,.60,l77.b+.12*(texture2D(lane77,q77/vec2(31.,47.)).r-.5));
   diffuseColor.rgb*=1.-.45*wet77-.12*pool77;
   roughnessFactor=mix(.83+.10*(l77.b-.5)+.06*(1.-l77.g),mix(.36,.07,pool77),wet77);

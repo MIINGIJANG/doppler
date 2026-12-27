@@ -1,8 +1,8 @@
 // 도장: 금속 가루가 든 바탕 + 투명한 겉칠. 흰색과 붉은색은 솔리드에 가깝게 둔다
 function paint77(color){
  const c=new T.Color(color),h={};c.getHSL(h);const solid=h.l>.85||h.s>.5
- const m=new T.MeshStandardMaterial({color,roughness:solid?.55:.40,metalness:solid?0:.55,vertexColors:true,envMapIntensity:1})
- return coat77(m,{key:solid?'solid':'metal',f0:solid?'.05':'.15',lod:solid?'1.0':'1.6'})
+ const m=new T.MeshStandardMaterial({color,roughness:.55,metalness:0,vertexColors:true,envMapIntensity:1})
+ return coat77(m,{key:solid?'solid':'metal',f0:'.085',lod:'.6',flake:solid?'':'.62',lit:1})
 }
 const clear77=coat77(new T.MeshStandardMaterial({color:0x0a1012,roughness:.2,envMapIntensity:.3,vertexColors:true,transparent:true,opacity:1}),{key:'clear',f0:'.06',lod:'.4',clear:'.40'})
 coat77(Object.assign(visualMats.glass,{envMapIntensity:.3}),{key:'glass',f0:'.07',lod:'.4'})

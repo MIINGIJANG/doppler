@@ -20,7 +20,7 @@ def apply(s):
     R("const wheelMat=new T.MeshStandardMaterial({vertexColors:true,roughness:.42,metalness:.28,envMapIntensity:1.1})","const wheelMat=wheel77")
     R("==='cabin'?cabin76:","==='cabin'?cabin77:");R("?clear76:","?clear77:")
     R("detail:new T.MeshStandardMaterial({color:0xffffff,roughness:.52,metalness:.05,vertexColors:true})","detail:new T.MeshStandardMaterial({color:0xffffff,roughness:.42,metalness:.0,vertexColors:true})")
-    R("const pearl=()=>vehicle75('sedan',0xd3dbe5)","const pearl=()=>vehicle75('sedan',0x808890)")
+    R("const pearl=()=>vehicle75('sedan',0xd3dbe5)","const pearl=()=>vehicle75('sedan',0xbfc6cc)")
     # 거리
     R("const core75=matte76(",J('street.js')+"const core75=matte76(")
     R("const wall75=matte76({color:0xffffff,vertexColors:true})","const wall75=matte76({color:0xffffff,vertexColors:true})",1)
@@ -51,9 +51,9 @@ def apply(s):
     R("roughness:(c===0x6f9b55||c===0x508561)?.91:.47","roughness:(c===0x6f9b55||c===0x508561)?.91:.74")
     R('0xd6d6d0,corner+side*44','0x9d9a93,corner+side*44');R('0xd9cbb9,corner+k*3.38','0xa09a8f,corner+k*3.38');R('0xbcbdba,corner+side*44','0xa3a39f,corner+side*44')
     # 하늘
-    R("uniform float strength,drift75,night75,cloud75;","uniform float strength,drift75,night75,cloud75;uniform sampler2D town77;'+skyAt77+`")
+    R("uniform float strength,drift75,night75,cloud75;","uniform float strength,drift75,night75,cloud75;'+skyAt77+`")
     R(" fragmentShader:`varying vec3 ray;uniform vec3 zenith,horizon,solar;"," fragmentShader:'varying vec3 ray;uniform vec3 zenith,horizon,solar;")
-    R("strength:{value:1}},\n vertexShader:`varying vec3 ray;","strength:{value:1},...Object.fromEntries(['sky77','turn77','photo77','top77','low77','gain77','town77'].map(k=>[k,u77[k]]))},\n vertexShader:`varying vec3 ray;")
+    R("strength:{value:1}},\n vertexShader:`varying vec3 ray;","strength:{value:1},...Object.fromEntries(['sky77','turn77','photo77','top77','low77','gain77'].map(k=>[k,u77[k]]))},\n vertexShader:`varying vec3 ray;")
     cut(" // 도시 너머의 산줄기\n"," float up=max(d.y,0.);","")
     R("if(up>.012&&cloud75>0.){","if(photo77<.5&&up>.012&&cloud75>0.){")
     cut(" float turn75=atan(d.x,-d.z)/6.2831853+.5;\n"," c+=strength*vec3(",J('skyfrag.glsl'))
@@ -79,7 +79,7 @@ def apply(s):
     R("diffuseColor.a=fade76*(.40+.42*edge76+.40*arrow76)","diffuseColor.a=fade76*(.34+.40*edge76+.38*arrow76)")
     # PC에서는 내비게이션 창이 덮는 만큼 장면을 왼쪽으로 옮겨 오른쪽 차로가 가리지 않게 한다
     R("const lift=globalThis.sceneLift76?.()??0;if(lift!==(cam.userData.lift??0)||lift&&(","const lift=globalThis.sceneLift76?.()??0,side77=globalThis.sceneShift77?.()??0;if(lift!==(cam.userData.lift??0)||side77!==(cam.userData.side??0)||(lift||side77)&&(")
-    R("cam.userData.lift=lift;if(lift)cam.setViewOffset(W,H,0,lift,W,H)","cam.userData.lift=lift;cam.userData.side=side77;if(lift||side77)cam.setViewOffset(W,H,side77,lift,W,H)")
+    R("cam.userData.lift=lift;if(lift)cam.setViewOffset(W,H,0,lift,W,H)","cam.userData.lift=lift;cam.userData.side=side77;const k77=side77?1.16:1;if(lift||side77)cam.setViewOffset(W,H,W*(1-k77)/2+side77*k77,H*(1-k77)*.35+lift*k77,W*k77,H*k77)")
     # 거리 띠 찍기와 색 마무리
     R("r.render(scene,cam);g.drawImage(r.domElement,0,0,W,H)","if(!tun&&city.visible&&rx==null)strip77(look77)\nr.render(scene,cam);solid77();g.drawImage(r.domElement,0,0,W,H)")
     R("r.render(scene,mirror46)","r.render(scene,mirror46);solid77()")

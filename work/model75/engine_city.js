@@ -97,7 +97,7 @@ for(const s of [-1,1]){
   if(j%2===0){
    const n=(j+4)/2,k=(n*5+(s>0?2:0)+(n%4===3?1:0))%6,name=LOTS75[k],h=kit75(name).height,at={at:z,half:7.63}
    prop75(name,x+s*7.45,0,z,{...at,turn:face,color:palette75[Math.floor(rnd(11)*7)]})
-   put75(cube,ghost75,x+s*(7.45+5.75),h/2,z,{...at,scale:[11.5,h,14.45],cast:true})
+   put75(cube,ghost75,x+s*(7.45+5.95),h/2-.2,z,{...at,scale:[10.7,h-.4,13.5],cast:true})
    const tall=rnd(23)<.4,grow=.92+rnd(25)*.22,tree={side:s,inner:s*tx-(tall?1.2:1.95)*grow},t={...at,tree}
    prop75(tall?'tree_tall':'tree_round',tx,0,z,{...t,turn:rnd(5)*6.28,scale:[grow,grow*(.95+.12*rnd(6)),grow]})
    put75(crown75,ghost75,tx,(tall?4.7:4.25)*grow,z,{...t,scale:tall?[1.15*grow,2.4*grow,1.15*grow]:[1.85*grow,1.6*grow,1.85*grow],cast:true})
@@ -120,6 +120,8 @@ for(const {geo,mat,items,opt} of jobs75.values()){
  if(mat===rail75)batch.renderOrder=2
  // 거울에만 보이는 뒤쪽 구간은 따로 담아 앞 화면을 그릴 때 건너뛴다.
  const back=new T.InstancedMesh(geo,mat,count);back.frustumCulled=false;back.renderOrder=batch.renderOrder;back.count=0;if(items[0].color)back.setColorAt(0,items[0].color)
+ // 95m보다 먼 나무는 잎 판을 절반만 그린다
+ if(mat===leaf75&&geo.index){const src=geo.index.array,cut=[];for(let i=0;i<src.length;i+=12)for(let j=0;j<6&&i+j<src.length;j++)cut.push(src[i+j]);const g=new T.BufferGeometry();for(const k in geo.attributes)g.setAttribute(k,geo.attributes[k]);g.setIndex(cut);const lite=new T.InstancedMesh(g,mat,count);lite.frustumCulled=false;lite.count=0;lite.renderOrder=.5;batch.add(lite);batch.userData.lite=lite}
  city.add(batch);if(mat!==ghost75)rearCity75.add(back);streetTiles.push({batch,back,records})
 }
 const streetMatrix=new T.Matrix4();let lastStreet75=''
@@ -139,6 +141,7 @@ function flushCross75(){
   b.receiveShadow=wall;junction.add(b)
  }
 }
+const cityCut78={z:1e9}
 function streetOpening(cross,rx,scene,over,rear=false){
  // 건물과 가로수는 교차로와 고가 바닥에 겹치지 않는 자리에만 둔다.
  const deck=over&&rx!=null?scene?.boxes?.find(b=>b.kind==='deck'):null
@@ -147,14 +150,14 @@ function streetOpening(cross,rx,scene,over,rear=false){
  const base=city.position.z,gap=cross||deck?Math.round((offset-rx-base)*20)/20:Infinity
  const right=scene?.boxes?.find(b=>b.kind==='wall'&&b.side==='R'),left=scene?.boxes?.find(b=>b.kind==='wall'&&b.side==='L')
  const rEdge=right?-right.y1:null,lEdge=left?left.y2:null
- const key=[gap,halfGap,rEdge,lEdge,Math.floor(base/8),rear].join()
+ const key=[gap,halfGap,rEdge,lEdge,Math.floor(base/8),rear,Math.min(999,Math.floor(cityCut78.z/4))].join()
  if(key===lastStreet75)return
  lastStreet75=key
  const front=-272-base-8,near=46-base+8,far=230-base,mid=-10-base
  for(const {batch,back,records} of streetTiles){
-  let n=0,b=0
+  let n=0,b=0,l=0;const lite=batch.userData.lite
   for(const {m,z:center,half,tree,paving,color} of records){
-   if(center+half<front||center-half>(rear?far:near))continue
+   if(center-half+base>cityCut78.z||center+half<front||center-half>(rear?far:near))continue
    const length=paving&&cross&&!deck?Math.max(0,Math.min(m.elements[10],Math.abs(center-gap)+m.elements[10]/2-7.6)):0
    if(paving?(cross&&!deck&&length<.02):Math.abs(center-gap)<(cross&&!deck?15.5:halfGap)+half)continue
    const edge=tree?.side===1?rEdge:tree?.side===-1?lEdge:null
@@ -162,9 +165,11 @@ function streetOpening(cross,rx,scene,over,rear=false){
    // 방음벽이 있으면 가로수와 가로등을 벽 바깥으로 옮긴다.
    if(edge!=null)streetMatrix.elements[12]+=tree.side*Math.max(0,edge+.44-tree.inner)
    if(length){streetMatrix.elements[14]+=Math.sign(center-gap)*(m.elements[10]-length)*.5;streetMatrix.elements[10]=length}
-   if(center-half<near){if(color)batch.setColorAt(n,color);batch.setMatrixAt(n++,streetMatrix)}
+   if(lite&&center<-95-base)lite.setMatrixAt(l++,streetMatrix)
+   else if(center-half<near){if(color)batch.setColorAt(n,color);batch.setMatrixAt(n++,streetMatrix)}
    if(rear&&center+half>mid){if(color)back.setColorAt(b,color);back.setMatrixAt(b++,streetMatrix)}
   }
+  if(lite){lite.count=l;lite.instanceMatrix.needsUpdate=true}
   for(const [m,k] of [[batch,n],[back,b]]){m.count=k;m.instanceMatrix.needsUpdate=true;if(m.instanceColor)m.instanceColor.needsUpdate=true}
  }
 }

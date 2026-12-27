@@ -1,6 +1,6 @@
 // 개발판 77 · 하늘 사진과 구운 재질을 푼다. 그림이 없는 시험 환경에서는 빈 그림으로 넘어간다.
 const maps77={},src77=__MAPS__
-for(const [k,o] of Object.entries({day:{c:1,sky:1},dusk:{c:1,sky:1},town:{sky:1},road:{c:1},road_n:{},lane:{},walk:{c:1},walk_n:{},leaf:{c:1,clamp:1}})){
+for(const [k,o] of Object.entries({day:{c:1,sky:1},dusk:{c:1,sky:1},road:{c:1},road_n:{},lane:{},walk:{c:1},walk_n:{},leaf:{c:1,clamp:1}})){
  const t=maps77[k]=new T.Texture();if(o.c)t.colorSpace=T.SRGBColorSpace;t.wrapS=o.clamp?T.ClampToEdgeWrapping:T.RepeatWrapping;t.wrapT=o.sky||o.clamp?T.ClampToEdgeWrapping:T.RepeatWrapping
  if(o.sky){t.generateMipmaps=false;t.minFilter=T.LinearFilter}else t.anisotropy=Math.min(k==='leaf'?2:8,r.capabilities.getMaxAnisotropy())
 }
@@ -23,5 +23,5 @@ T.ShaderChunk.tonemapping_pars_fragment=T.ShaderChunk.tonemapping_pars_fragment.
 }`)
 r.toneMapping=T.CustomToneMapping;r.toneMappingExposure=.86
 const u77={sky77:{value:maps77.day},strip77:{value:null},turn77:{value:.5},photo77:{value:1},top77:{value:new T.Color(0x3b86d2)},low77:{value:new T.Color(0xd9e9f6)},gain77:{value:1},sun77:{value:new T.Vector4(0,1,0,1)},
- road77:{value:maps77.road},roadN77:{value:maps77.road_n},lane77:{value:maps77.lane},wall77:{value:wall77},wallN77:{value:wallN77},town77:{value:maps77.town}}
+ road77:{value:maps77.road},roadN77:{value:maps77.road_n},lane77:{value:maps77.lane},wall77:{value:wall77},wallN77:{value:wallN77}}
 const mode77=['day','dusk','night']

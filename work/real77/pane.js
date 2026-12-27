@@ -7,7 +7,7 @@ pane75.onBeforeCompile=function(p,q){
   eye76=world61.xyz-cameraPosition;
   #endif`)
  p.fragmentShader='uniform float night75;varying vec3 lot75,eye76,out76;float r76(vec2 p){p=fract(p*vec2(.1031,.1130));p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.y*31.);}\n'+world77+'\n'+p.fragmentShader.replace('#include <color_fragment>',`
-  float lit75=vColor.r,room75=vColor.g,shop75=step(.8,vColor.b);
+  float lit75=max(vColor.r,.62*step(.74,fract(vColor.g*11.3))),room75=vColor.g,shop75=step(.8,vColor.b);
   // 창 안쪽: 커튼과 블라인드, 책상, 진열대, 뒷벽을 서로 다른 깊이에 놓는다
   bool side76=abs(out76.x)<.5;vec2 p76=side76?lot75.xy:lot75.zy,d76=(side76?eye76.xy:eye76.zy)/max(.08,abs(side76?eye76.z:eye76.x));
   d76=clamp(d76,-2.5,2.5);
@@ -28,7 +28,7 @@ pane75.onBeforeCompile=function(p,q){
   diffuseColor.rgb=in76*.10;
  `).replace('#include <emissivemap_fragment>',`
   vec3 lamp75=mix(mix(vec3(1.,.66,.36),vec3(.86,.92,1.),step(.72,room75)),vec3(1.,.78,.54),shop75);
-  float on76=lit75*lit75*(night75*(.50+.30*room75)+.035+.06*shop75)*mix(1.,.80,shop75);
+  float on76=lit75*lit75*(night75*(1.05+.55*room75)+.035+.06*shop75)*mix(1.,.80,shop75);
   totalEmissiveRadiance+=in76*lamp75*on76*1.25+lamp75*bulb76*on76*1.6+in76*day76*(.040+.10*curtain75+.10*blind76);
  `).replace('#include <opaque_fragment>',`
   {vec3 v=normalize(cameraPosition-at77),n=inverseTransformDirection(normalize(vNormal),viewMatrix);

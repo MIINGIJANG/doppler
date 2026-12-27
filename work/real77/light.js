@@ -25,7 +25,7 @@ function strip77(kind){
  for(const o of scene.children)if(!keep.has(o)){seen.push([o,o.visible]);o.visible=false}
  for(const o of ground.children)if(o!==city){seen.push([o,o.visible]);o.visible=false}
  u77.strip77.value=blank77;city.visible=true;city.position.z=0;scene.background=null;scene.fog.near=1e4;scene.fog.far=2e4;curve61.value.set(0,0,0,0);r.shadowMap.autoUpdate=false
- for(const {batch,records} of streetTiles){const n=records.length/4;for(let i=0;i<n;i++){const q=records[i];batch.setMatrixAt(i,q.lod==='far'?streetMatrix.makeScale(0,0,0):q.m);if(q.color)batch.setColorAt(i,q.color)}batch.count=n;batch.instanceMatrix.needsUpdate=true;if(batch.instanceColor)batch.instanceColor.needsUpdate=true}
+ for(const {batch,records} of streetTiles){if(batch.userData.lite)batch.userData.lite.count=0;const n=records.length/4;for(let i=0;i<n;i++){const q=records[i];batch.setMatrixAt(i,q.lod==='far'?streetMatrix.makeScale(0,0,0):q.m);if(q.color)batch.setColorAt(i,q.color)}batch.count=n;batch.instanceMatrix.needsUpdate=true;if(batch.instanceColor)batch.instanceColor.needsUpdate=true}
  r.setRenderTarget(target);r.setClearColor(0,0);target.scissorTest=true
  for(const s of [-1,1]){const y=s>0?192:0;target.viewport.set(0,y,2048,192);target.scissor.set(0,y,2048,192);r.setRenderTarget(target);eye.position.set(-5.25+s*9,0,-176);eye.lookAt(-5.25+s*40,0,-176);eye.updateMatrixWorld();r.clear();r.render(scene,eye)}
  r.setRenderTarget(null);r.shadowMap.autoUpdate=auto;city.position.z=z;city.visible=on;scene.background=back;scene.fog.near=near;scene.fog.far=far;curve61.value.copy(bend);for(const [o,v] of seen)o.visible=v

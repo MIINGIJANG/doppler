@@ -9,7 +9,7 @@ assert.equal(crypto.createHash('sha256').update(core).digest('hex'),read('../sce
 for(const w of ['실제 도로에서의 감지 성능을 보장하지 않습니다','확률을 뜻하지 않습니다','확률 아님'])assert(html.replace(/<script[\s\S]*?<\/script>/g,'').includes(w),w)
 
 const maps=fs.readdirSync(new URL('maps/',import.meta.url)).filter(f=>/jpg|webp/.test(f)).sort()
-assert.deepEqual(maps,['day.jpg','dusk.jpg','lane.jpg','leaf.webp','road.jpg','road_n.jpg','town.jpg','walk.jpg','walk_n.jpg','wall.jpg','wall_n.jpg'])
+assert.deepEqual(maps,['day.jpg','dusk.jpg','lane.jpg','leaf.webp','road.jpg','road_n.jpg','walk.jpg','walk_n.jpg','wall.jpg','wall_n.jpg'])
 for(const f of maps)assert(html.includes(fs.readFileSync(new URL('maps/'+f,import.meta.url)).toString('base64')),f+' is not the packed one')
 assert(!/src=["']https?:|fetch\(["']https?:|\.src=["']https?:/.test(html),'pictures and code must not load from the network')
 assert(html.length<12_000_000,'page too heavy '+html.length)

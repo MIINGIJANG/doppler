@@ -21,7 +21,7 @@ function stone77(layer,o={}){
 mats.set(white,line77(0xf4f7fa))
 const brick77=stone77(0),plaster77=stone77(1),slate77=stone77(2),concrete77=stone77(3)
 const walls77={brick:brick77,retail:brick77,terrace:plaster77,homes:plaster77,arcade:slate77,curtain:slate77,tower:slate77,fins:concrete77}
-const clay77=[0x9c6a55,0x7d5748,0xa3907c,0x8a8079,0xb09a86,0x6d5a52],mild77=[0xd6cfc2,0xbdb7ac,0xe0dcd2,0xa7a49d,0xc8b79f,0x9aa0a3,0xcdc9c1,0xb4a48f]
+const clay77=[0xb0654a,0x9a4f3c,0xc08a62,0x8f6a58,0xb98a6a,0x84503f],mild77=[0xe2d6bf,0xc9bda6,0xeae6dc,0xb2b0a8,0xdcc096,0x9fb0b8,0xd8d2c6,0xc79f78]
 const tone77=(name,k)=>{const a=walls77[name]===brick77?clay77:mild77;return a[Math.floor(k*a.length)%a.length]}
 // 차선 도료: 노면 결이 비치고 바퀴가 지나는 곳부터 벗겨진다
 function line77(color){
@@ -31,7 +31,7 @@ function line77(color){
   p.fragmentShader='varying vec3 at77;uniform float meters62;uniform sampler2D road77,lane77;\n'+p.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
    {vec2 q=vec2(at77.x,at77.z-meters62);float g=texture2D(road77,q/2.6).g,l=texture2D(lane77,vec2((q.x+16.25)/22.,q.y/88.)).b,w=texture2D(lane77,vec2((q.x+16.25)/7.3,q.y/9.1)).b;
     ${curb?'float j=smoothstep(.012,.0,abs(fract(q.y)-.5)-.488);diffuseColor.rgb*=(.80+.9*g)*(1.-.45*j)*(.82+.3*w);':gutter?'diffuseColor.rgb*=.7+1.6*g;':`
-    float worn=w*1.1+l*.5-g*1.5;if(worn>.80)discard;diffuseColor.rgb*=mix(.93,.62,smoothstep(.30,.78,worn))*(.86+.45*g);`}}`)
+    float worn=w*1.1+l*.5-g*1.5;float e=max(fwidth(worn),.05);diffuseColor.rgb=mix(diffuseColor.rgb*mix(.95,.70,smoothstep(.40,.88,worn))*(.86+.45*g),vec3(.13)*(.6+1.6*g),smoothstep(.90-e,.90+e,worn));`}}`)
  }
  m.customProgramCacheKey=()=>'line77'+(curb?'c':gutter?'g':'l');return m
 }
