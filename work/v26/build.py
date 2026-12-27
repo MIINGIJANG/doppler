@@ -955,4 +955,7 @@ s=_dusk90(s)
 _sys.path.insert(0,str(r.parent.joinpath("town91").resolve()))
 from town91 import apply as _town91
 s=_town91(s)
+_sys.path.insert(0,str(r.parent.joinpath("cast92").resolve()))
+from cast92 import apply as _cast92
+s=_cast92(s)
 (r/'v26.html').write_text(s)

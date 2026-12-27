@@ -6925,6 +6925,7 @@ function thin76(geo){
 }
 const skin77=(name,g)=>name.startsWith('cedar')&&g==='leaf'?needle79:name==='scooter'&&g==='wall'?metal75:g==='wall'&&walls77[name]||g==='trim'&&trim77||skins75[g]
 const needle79=leaf75.clone();needle79.onBeforeCompile=function(p,q){leaf75.onBeforeCompile.call(this,p,q);p.uniforms.leafMap75={value:maps77.needle};p.fragmentShader=p.fragmentShader.replace('vec3 tint77=mix(vec3(.80,.86,.74),vec3(1.05,.98,.80),hue75);','vec3 tint77=mix(vec3(.80,.92,.92),vec3(1.12,1.10,.88),hue75);').replaceAll('mix(vec3(1.),vec3(1.22,1.05,.62),step(.72,fract(vColor.b*91.)))','1.')};needle79.customProgramCacheKey=()=>'needle79'
+const solid92=(name,x,y,z,o={})=>prop75(name,x,y,z,{...o,cast:true})
 function prop75(name,x,y,z,o={}){for(const [g,geo] of Object.entries(kit75(name).near)){
  if(g==='leaf'){put75(geo,skin77(name,g),x,y,z,{...o,color:null,lod:'near'});put75(thin76(geo),skin77(name,g),x,y,z,{...o,color:null,lod:'far'});continue}
  put75(geo,skin77(name,g),x,y,z,g==='wall'?o:{...o,color:null,far:/^(sign|neon|rail)$/.test(g)})}}
@@ -6957,15 +6958,15 @@ for(const s of [-1,1]){
     put75(crown75,ghostLeaf77,tx,(cone?5.1:tall?4.7:4.25)*grow,z,{...t,scale:cone?[1.3*grow,3.6*grow,1.3*grow]:tall?[1.15*grow,2.4*grow,1.15*grow]:[1.85*grow,1.6*grow,1.85*grow],cast:true})
    }
    const t={at:z,half:7.63,tree:{side:s,inner:s*tx-1.95}}
-   if(stop)prop75('busstop',x+s*1.95,.116,z,{...t,mood:5,turn:face})
-   for(const M of stop?[2]:[7]){prop75('planter',tx,.10,z,{...t,mood:M});for(const q of [-1,1])prop75('shrub',tx,.22,z+q*1.75,{...t,mood:M,turn:rnd(30+q)>.5?Math.PI:0,scale:[1,.85+.3*rnd(33+q),1]})}
-   if(rnd(50)<.42)prop75('scooter',x+s*6.35,.116,z+3.2,{at:z,half:7.63,mood:6,turn:face+(rnd(51)-.5)*.5,color:[0xb8322a,0xe7e8e6,0x2b3036,0x3a7a9a][Math.floor(rnd(52)*4)]})
-   if(rnd(53)<.30)prop75('cabinet',x+s*6.5,.116,z-4.4,{at:z,half:7.63,mood:5,turn:face})
+   if(stop)solid92('busstop',x+s*1.95,.116,z,{...t,mood:5,turn:face})
+   for(const M of stop?[2]:[7]){solid92('planter',tx,.10,z,{...t,mood:M});for(const q of [-1,1])prop75('shrub',tx,.22,z+q*1.75,{...t,mood:M,turn:rnd(30+q)>.5?Math.PI:0,scale:[1,.85+.3*rnd(33+q),1]})}
+   if(rnd(50)<.42)solid92('scooter',x+s*6.35,.116,z+3.2,{at:z,half:7.63,mood:6,turn:face+(rnd(51)-.5)*.5,color:[0xb8322a,0xe7e8e6,0x2b3036,0x3a7a9a][Math.floor(rnd(52)*4)]})
+   if(rnd(53)<.30)solid92('cabinet',x+s*6.5,.116,z-4.4,{at:z,half:7.63,mood:5,turn:face})
   }else{
    const t={half:1.4,at:z,tree:{side:s,inner:s*x+1.16}}
-   if(s>0&&(j===13||j===33))prop75('guide',x+s*.75,.11,z,{...t,mood:5})
-   prop75('lamp',x,.11,z,{...t,turn:face})
-   if((j+64)%4===1)prop75('bench',x+s*1.95,.116,z+.4,{...t,turn:face})
+   if(s>0&&(j===13||j===33))solid92('guide',x+s*.75,.11,z,{...t,mood:5})
+   solid92('lamp',x,.11,z,{...t,turn:face})
+   if((j+64)%4===1)solid92('bench',x+s*1.95,.116,z+.4,{...t,turn:face})
   }
  }
 }
@@ -6974,7 +6975,7 @@ for(const {geo,mat,items,opt} of jobs75.values()){
  const count=items.length*4,batch=new T.InstancedMesh(geo,mat,count),records=[]
  // 352m 반복을 앞으로 한 벌, 거울에 비칠 뒤쪽으로 두 벌 더 둔다.
  for(const shift of [0,-352,352,704])for(const q of items){const m=q.m.clone();m.elements[14]+=shift;records.push({...q,m,z:q.z+shift})}
- batch.frustumCulled=false;batch.castShadow=!!opt.cast;batch.receiveShadow=mat===paving75||mat===trim77||Object.values(walls77).includes(mat)||mat===pane75;if(mat===ghostLeaf77)batch.customDepthMaterial=dapple77
+ batch.frustumCulled=false;batch.castShadow=!!opt.cast&&!mat.transparent&&mat!==pane75;batch.receiveShadow=mat===paving75||mat===trim77||Object.values(walls77).includes(mat)||mat===pane75;if(mat===ghostLeaf77)batch.customDepthMaterial=dapple77
  if(items[0].color)batch.setColorAt(0,items[0].color)
  if(mat===rail75)batch.renderOrder=2
  // 거울에만 보이는 뒤쪽 구간은 따로 담아 앞 화면을 그릴 때 건너뛴다.
@@ -7618,7 +7619,7 @@ function lighting62(mx,t,night,dusk,tun,over,rx,rain,target,sir,vt,reduced,my,ri
  sky.zenith.value.setHex(night?0x050b1e:rain?0x627789:dusk?0x39508a:0x3b86d2)
  sky.horizon.value.setHex(night?0x2f3147:rain?0xb9c2c9:dusk?0xe6b594:0xc9d8e4)
  sky.strength.value=night||rain?0:dusk?1.2:.73;sky.cloud75.value=night?.5:rain?.5:dusk?.8:1;sky.drift75.value=mx*.00006+t*.0012
- sun.position.set(dusk?-15:night?34:-21,dusk?21:night?52:33,dusk?-58:night?-12:24).normalize().multiplyScalar(64).add(sun.target.position)
+ sun.position.set(dusk?-15:night?34:-21,dusk?21:night?52:33,dusk?-58:night?-12:-7).normalize().multiplyScalar(64).add(sun.target.position)
  sky.solar.value.subVectors(sun.position,sun.target.position).normalize()
  distance62.value=mx
  if(duskRoad.map)duskRoad.map.offset.y=mx*148/490%1
@@ -7813,6 +7814,8 @@ const cloth82=(g)=>{const m=new T.MeshLambertMaterial({color:0xffffff,vertexColo
  m.customProgramCacheKey=()=>'cloth82'+g;return m}
 const wear82={wall:cloth82('wall'),trim:cloth82('trim')}
 const crowd82=['person','person_w','person_s','person_o'].map(name=>['near','far'].map(lod=>Object.entries(kit75(name)[lod]).map(([g,geo])=>{const m=new T.InstancedMesh(geo,wear82[g],people78.length);m.frustumCulled=false;m.castShadow=false;m.visible=false;m.userData.crowd=name;if(g==='wall')m.setColorAt(0,new T.Color());folk78.add(m);return m})))
+const veil92=Object.fromEntries(['wall','trim'].map(g=>{const m=new T.MeshDepthMaterial({depthPacking:T.RGBADepthPacking});m.onBeforeCompile=function(p,q){wear82[g].onBeforeCompile.call(this,p,q)};m.customProgramCacheKey=()=>'veil92'+g;return [g,m]}))
+for(const lods of crowd82)for(const m of lods[0]){m.castShadow=true;m.customDepthMaterial=veil92[Object.keys(wear82).find(g=>wear82[g]===m.material)]}
 people78.forEach((q,i)=>{q.kind=[0,1,3,1,2,0,1][i%7]})
 // 정류장에서 버스를 기다리는 사람들. 거리와 함께 움직인다
 for(const [s,j] of [[1,10],[-1,26]])for(const [k,u,w] of [[1,.55,-1.9],[2,.9,.9],[3,.35,2.3],[0,1.15,-.7]])people78.push({x:-5.25+s*(11+u),at:315-j*8+w,v:0,k:.94+.03*k,kind:k,face:s,c:people78[k*5+j].c})
@@ -8010,7 +8013,7 @@ street76.meters.value=mx;time76.value=reduced?0:(live?t:mx*.06);{const q=sky62.m
 const end74=exit?exit.start:mx+remaining,left74=exit?-exit.d:remaining
 const portal66=tun&&left74<176?79-end74%8+left74:Infinity
 sun.intensity=T.MathUtils.lerp(night47?.35:rain77?.5:useDusk?2.5:7.0,.35,warmth60)
-ambient.intensity=T.MathUtils.lerp(night47?1.0:rain77?.7:useDusk?.62:.34,1.9,warmth60)
+ambient.intensity=T.MathUtils.lerp(night47?1.0:rain77?.7:useDusk?.62:.46,1.9,warmth60)
 sun.color.setHex(night47?0xbad4ff:useDusk?0xffcb98:0xffe9cb).lerp(amber60,warmth60)
 ambient.color.setHex(night47?0xb4c8f0:useDusk?0xc8d2f4:0xdfe3ea).lerp(amber60,warmth60)
 ambient.groundColor.setHex(night47?0x6c7391:useDusk?0x8f8a8c:0xc4beb2).lerp(bounce60,warmth60)
