@@ -109,7 +109,11 @@ def aircon(b,y,z,x=0):
     K.box(x-.44,x,y-.36,y-.32,z-.05,z,'r');K.box(x-.44,x,y+.32,y+.36,z-.05,z,'r')
 def board(b,name,y0,y1,z0,z1,color,ink=0xffffff,x=0,size=None):
     """층마다 거는 가로 간판"""
-    S=b.g('trim',hexc(color));S.box(x-.20,x,y0,y1,z0,z1,'r');E=b.g('trim',hexc(0xd9dad6));E.box(x-.21,x-.19,y0,y1,z1-.03,z1+.02,'r');k=size or min((z1-z0)*.70,(y1-y0)/(len(name)*.98))
+    if size is None:
+        # 가게마다 간판 폭과 높이, 튀어나온 정도가 다르다. 오래된 간판은 색이 바랬다
+        w=(y1-y0)*b.r.choice((0,0,.06,.12,.18));e=b.r.random();y0+=w*e;y1-=w*(1-e);k=(z1-z0)*b.r.choice((0,.10,.22,.30));z1-=k*.5;z0+=k*.5;x-=b.r.choice((0,0,.05,.12))
+        old=b.r.choice((0,.10,.22,.34));m=lambda v:int(v+(150-v)*old);color=(m(color>>16&255)<<16)|(m(color>>8&255)<<8)|m(color&255)
+    S=b.g('trim',hexc(color));S.box(x-.20,0 if size is None else x,y0,y1,z0,z1,'r');E=b.g('trim',hexc(0xd9dad6));E.box(x-.21,x-.19,y0,y1,z1-.03,z1+.02,'r');k=size or min((z1-z0)*.70,(y1-y0)/(len(name)*.98))
     b.front.append((name,k,(y0+y1)/2,(z0+z1)/2,x-.212,ink))
 def stair(b,y0,y1,z0,z1,floor,wall):
     """계단실: 좁은 세로 창"""
@@ -133,8 +137,11 @@ def brick():
 def fins():
     H=4.4;n=6;h=H+3.4*n;b=Building(11);b.shell(h);b.shop(H,[('은행',0x27517a),('편의점',0x2d7a4b)],frame=0x59636c);b.grid(0,-SPAN/2,SPAN/2,H,h,8,n,.10,.34,.70,.20,lit=.45,mull=0)
     T=b.g('trim',hexc(0xf0f1ee))
-    for y in np.linspace(-SPAN/2+.16,SPAN/2-.16,9):T.box(-.34,.04,y-.13,y+.13,H-.05,h+.6,'r')
-    for f in range(n+1):z=H+3.4*f;T.box(-.20,.02,-SPAN/2,SPAN/2,z-.12,z+.14,'r')
+    K=b.g('trim',hexc(0x55616b));A=b.g('trim',hexc(0x8d6b4d))
+    for i,y in enumerate(np.linspace(-SPAN/2+.16,SPAN/2-.16,9)):(T if i%4==0 else A if i%2 else T).box(-.24 if i%4==0 else -.11,.04,y-(.13 if i%4==0 else .06),y+(.13 if i%4==0 else .06),H-.05,h+.6,'r')
+    for f in range(n):K.box(-.03,.02,-SPAN/2+.2,SPAN/2-.2,H+3.4*f+.14,H+3.4*f+.68,'r')
+    for f,k in ((0,2),(1,5),(2,1),(3,6),(4,3)):aircon(b,-SPAN/2+SPAN/8*(k+.5),H+3.4*f+.10,-.02)
+    for f in range(n+1):z=H+3.4*f;T.box(-.17,.02,-SPAN/2,SPAN/2,z-.12,z+.14,'r')
     b.parapet(h,up=.6,color=0xf0f1ee);b.ends(h,3.4,H,frame=0xf0f1ee,w=.8);b.crownsign('새벽은행',0,h+.6,1.5,0x4fb3ff);b.roof(h);return b.parts(),h+.6
 def curtain():
     H=4.8;n=7;h=H+3.6*n;b=Building(17);b.shell(h,.05);b.shop(H,[('라운지',0x23303c)],frame=0x9aa5ae)
@@ -152,17 +159,29 @@ def homes():
     T=b.g('trim',hexc(0xdfe0dc));A=b.g('trim',hexc(0x7d8b92));R=b.g('rail',(1,1,1));cw=SPAN/4
     for c in range(4):
         y=-SPAN/2+cw*(c+.5);R.quad((-.02,y-cw/2+.32,P+.1),(-.02,y-cw/2+.32,h-.2),(-.02,y+cw/2-.32,h-.2),(-.02,y+cw/2-.32,P+.1)) if False else None
-    for c in range(5):y=-SPAN/2+cw*c;(A if c%2 else T).box(-.34,.02,max(-SPAN/2,y-.24),min(SPAN/2,y+.24),P,h+.9,'r')
-    for f in range(n+1):T.box(-.14,.02,-SPAN/2,SPAN/2,P+F*f-.10,P+F*f+.12,'r')
+    for c in range(5):y=-SPAN/2+cw*c;(A if c%2 else T).box(-.13,.02,max(-SPAN/2,y-.24),min(SPAN/2,y+.24),P,h+.9,'r')
+    # 베란다: 층마다 내민 바닥과 난간, 듬성듬성 놓인 실외기와 화분
+    L=b.g('trim',hexc(0x5d6a72));G2=b.g('trim',hexc(0xb7c3c8))
+    for f in range(n+1):T.box(-.46 if f<n else -.14,.02,-SPAN/2+.1,SPAN/2-.1,P+F*f-.10,P+F*f+.12,'r')
+    for f in range(n):
+        z=P+F*f
+        for c in range(4):
+            y=-SPAN/2+cw*(c+.5);a,e=y-cw/2+.30,y+cw/2-.30;(G2 if (f+c)%5 else L).box(-.45,-.41,a,e,z+.12,z+.92,'rtd');L.box(-.47,-.39,a,e,z+.92,z+1.02,'r')
+            if b.r.random()<.34:aircon(b,y+b.r.uniform(-.8,.8),z+.14,.10)
     b.parapet(h,up=1.1,color=0xdfe0dc);deck(b,h)
     # 옆벽: 창이 적고 동 번호가 크게 적힌다
     for e in (-1,1):
         y=e*SPAN/2
         for x0,x1 in ((3.0,3.5),(8.2,8.7)):lo,hi=sorted((y,y+e*.05));A.box(x0,x1,lo,hi,P,h,'f' if e>0 else 'b')
-        for i,ch in enumerate('101' if e<0 else '102'):b.blades.append((ch,1.9,5.85+(i-1)*1.25*(1 if e<0 else -1),y+e*.03,h-2.6,e))
-        z=P+.6
-        while z<h-5:
-            G=b.g('pane',(.8 if b.r.random()<.35 else .02,b.r.random(),0));q=y+e*.03;p=[(5.3,q,z),(6.4,q,z),(6.4,q,z+1.2),(5.3,q,z+1.2)];G.quad(*(p if e<0 else p[::-1]));z+=F
+        for i,ch in enumerate('101' if e<0 else '102'):b.blades.append((ch,1.9,5.85+(i-1)*1.25*(1 if e<0 else -1),y+e*.03,h-2.6,e)) if False else None
+        z=P+.8
+        while z<h-1.6:
+            for xa,xb in ((1.0,2.3),(5.2,6.5),(9.6,10.9)):
+                lo,hi=sorted((y,y+e*.06));T.box(xa-.10,xb+.10,lo,hi,z-.12,z+1.42,'f' if e>0 else 'b')
+                G=b.g('pane',(.8 if b.r.random()<.35 else .02,b.r.random(),0));q=y+e*.065;p=[(xa,q,z),(xb,q,z),(xb,q,z+1.3),(xa,q,z+1.3)];G.quad(*(p if e<0 else p[::-1]))
+                lo,hi=sorted((y+e*.05,y+e*.09));L.box((xa+xb)/2-.03,(xa+xb)/2+.03,lo,hi,z,z+1.3,'f' if e>0 else 'b')
+            lo,hi=sorted((y,y+e*.035));T.box(0,DEPTH,lo,hi,z-.72,z-.60,'f' if e>0 else 'b');z+=F
+        S2=b.g('trim',hexc(0x8a5f45));lo,hi=sorted((y,y+e*.04));S2.box(3.5,3.9,lo,hi,P,h,'f' if e>0 else 'b');S2.box(7.8,8.2,lo,hi,P,h,'f' if e>0 else 'b')
     b.roof(h,1);return b.parts(),h+1.1
 def terrace():
     """학원 건물: 짙은 금속 패널과 띠창, 층마다 간판"""

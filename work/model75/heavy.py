@@ -26,7 +26,7 @@ def hood_text(s,size,body,y,color):
     """앞에서 바로 읽히도록 보닛에 내려 붙인 글자"""
     body.data.calc_loop_triangles();t=BVHTree.FromPolygons([v.co.copy() for v in body.data.vertices],[tuple(k.vertices) for k in body.data.loop_triangles])
     def at(u,v):
-        h=t.ray_cast(Vector((-u,y-v*1.5,5)),Vector((0,0,-1)));return (-u,y-v*1.5,(h[0].z if h[0] else 1.2)+.034)
+        h=t.ray_cast(Vector((-u,y-v*1.5,5)),Vector((0,0,-1)));return (-u,y-v*1.5,(h[0].z if h[0] else 1.2)+.045)
     return Part('detail',facing(text(s,size,at,color),(0,0,1)),color,flat=True,keep=True,occlude=False,ao=False)
 def slab(name,n,y0,y1,z0,z1,w,r=.10,top=None,front=0,back=0,lean=.0,plan=0,rake=0,sill=1.45,nose=0):
     """앞뒤가 다르게 기운 둥근 상자. top은 (y,z) 곡선"""
@@ -157,15 +157,14 @@ def ambulance():
     top=[(-2.9,2.56),(-2.4,2.62),(.7,2.64),(1.05,2.58),(1.40,2.30),(1.78,1.86),(2.14,1.42),(2.30,1.27),(2.55,1.18),(2.9,1.02)]
     b=slab('amb',(16,44,17),B,F,.30,2.62,W,r=.19,top=top,front=.26,back=.03,lean=.085,plan=.07)
     sk=Skin(b,arches(ax,R,W),wheels=[(y,R) for y in ax]);sk.room(-2.72,1.98,.86,2.56)
-    sk.pocket('glass',pr('z',[(.86*k,2.16-.08*k*k) for k in np.linspace(1,-1,13)]+[(.76*k,1.30+.06*k*k) for k in np.linspace(-1,1,13)],1.30,3))
+    sk.pocket('glass',pr('z',[(.90*k,2.13-.12*k*k) for k in np.linspace(1,-1,13)]+[(.79*k,1.40+.02*k*k) for k in np.linspace(-1,1,13)],1.30,3))
     for q in (-1,1):
         sk.pocket('glass',pr('x',[(1.99,1.35),(1.90,1.50),(1.40,2.09),(.90,2.09),(.90,1.35)],q*.7,q*1.4,.055))
         sk.pocket('glass',pr('x',rect(-1.45,-.35,1.62,2.08),q*.8,q*1.4,.07))
         sk.pocket('glass',pr('y',rect(*sorted((q*.10,q*.80)),1.52,2.10),B-.3,B+.25,.06))
         sk.pocket('ruby',pr('y',rect(*sorted((q*.905,q*1.3)),.92,1.42),B-.3,B+.16))
-        sk.pocket('head',pr('y',[(q*x,z) for x,z in [(.46,.93),(1.3,1.0),(1.3,1.10),(.80,1.075),(.46,.97)]],F-.55,F+.4))
-        sk.pocket('detail',pr('y',[(q*x,z) for x,z in [(.46,.87),(1.3,.90),(1.3,.99),(.46,.92)]],F-.55,F+.4),hexc(0x0c0f13))
-    sk.pocket('detail',pr('y',[(-.60,.66),(.60,.66),(.66,.88),(-.66,.88)],F-.4,F+.4,.03),DARK)
+        sk.pocket('detail',pr('y',[(q*x,z) for x,z in [(.66,.80),(1.3,.80),(1.3,1.06),(.86,1.05),(.60,.95)]],F-.55,F+.4),hexc(0x0b0e12))
+    sk.pocket('detail',pr('y',[(-.54,.66),(.54,.66),(.57,.90),(-.57,.90)],F-.4,F+.4,.03),DARK)
     sk.pocket('detail',pr('y',rect(-.50,.50,.34,.52),F-.4,F+.4,.04),DARK)
     for q in (-1,1):sk.pocket('head',pr('y',rect(*sorted((q*.62,q*.82)),.50,.58),F-.5,F+.4,.02))
     # 이음선
@@ -191,7 +190,7 @@ def ambulance():
     for box_ in (pr('y',rect(-1.3,1.3,0,.46),F-.8,F+.4),pr('y',rect(-1.3,1.3,0,.52),B-.4,B+.5),pr('x',rect(-2.4,2.2,0,.44),-1.4,1.4)):sk.band(box_,TRIM)
     P=sk.done()
     P+=liners(ax,R,W)+mirrors(1.20,1.72,1.52)
-    P.append(hood_text('구급차',.21,b,2.38,RED))
+    P.append(hood_text('구급차',.21,b,2.40,hexc(0xb30d1c)))
     # 운전석과 환자실
     for q in (-1,1):seat_(P,q*.48,.78,1.02)
     dash_(P,1.62,1.36,.86,-.48)
@@ -213,9 +212,15 @@ def ambulance():
     # 와이퍼 두 개
     P+=wipers(b,[((.62,2.10),(.02,1.90)),((-.10,2.12),(-.70,1.90))])
     fy=lambda x:F-.24*(abs(x)/W)**2.2
-    for z,w in ((.715,.60),(.77,.62),(.825,.64)):P.append(Part('detail',sweep('sl',[(x,fy(x)-.006,z) for x in np.linspace(-w,w,9)],.011,5),SILVER))
+    for z,w in ((.70,.52),(.75,.53),(.80,.54),(.85,.55)):P.append(Part('detail',sweep('sl',[(x,fy(x)-.010,z) for x in np.linspace(-w,w,9)],.010,5),hexc(0x4b545c)))
+    P.append(Part('detail',sweep('gf',[(x,fy(x)+.002,z) for x,z in [(-.57,.915),(-.2,.915),(.2,.915),(.57,.915)]],.013,6),SILVER))
+    # 전조등 안쪽: 검은 바탕과 둥근 등
+    for q in (-1,1):
+        for x,rr in ((.70,.054),(.815,.048)):
+            yy=fy(x)-.030;ring=[(q*x+rr*math.cos(2*math.pi*i/18),.90+rr*math.sin(2*math.pi*i/18)) for i in range(18)];rg2=[(q*x+(rr+.014)*math.cos(2*math.pi*i/18),.90+(rr+.014)*math.sin(2*math.pi*i/18)) for i in range(18)]
+            P.append(Part('detail',prism('lb',rg2,'y',yy-.08,yy+.024),hexc(0x9aa3aa),angle=40));P.append(Part('head',prism('ln',ring,'y',yy-.08,yy+.030),WHITE,flat=True))
     
-    for q in (-1,1):P.append(Part('beacon',rbox('gl',6,3,3,lambda x,y,z:(q*.36+x*.12,F-.03+y*.035-.02*x*q,.93+z*.032),r=.4)))
+    for q in (-1,1):P.append(Part('beacon',rbox('gl',6,3,3,lambda x,y,z:(q*.36+x*.12,F-.03+y*.035-.02*x*q,.965+z*.030),r=.4)))
     for q,y in ((-1,.95),(1,.95),(1,-.22)):P.append(Part('detail',box('hd',(q*(W+.012),y+.02,1.29 if y>0 else 1.36),(.03,.17,.035)),DARK))
     P.append(Part('detail',box('step',(0,B-.06,.42),(1.7,.20,.07)),TRIM));
     P+=[rear_text('구급차',.255,B-.012,2.20,RED)]
@@ -233,12 +238,12 @@ def ambulance():
 def firetruck():
     W=1.20;R=.50;ax=(2.35,-1.75);F=3.75;B=-3.75;CAB=1.35
     c=slab('cab',(16,18,18),CAB,F,.42,2.92,W,r=.14,top=[(CAB,2.90),(3.05,2.89),(3.45,2.80),(3.75,2.66)],front=.16,lean=.045,plan=.04,rake=.30,sill=1.42,nose=.10)
-    sk=Skin(c,arches((ax[0],),R,W,.7,.075),wheels=[(ax[0],R)]);sk.room(CAB+.08,F-.12,1.20,2.78)
+    sk=Skin(c,arches((ax[0],),R,W,.7,.075),wheels=[(ax[0],R)]);sk.room(CAB+.08,F-.16,1.39,2.78)
     sk.pocket('glass',pr('y',[(-1.02,1.48),(1.02,1.48),(.94,2.48),(-.94,2.48)],F-.5,F+.5,.08))
     for q in (-1,1):
         sk.pocket('glass',pr('x',[(2.56,1.56),(3.40,1.56),(3.40,1.78),(3.26,2.44),(2.56,2.44)],q*.8,q*1.6,.06));sk.pocket('glass',pr('x',rect(1.56,2.32,1.56,2.44),q*.8,q*1.6,.06))
-        sk.pocket('head',pr('y',rect(*sorted((q*.70,q*1.4)),.98,1.18),F-.4,F+.4,.03));
-    sk.pocket('detail',pr('y',rect(-.60,.60,.86,1.32),F-.4,F+.4,.05),DARK)
+        sk.pocket('detail',pr('y',rect(*sorted((q*.70,q*1.4)),.90,1.17),F-.45,F+.4,.05),hexc(0x0b0e12))
+    sk.pocket('detail',pr('y',rect(-.60,.60,.86,1.34),F-.08,F+.4,.05),hexc(0x090b0e))
     g=.008;S=[]
     S+=door([(2.47,1.13),(3.49,1.13),(3.49,1.80),(3.33,2.53),(2.47,2.53)],.07)+door([(1.47,1.13),(2.41,1.13),(2.41,2.53),(1.47,2.53)],.07)
     S+=[pr('y',rect(-1.12,1.12,1.405-g,1.405+g),F-.5,F+.4)]+[pr('y',rect(q*.655-g,q*.655+g,.84,1.40),F-.5,F+.4) for q in (-1,1)]+[pr('x',rect(CAB+.02,F-.1,2.66-g,2.66+g),q*.9,q*1.6) for q in (-1,1)]
@@ -282,12 +287,21 @@ def firetruck():
     P.append(Part('detail',box('hose',(-.62,-1.5,3.02),(.75,3.2,.16)),hexc(0x4b535b)));P.append(Part('detail',rbox('bump',16,5,5,lambda x,y,z:(x*1.18,F+.05+y*.15-.10*x*x*(y>-2),.62+z*.16),r=.18),hexc(0xd4d9de)))
     fy=lambda x:F+.05+.152-.10*(x/1.18)**2
     for q in (-1,1):
-        P.append(Part('detail',box('lh',(q*.86,fy(.86)-.03,.62),(.38,.10,.20)),DARK));P.append(Part('head',box('ll',(q*.86,fy(.86)+.022,.62),(.30,.012,.13)),(1,1,1),flat=True))
+        P.append(Part('detail',box('lh',(q*.86,fy(.86)-.03,.62),(.38,.10,.20)),DARK));[P.append(Part('head',box('ll',(q*(.86+k),fy(.86)+.022,.62),(.10,.012,.085)),(1,1,1),flat=True)) for k in (-.07,.07)]
         for i in range(4):
             a=q*(.08+.15*i);P.append(Part('detail',prism('hz',[(a,.50),(a+q*.075,.50),(a+q*.165,.74),(a+q*.09,.74)],'y',fy(a)-.03,fy(a)+.006),RED,flat=True))
         P.append(Part('beacon',rbox('gl',6,3,3,lambda x,y,z:(q*.76+x*.11,F-.01+y*.05-.13*.4,1.30+z*.035),r=.4)))
     P.append(Part('detail',box('tray',(0,F+.06,.79),(1.3,.20,.05)),DARK));P.append(Part('detail',sweep('hr',[(-.55,F+.06,.85),(.55,F+.06,.85)],.05,10),hexc(0xb9a06a)))
-    for z in (.95,1.03,1.11,1.19,1.27):P.append(Part('detail',box('gs',(0,F-.012,z),(1.14,.02,.022)),SILVER,flat=True))
+    CH=hexc(0xc9d0d5)
+    for z in (.94,1.02,1.18,1.26):P.append(Part('detail',box('gs',(0,F-.002,z),(1.14,.035,.030)),CH))
+    P.append(Part('detail',rbox('gm',12,3,3,lambda x,y,z:(x*.57,F+.010+y*.022,1.10+z*.030),r=.4,edge=1),CH))
+    for x in (-.38,-.19,0,.19,.38):P.append(Part('detail',box('gv',(x,F-.014,1.10),(.014,.02,.42)),hexc(0x2a3036),flat=True))
+    P.append(Part('detail',sweep('gf',[(-.60,F-.010,.86),(.60,F-.010,.86),(.60,F-.010,1.34),(-.60,F-.010,1.34)],.020,6,closed=True),CH))
+    # 전조등: 검은 틀 안의 둥근 등 두 개와 방향등
+    for q in (-1,1):
+        for x,rr,g,c in ((.80,.076,'head',WHITE),(.968,.066,'head',WHITE)):
+            yy=F+.012-.16*((x+.06)/1.2)**2.2;ring=lambda r:[(q*x+r*math.cos(2*math.pi*i/20),1.035+r*math.sin(2*math.pi*i/20)) for i in range(20)]
+            P.append(Part('detail',prism('lr',ring(rr+.018),'y',yy-.05,yy+.006),CH,angle=40));P.append(Part('detail',prism('lb',ring(rr+.004),'y',yy-.05,yy+.010),hexc(0x3a4148),flat=True));P.append(Part(g,prism('ln',ring(rr*.80),'y',yy-.05,yy+.018),c,flat=True))
     P.append(Part('detail',box('step',(0,B-.10,.60),(2.3,.24,.09)),TRIM));
     P.append(rear_text('소방차',.30,B-.012,2.70,WHITE))
     for q in (-1,1):P.append(side_text('소방차',.36,q,b,-1.25,2.70,WHITE))

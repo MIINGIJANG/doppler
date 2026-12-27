@@ -14,8 +14,8 @@ SPEC={
   cab=[(-1.93,.56),(-1.75,.70),(-1.45,.795),(-.8,.862),(.1,.875),(.7,.862),(1.05,.82),(1.3,.68)],lean=.55,belt=.915,glass=(-1.40,-1.10),
   side=[(.92,.945),(.33,1.30),(.0,1.385),(-.45,1.385),(-.95,1.29),(-1.42,1.12),(-1.62,.985),(-1.5,.945)],
   shield=[(.62,1.30),(-.62,1.30),(-.49,.36),(.0,.30),(.49,.36)],
-  top_glass=[(.50,.20),(-.50,.20),(-.485,-.86),(.485,-.86)],
-  back=[(.50,-.98),(-.50,-.98),(-.600,-1.62),(-.585,-1.84),(.585,-1.84),(.600,-1.62)],
+  top_glass=[(.545,.20),(-.545,.20),(-.535,-.86),(.535,-.86)],
+  back=[(.555,-.97),(-.555,-.97),(-.655,-1.60),(-.640,-1.80),(-.60,-1.852),(.60,-1.852),(.640,-1.80),(.655,-1.60)],dark_roof=1,
   room=(-1.64,1.02),seat=.02,rear_seat=-.86,dash=.78,doors=(.86,-.12,-1.00),lampz=(.785,.822),valance=.36),
  # 지붕이 높고 뒤가 선 크로스오버
  'suv':dict(L=2.36,W=.975,front=1.46,rear=-1.48,R=.396,
@@ -215,6 +215,10 @@ def car(kind):
     hx=.60
     for q in (-1,1):seams.append(prism('hood',[(q*hx-g,s['roof'][-3][0]+.12),(q*hx+g,s['roof'][-3][0]+.12),(q*(hx-.03)+g,L-.36),(q*(hx-.03)-g,L-.36)],'z',s['belt']-.32,1.3))
     seams.append(prism('hoodf',[(-.575,L-.365),(.575,L-.365),(.575,L-.355),(-.575,L-.355)],'z',.45,1.3))
+    if kind=='sedan':
+        for q in (-1,1):seams.append(prism('lid',[(q*.715-g,-1.80),(q*.715+g,-1.80),(q*.700+g,-L-.2),(q*.700-g,-L-.2)],'z',.66,1.3))
+        seams.append(prism('bump',[(-.70,.640),(.70,.640),(.70,.651),(-.70,.651)],'y',-L-.3,-L+.35))
+        for q in (-1,1):seams.append(prism('bumpq',[(q*.695,.640),(q*1.2,.700),(q*1.2,.711),(q*.695,.651)],'y',-L-.3,-L+.55))
     skin=boolean(skin,seams)
     # 램프와 범퍼 자리. 겹치지 않게 순서대로 도려낸다
     za,zb=s['lampz'];tl=[]
@@ -279,7 +283,30 @@ def car(kind):
     if s['back']:cut.append(prism('backg',s['back'],'z',s['belt']-.10,1.9))
     if s.get('rear_glass'):cut.append(prism('rearg',roundpoly(s['rear_glass'],.05),'y',-L-.3,-L+.75))
     ci=shrink(cab,.012);inner=shrink(cab,.034);inner.data.validate()
-    frame=boolean(boolean(boolean(cab,cut),lid),[boolean(inner,[prism('keep',[(-2,s['room'][0]-.25),(2,s['room'][0]-.25),(2,s['room'][1]),(-2,s['room'][1])],'z',0,3)],'INTERSECT')]);parts.append(Part('paint',frame,src=cab,angle=30))
+    frame=boolean(boolean(boolean(cab,cut),lid),[boolean(inner,[prism('keep',[(-2,s['room'][0]-.25),(2,s['room'][0]-.25),(2,s['room'][1]),(-2,s['room'][1])],'z',0,3)],'INTERSECT')]);
+    if s.get('dark_roof'):
+        # 지붕 유리에서 뒷유리까지 검은 유광 판 하나로 이어 보이게 한다. 차체색은 옆 지붕선에만 남는다
+        band=prism('blk',roundpoly([(.585,.262),(-.585,.262),(-.590,-.93),(-.705,-1.60),(-.690,-1.90),(.690,-1.90),(.705,-1.60),(.590,-.93)],[.09,.09,.02,.02,.05,.05,.02,.02]),'z',s['belt']+.0,1.9)
+        parts.append(Part('detail',boolean(frame,[band],'INTERSECT'),hexc(0x07090c),src=cab,angle=30));frame=boolean(frame,[band])
+        # 뒷유리 열선과 위쪽 보조 제동등
+        ci_=shrink(cab,.0145)
+        ci_.data.calc_loop_triangles();gt=BVHTree.FromPolygons([v.co.copy() for v in ci_.data.vertices],[tuple(k.vertices) for k in ci_.data.loop_triangles])
+        def onglass(x,y,d):h=gt.ray_cast(Vector((x,y,3)),Vector((0,0,-1)));return tuple(h[0]+h[1]*d)
+        for k,y in enumerate(np.linspace(-1.14,-1.70,11)):
+            w=.50+.10*(-1.14-y)/.56;P=[];n=9
+            for i in range(n):
+                x=-w+2*w*i/(n-1);yy=y+.035*(x/w)**2
+                P+=[onglass(x,yy-.0022,.0165),onglass(x,yy+.0022,.0165)]
+            o=obj('heat',P,[(2*i,2*i+1,2*i+3,2*i+2) for i in range(n-1)],False)
+            if sum(f.normal.z for f in o.data.polygons)<0:o.data.flip_normals()
+            parts.append(Part('detail',o,hexc(0x3a2f28),flat=True,keep=True,occlude=False,ao=False))
+        P=[];n=9
+        for i in range(n):
+            x=-.17+.34*i/(n-1);P+=[onglass(x,-1.030+.02*(x/.17)**2,.018),onglass(x,-1.008+.02*(x/.17)**2,.018)]
+        o=obj('stop',P,[(2*i,2*i+1,2*i+3,2*i+2) for i in range(n-1)],False)
+        if sum(f.normal.z for f in o.data.polygons)<0:o.data.flip_normals()
+        parts.append(Part('ruby',o,(1,1,1),flat=True,keep=True,occlude=False))
+    parts.append(Part('paint',frame,src=cab,angle=30))
     parts.append(Part('glass',ci,src=cab,occlude=False,keep=True));parts+=interior(s)
     # B필러와 뒷문 유리 세로대: 유리와 같은 면에 얹힌 검은 띠. 문 이음선과 가운데가 맞는다
     skinny=shrink(cab,.030);slab=boolean(shrink(cab,.0075),[skinny]);bars=[prism('bp',[(y-w+dy*0,.7),(y+w,.7),(y+w,1.9),(y-w,1.9)],'x',-1.3,1.3) for y,w,dy in ((b,.042,0),(D['c'],.016,0))]
@@ -307,6 +334,17 @@ def car(kind):
         m=rbox('mirror',6,5,5,lambda x,yy,z:(q*(mx+x*.105),my+yy*.075+.03*np.abs(x)*-1,mz+z*.062*(1-.12*x)),r=.55)
         parts.append(Part('paint',m));parts.append(Part('detail',box('stalk',(q*(mx-.10),my-.005,mz-.045),(.12,.05,.025)),DARK))
         parts.append(Part('detail',box('mglass',(q*mx,my-.082,mz),(.16,.012,.085)),hexc(0x5b6c7a)))
+    if kind=='sedan':
+        bk=lambda x,z:min([v.co.y for v in body.data.vertices if abs(v.co.z-z)<.07 and abs(v.co.x-x)<.10] or [-L])
+        for x in (-.42,-.21,0,.21,.42):parts.append(Part('detail',prism('fin2',[(bk(abs(x),.30)+.075,.265),(bk(abs(x),.30)+.38,.235),(bk(abs(x),.30)+.38,.33),(bk(abs(x),.38)+.045,.375)],'x',x-.008,x+.008),hexc(0x23282d),flat=True))
+        for q in (-1,1):
+            P=[]
+            for x in np.linspace(.50,.76,7):
+                for z in (.462,.484):h=SK.ray_cast(Vector((q*x,-L-1,z)),Vector((0,1,0)));P.append(tuple(h[0]+h[1]*.003))
+            o=obj('refl',P,[(2*i,2*i+1,2*i+3,2*i+2) for i in range(6)],False)
+            if sum(f.normal.y for f in o.data.polygons)>0:o.data.flip_normals()
+            parts.append(Part('detail',o,hexc(0x6d0c14),flat=True,keep=True,occlude=False,ao=False))
+        parts.append(Part('detail',rbox('strip',14,3,3,lambda x,y,z:(x*.60,bk(0,.40)-.004+y*.012+.10*np.abs(x)**2.3,.405+z*.007),r=.4,edge=1),SILVER))
     # 지붕 안테나, 뒤 디퓨저 핀
     ay=s['roof'][3 if kind=='sedan' else 4][0]+.16;az=float(curve(s['roof'],ay))
     fin=prism('fin',[(ay-.09,az-.03),(ay+.08,az-.03),(ay+.03,az+.012),(ay-.05,az+.042),(ay-.085,az+.042)],'x',-.013,.013);parts.append(Part('detail',fin,DARK,flat=True))

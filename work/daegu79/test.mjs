@@ -5,8 +5,8 @@ const html=fs.readFileSync(process.argv[2],'utf8'),read=n=>fs.readFileSync(new U
 const rail=read('rail.js'),street=read('../model75/street.py'),kit=JSON.parse(read('../model75/kit.json')).models
 assert(html.includes(rail.trim().slice(0,500)),'packed page differs')
 assert(!/detected|liveDir|\blist\b|LAST|traffic|fleet|target/.test(rail),'monorail must not read vehicles or detection')
-// 궤도빔 0.85 x 1.8m, 차량 폭 2.98m, 1량 15.1m 세 량
-assert(rail.includes('330,1.8,.85'))
+// 궤도빔 0.85 x 2.3m(보이는 두께), 차량 폭 2.98m, 1량 15.1m 세 량
+assert(rail.includes('330,2.3,.85'))
 const size=(name,a)=>{const p=Object.values(kit[name].parts);return Math.max(...p.map(q=>q.hi[a]))-Math.min(...p.map(q=>q.lo[a]))}
 assert(Math.abs(size('railcar',0)-46.2)<.6,'train length '+size('railcar',0));assert(Math.abs(size('railcar',2)-2.98)<.12,'train width '+size('railcar',2))
 assert(Math.abs(kit.railpier.parts.wall.hi[1]-8.2)<.01)

@@ -12,9 +12,9 @@ for k in range(4):
             a+=(R()-.5)*.09;qx,qy=px+math.sin(a)*9,py-math.cos(a)*9;t=i/n;L.append((0,px,py,qx,qy,max(2,int((7-5*t)/(depth+1))),None))
             if depth and i>1 or not depth and i>3:
                 for s in(-1,1):
-                    for _ in range(1+(i%2)):
+                    for _ in range(3):
                         b=a+s*(.62+.60*R());ln=(34+22*R())*(1-.35*t);h=.45+.70*R();L.append((1,qx,qy,qx+math.sin(b)*ln,qy-math.cos(b)*ln,3,h))
-            if depth<1 and i>4 and i%6==0:
+            if depth<1 and i>3 and i%4==0:
                 for s in(-1,1):spray(qx,qy,a+s*(.75+.25*R()),l*(.46*(1-t)+.10)*(.8+.4*R()),depth+1)
             px,py=qx,qy
     spray(S/2,S-6,(R()-.5)*.1,S*.93,0);L.sort(key=lambda q:(q[0],q[6] or 0))
