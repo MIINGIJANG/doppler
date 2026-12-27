@@ -6,8 +6,8 @@ def apply(s):
         nonlocal s
         assert s.count(a)==k,(a[:110],s.count(a));s=s.replace(a,b)
     R("const rearPool=new Set();",(r/'post.js').read_text()+"const rearPool=new Set();")
-    R("r.render(scene,cam);solid77();g.drawImage(r.domElement,0,0,W,H)","if(post84)post84(scene,cam,r.domElement.width,r.domElement.height);else{r.render(scene,cam);solid77()}\ng.drawImage(r.domElement,0,0,W,H)")
-    R("  r.render(scene,mirror46);solid77()\n","  if(post84){r.setScissorTest(false);r.setViewport(0,0,W,H);post84Small(scene,mirror46,width,height,sw80,sh80)}else{r.render(scene,mirror46);solid77()}\n")
+    R("r.render(scene,cam);solid77();g.drawImage(r.domElement,0,0,W,H)","draw84(scene,cam)\ng.drawImage(r.domElement,0,0,W,H)")
+    R("  r.render(scene,mirror46);solid77()\n","  if(post84&&!proof84.off){r.setScissorTest(false);r.setViewport(0,0,W,H);post84Small(scene,mirror46,width,height,sw80,sh80)}else{r.render(scene,mirror46);solid77()}\n")
     R("const rearPool=new Set();","// 거울은 화면 왼쪽 아래에 작게 그린 뒤 옮긴다\nfunction post84Small(scene,cam,w,h,pw,ph){r.setViewport(0,0,w,h);r.setScissor(0,0,w,h);r.setScissorTest(true);post84(scene,cam,pw,ph,true)}\nconst rearPool=new Set();")
     # 예전에는 안개와 하늘을 색 보정 뒤의 밝기로 섞었다. 이제 보정 전에 섞으므로 같은 색이 나오게 되돌린 값을 쓴다
     undo="vec3 undo84(vec3 y){y=clamp(y,0.,.965);vec3 a=2.51-2.43*y,b=.03-.59*y;return (-b+sqrt(b*b+.56*a*y))/(2.*a)/.86;}"

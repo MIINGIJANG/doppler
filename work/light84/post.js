@@ -47,3 +47,13 @@ const post84=(()=>{
   view(end,null)
  }
 })()
+// 처음 몇 장은 그림이 정말 나왔는지 작은 그림으로 확인하고, 새까맣게 나오는 기기에서는 예전 방식으로 바꾼다
+const proof84={left:post84?3:0,off:false,c:document.createElement('canvas')}
+function draw84(scene,cam){
+ if(!post84||proof84.off){r.render(scene,cam);solid77();return}
+ post84(scene,cam,r.domElement.width,r.domElement.height)
+ if(proof84.left<=0)return
+ proof84.left--;proof84.c.width=proof84.c.height=8;const x=proof84.c.getContext('2d',{willReadFrequently:true});x.drawImage(r.domElement,0,0,8,8)
+ let top=0;const px=x.getImageData(0,0,8,8).data;for(let i=0;i<px.length;i+=4)top=Math.max(top,px[i],px[i+1],px[i+2])
+ if(top<3||r.getContext().getError?.()){proof84.off=true;r.setRenderTarget(null);r.render(scene,cam);solid77()}
+}
