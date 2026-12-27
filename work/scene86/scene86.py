@@ -9,7 +9,7 @@ def apply(s):
     R("const clear77=coat77(new T.MeshStandardMaterial({color:0x0a1012,roughness:.2,","const clear77=coat77(new T.MeshStandardMaterial({color:0x0a1012,roughness:.85,")
     # 짙은 색 도장은 한낮 햇빛에서 분홍으로 바래지 않게 바탕을 낮춘다
     R("const c=new T.Color(color),h={};c.getHSL(h);const solid=h.l>.85||h.s>.5","const c=new T.Color(color),h={};c.getHSL(h);const solid=h.l>.85||h.s>.5;color=rich86(color)")
-    R("mix(diffuseColor.rgb,vec3(.20,.185,.165),dust79*.42)","mix(diffuseColor.rgb,diffuseColor.rgb*.55+vec3(.034,.031,.027),dust79*.62)")
+    R("mix(diffuseColor.rgb,vec3(.20,.185,.165),dust79*.42)","mix(diffuseColor.rgb,diffuseColor.rgb*.55+vec3(.034,.031,.027),dust79*.26)")
     R("const finishes=new Map()","// 짙은 색은 한낮에도 바래지 않게 바탕을 낮춘다(선형 밝기 기준)\nfunction rich86(color){const c=new T.Color(color),h={};c.getHSL(h);return h.s>.6&&h.l>.10&&h.l<.6?c.setHSL(h.h,Math.min(1,h.s*1.12),h.l*.52):color}\nconst finishes=new Map()")
     R(":new T.MeshStandardMaterial({color,roughness:.55,envMapIntensity:1})\n m.onBeforeCompile",":new T.MeshStandardMaterial({color:rich86(color),roughness:.55,envMapIntensity:1})\n m.onBeforeCompile")
     # 비 웅덩이: 가장자리를 부드럽게, 멀리서는 고르게 젖은 길로 보이게 한다

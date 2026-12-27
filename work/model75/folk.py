@@ -5,7 +5,7 @@ from pathlib import Path
 from mathutils.kdtree import KDTree
 from kit import *
 Z=np.load(Path(__file__).parent.parent/'folk89/body.npz');ARM={};REF={}
-SKIN=hexc(0xc29d86);HAIR=hexc(0x15110f)
+SKIN=hexc(0xb08872);HAIR=hexc(0x15110f)
 key=lambda v:tuple(round(float(x),4) for x in v)
 def get(sex,name):return [Z[f'{sex}_{name}_{k}'].astype('f8' if k!='f' else 'i8') for k in('v','f','arm')]
 def cut(V,F,A,ok):

@@ -952,4 +952,7 @@ s=_folk89(s)
 _sys.path.insert(0,str(r.parent.joinpath("dusk90").resolve()))
 from dusk90 import apply as _dusk90
 s=_dusk90(s)
+_sys.path.insert(0,str(r.parent.joinpath("town91").resolve()))
+from town91 import apply as _town91
+s=_town91(s)
 (r/'v26.html').write_text(s)
