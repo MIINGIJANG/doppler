@@ -34,18 +34,19 @@
  }
  new MutationObserver(track).observe(bar,{attributes:true,attributeFilter:['value']})
  // 끝난 뒤에는 무엇을 알렸는지 정리하고, 다음에 할 일을 단추에 적는다
- const play=$('play'),sub=$('sub'),say=$('say75'),state=$('state')
+ const play=$('play'),sub=$('sub'),state=$('state')
+ // 제목은 따로 둔다. 감지 문장(say75)을 여기서 바꾸면 매 순간 쓰는 쪽과 번갈아 고쳐 써서 글자가 깜빡이다 사라진다
+ const over=document.createElement('p');over.id='done83';over.textContent='주행을 마쳤어요';$('say75').after(over)
  function paint(){
   const done=sub.textContent==='주행 완료',idle=state.textContent==='대기 중'
   put(card.dataset,'idle',String(idle));put(card.dataset,'done',String(done))
   if(idle){
    const total=Math.round(spans.reduce((s,q)=>s+q.to-q.from,0)*seconds)
    put(plan,'textContent',done?(total?'주행하는 동안 사이렌을 '+spans.length+'번, 모두 '+total+'초 알렸어요':'사이렌을 알린 구간이 없어요'):$('laneTxt').textContent.replace(/^[^·]*·\s*/,''))
-   if(done)put(say,'textContent','주행을 마쳤어요')
   }
   if(play.textContent==='주행 시작'&&done)play.textContent='다시 주행'
   else if(play.textContent==='다시 주행'&&!done)play.textContent='주행 시작'
  }
- const watch=new MutationObserver(paint);for(const e of [sub,state,play,say,$('laneTxt')])watch.observe(e,{childList:true,characterData:true,subtree:true})
+ const watch=new MutationObserver(paint);for(const e of [sub,state,play,$('laneTxt')])watch.observe(e,{childList:true,characterData:true,subtree:true})
  paint()
 })()

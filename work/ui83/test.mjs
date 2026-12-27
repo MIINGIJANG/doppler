@@ -5,3 +5,5 @@ assert(!/simulate|carsAt|liveRun|SirenAnalyzer/.test(js),'정답이나 분석기
 for(const k of ['확률 아님','설정 기준','실차 미검증'])assert(h.includes(k),k);
 for(const k of ['prefers-reduced-motion','prefers-reduced-transparency','safe-area-inset-bottom'])assert(css.includes(k),k);
 assert(h.includes('marks83')&&h.includes('sceneShift83'));console.log('ui83: immersive layout ok');
+// 끝난 뒤 제목: 감지 문장(say75)은 쓰지 않는다. 두 곳에서 번갈아 고쳐 쓰면 글자가 사라진다
+{const {readFileSync}=await import('node:fs'),src=readFileSync(new URL('./ui83.js',import.meta.url),'utf8');if(/say75'\),'textContent'|put\(say/.test(src)||!src.includes("over.id='done83'"))throw Error('done title must not write say75')}
