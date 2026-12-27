@@ -1292,6 +1292,93 @@ dialog{border-radius:26px}
  body:not(.focusDrive) #driveView:not([hidden])~#navLive{height:300px;border-radius:20px;overflow:hidden}
  .card.cabin{border-radius:20px}
 }
+</style><style>/* 개발판 83 · 장면을 화면 끝까지 채우고 결과, 재생, 조작을 유리판으로 그 위에 얹는다 */
+:root{--panel83:linear-gradient(160deg,#15243cd1,#0a1424c2);--hot83:linear-gradient(160deg,#d6284aeb,#8f102cde);--cool83:linear-gradient(160deg,#4a2440e0,#171a33d6);--edge83:inset 0 0 0 1px #ffffff1f,inset 0 1px 0 #ffffff2e;--dock83:84px;--card83:176px}
+[data-im] .top{position:fixed;left:0;right:0;top:0;background:none;border:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;transition:background .22s linear,border-color .22s linear}
+[data-im] .top:before{content:"";position:absolute;inset:0 0 -34px;z-index:-1;pointer-events:none;background:linear-gradient(#081120b8,#08112059 52%,transparent);transition:opacity .22s linear}
+[data-im][data-past] .top{background:var(--glass75);border-color:color-mix(in srgb,var(--line) 70%,transparent);backdrop-filter:blur(22px) saturate(1.5);-webkit-backdrop-filter:blur(22px) saturate(1.5)}
+[data-im][data-past] .top:before{opacity:0}
+[data-im]:not([data-past]) .top :is(.brand,.headTools button){color:#fff}
+[data-im]:not([data-past]) .headTools button,[data-im]:not([data-past]) .headTools button:nth-child(2){background:transparent;border-color:#ffffff2e}
+[data-im]:not([data-past]) .headTools #themeSwitch{background:#ffffff24;color:#fff}
+[data-im]:not([data-past]) .brand svg g{stroke:#7fb1ff}
+[data-im]:not([data-past]) nav button{color:#d5e0f0}
+[data-im] .card.live{background:var(--panel83);box-shadow:0 12px 36px #06101f59,var(--edge83);backdrop-filter:blur(26px) saturate(1.5);-webkit-backdrop-filter:blur(26px) saturate(1.5)}
+[data-im] .card.live:before{background:var(--hot83)}[data-im] .card.live:after{background:var(--cool83)}
+[data-im] .card.live[data-detected=true]{box-shadow:0 12px 40px #a5123866,inset 0 0 0 1px #ffffff2e}
+/* 기다리는 동안에는 빈 숫자 대신 이번 상황을 알려 준다 */
+#plan83{display:none;font-size:14px;line-height:1.45;color:#c3d1e6;text-wrap:pretty}
+.card.live[data-idle=true] #plan83{display:block}
+.card.live[data-idle=true] #signalReadout{display:none!important}
+/* 재생 막대에 경고가 켜져 있던 구간을 남긴다 */
+.timeline #routeProgress,.timeline #marks83{grid-area:1/1}
+#marks83{position:relative;height:5px;align-self:center;border-radius:9px;overflow:hidden;pointer-events:none}
+#marks83 i{position:absolute;top:0;bottom:0;min-width:3px;background:#e2304f;border-radius:2px}
+[data-appearance=dark] #marks83 i{background:#ff6b83}
+.timeline output{grid-row:auto}
+/* 누르는 순간 반응하고, 손을 떼면 바로 돌아온다 */
+@media(prefers-reduced-motion:no-preference){
+ .lens button,button.lens,.rb-choice,.toggles button,.indicators button,.headTools button,#detailOpen{transition:transform .2s var(--ease75),background .2s linear,color .2s linear}
+ :is(.lens button,button.lens,.rb-choice,.indicators button,.headTools button):active{transform:scale(.95);transition-duration:.06s}
+ [data-im] .card.live{transition:box-shadow .24s linear}
+}
+@media(prefers-reduced-transparency:reduce){[data-im] .card.live{background:#101c30;backdrop-filter:none;-webkit-backdrop-filter:none}[data-im] .card.live:before{background:var(--alert75)}[data-im] .card.live:after{background:var(--calm76)}}
+@media(max-width:719px){
+ [data-im] main.dashboardWrap{padding-top:0;gap:14px}
+ [data-im] body:not(.focusDrive) #driveView:not([hidden]){height:100svh;min-height:480px;max-height:1000px}
+ [data-im] nav{background:#0e1828a8;box-shadow:inset 0 0 0 1px #ffffff1f}
+ [data-im][data-past] nav{background:color-mix(in srgb,var(--ink) 7%,transparent);box-shadow:none}
+ [data-im]:not([data-past]) nav button[aria-current]{color:#0f1726}
+ [data-im]:not([data-past]) nav .slideRail,[data-im][data-appearance=dark]:not([data-past]) nav .slideRail{background:#fff!important}
+ [data-im] body:not(.focusDrive) .view-tools{top:calc(62px + env(safe-area-inset-top))}
+ [data-im] .top{padding-top:env(safe-area-inset-top)}
+ [data-im] .hero .card.live,[data-im] .hero:has(#driveView:not([hidden])) .card.live{margin:calc(-1*(var(--card83) + var(--dock83) + 22px)) 0 calc(var(--dock83) + 14px)!important;grid-template:auto auto auto auto/104px minmax(0,1fr);column-gap:12px;padding:13px 14px 0;border-radius:26px;box-shadow:0 12px 36px #06101f66,var(--edge83)}
+ [data-im] .hero .card.live .dial{height:112px;margin:0;align-self:center}
+ [data-im] .hero .card.live .dial svg{transform:scale(1.36)}
+ [data-im] #state{font-size:12.5px;min-height:24px;padding:2px 10px}
+ [data-im] #say75{font-size:22px;margin:5px 0 0;min-height:1.27em;grid-area:2/2}
+ [data-im] #signalReadout,[data-im] #plan83{grid-area:3/2;min-height:42px;align-self:start}
+ [data-im] #signalReadout{padding-top:5px}
+ [data-im] #plan83{padding-top:5px}
+ [data-im] #detailOpen{margin-top:6px;min-height:44px}
+ [data-im] body:not(.focusDrive) .viewer:has(#driveView:not([hidden])) .cameraBar,[data-im] #hud75{bottom:calc(var(--card83) + var(--dock83) + 32px)}
+ [data-im]:not([data-past]) body:not(.focusDrive):not(:has(dialog[open])):after{opacity:0}
+ body:not(.focusDrive):after{transition:opacity .2s linear}
+ [data-im] .replayBar:not([hidden]){position:fixed;z-index:7;left:10px;right:10px;bottom:max(10px,env(safe-area-inset-bottom));background:var(--glass75);backdrop-filter:blur(24px) saturate(1.6);-webkit-backdrop-filter:blur(24px) saturate(1.6);border-radius:24px;box-shadow:0 10px 34px #0a142633}
+ .viewer .lvbar .timeline{min-width:0}
+ /* 다음 내용은 장면 위로 살짝 올라온 판에서 이어진다 */
+ [data-im] #routes{position:relative;z-index:2;margin:-52px -12px 0;padding:22px 12px 0;border-radius:28px 28px 0 0;background:var(--base);box-shadow:0 -10px 30px #06101f2e}
+ [data-im] #routes:before{content:"";position:absolute;top:8px;left:50%;width:38px;height:4px;margin-left:-19px;border-radius:9px;background:var(--line)}
+}
+@media(max-width:389px){[data-im] .hero .card.live,[data-im] .hero:has(#driveView:not([hidden])) .card.live{grid-template-columns:88px minmax(0,1fr)}[data-im] .hero .card.live .dial{height:98px}[data-im] #say75{font-size:19px}}
+@media(min-width:1031px){
+ [data-im] main.dashboardWrap{width:100%;max-width:none;padding:0 0 28px}
+ [data-im] main>:is(.routes,.mix,.panelCaution){width:min(100% - 48px,1622px);margin-inline:auto}
+ [data-im] .hero:has(#driveView:not([hidden])){display:block;position:relative;height:calc(100dvh - 66px);min-height:620px;max-height:1200px}
+ [data-im] body:not(.focusDrive) .viewer:has(#driveView:not([hidden])){position:absolute;inset:0;height:auto;border-radius:0;box-shadow:none}
+ [data-im] body:not(.focusDrive) #driveView{border-radius:0}
+ [data-im] body:not(.focusDrive) .side{position:absolute;z-index:3;right:24px;top:78px;bottom:24px;width:348px;display:flex;flex-direction:column;justify-content:space-between;gap:14px;pointer-events:none}
+ [data-im] .side>*{pointer-events:auto}
+ [data-im] .side .card.live{flex:0 1 456px;border-radius:28px;padding:20px 22px 0}
+ [data-im] .side .card.cabin{flex:none;border-radius:28px;background:var(--glass75);backdrop-filter:blur(26px) saturate(1.6);-webkit-backdrop-filter:blur(26px) saturate(1.6);box-shadow:0 12px 36px #06101f47,0 0 0 1px #ffffff38}
+ [data-im] body:not(.focusDrive) #driveView:not([hidden])~#navLive{left:24px;right:auto;bottom:24px;width:244px;height:min(330px,44%);border-radius:28px}
+ [data-im] body:not(.focusDrive) #driveView:not([hidden])~:is(.lvbar,.replayBar:not([hidden])){left:284px;right:388px;bottom:24px;width:auto;max-width:760px;margin-inline:auto}
+ [data-im] body:not(.focusDrive) .cameraBar{left:284px;bottom:106px}
+ [data-im] body:not(.focusDrive) .viewer:has(.replayBar:not([hidden])) .cameraBar{bottom:152px}
+ [data-im] body:not(.focusDrive) .view-tools{inset:78px 388px auto 24px}
+ [data-im]:not([data-past]) nav button[aria-current]{color:#fff}[data-im]:not([data-past]) nav .slideRail{background:#8ab8ff!important}
+ [data-im] .routes{margin-top:18px}
+}
+@media(min-width:1031px) and (max-height:760px){[data-im] .side .card.cabin .indicators{display:none}}
+@media(max-height:500px) and (min-width:560px) and (max-width:1030px) and (orientation:landscape){
+ [data-im] main.dashboardWrap{padding-top:0}
+ [data-im] body:not(.focusDrive) #driveView:not([hidden]){grid-area:1/1/2/3;height:100svh;border-radius:0;margin:0 calc(-1*max(10px,env(safe-area-inset-right))) 0 calc(-1*max(10px,env(safe-area-inset-left)))}
+ [data-im] .hero:has(#driveView:not([hidden])) .card.live{height:auto;margin:52px 0 10px!important;z-index:3}
+ [data-im]:not([data-past]) nav button[aria-current]{color:#fff}[data-im]:not([data-past]) nav .slideRail{background:#8ab8ff!important}
+ [data-im] body:not(.focusDrive) #driveView:not([hidden])~.lvbar{margin:0 0 10px;z-index:4}
+ [data-im] body:not(.focusDrive) .viewer:has(#driveView:not([hidden])) .cameraBar{left:max(10px,env(safe-area-inset-left))}
+ [data-im] .view-tools{inset:52px 282px auto max(10px,env(safe-area-inset-left))}
+}
 </style></head>
 <body>
 <header class="top">
@@ -5919,6 +6006,58 @@ review=(()=>{
  const follow=()=>{const dark=document.documentElement.dataset.appearance==='dark';if(dark===last)return;const first=last===null;last=dark;if(chosen||first&&!dark)return;lights.find(b=>b.dataset.light===(dark?'night':'day'))?.click()}
  new MutationObserver(follow).observe(document.documentElement,{attributes:true,attributeFilter:['data-appearance']});follow()
 })()
+
+;(()=>{
+ // 장면을 화면 끝까지 채우는 배치. 주행 화면일 때만 켠다
+ const $=id=>document.getElementById(id),root=document.documentElement,view=$('driveView'),card=document.querySelector('.card.live'),put=(o,k,v)=>{if(o[k]!==v)o[k]=v}
+ const small=matchMedia('(max-width:719px)'),wide=matchMedia('(min-width:1031px)'),flat=matchMedia('(max-height:500px) and (min-width:560px) and (max-width:1030px) and (orientation:landscape)')
+ const px=(k,v)=>{v=Math.round(v)+'px';if(root.style.getPropertyValue(k)!==v)root.style.setProperty(k,v)}
+ function place(){
+  const on=!view.hidden&&!document.body.classList.contains('focusDrive')&&(small.matches?'phone':wide.matches?'wide':flat.matches?'flat':'')
+  if(on)put(root.dataset,'im',on);else delete root.dataset.im
+  if(on==='phone'){const bar=[...document.querySelectorAll('.viewer .lvbar,.viewer .replayBar')].find(e=>e.offsetHeight);if(bar)px('--dock83',Math.max(64,innerHeight-bar.getBoundingClientRect().top));if(card.offsetHeight)px('--card83',card.offsetHeight)}
+ }
+ const past=()=>{const v=root.dataset.im&&scrollY>view.offsetHeight-130;if(v)put(root.dataset,'past','1');else delete root.dataset.past}
+ new MutationObserver(()=>{place();past()}).observe(document.body,{attributes:true,attributeFilter:['class']})
+ new MutationObserver(()=>{place();past()}).observe(view,{attributes:true,attributeFilter:['hidden']})
+ const size=new ResizeObserver(place);for(const e of [card,...document.querySelectorAll('.viewer .lvbar,.viewer .replayBar')])size.observe(e)
+ addEventListener('resize',place);addEventListener('scroll',past,{passive:true});place();past()
+ // 결과 카드와 재생 막대가 덮은 만큼 장면을 올려, 내 차가 남은 자리의 아래쪽에 오게 한다
+ const lift=globalThis.sceneLift76,shift=globalThis.sceneShift77
+ globalThis.sceneLift76=()=>{
+  if(root.dataset.im==='phone')return Math.round((parseFloat(root.style.getPropertyValue('--card83'))+parseFloat(root.style.getPropertyValue('--dock83'))+22)*.54)
+  return lift()
+ }
+ globalThis.sceneShift83=()=>{const k=root.dataset.im;return k==='wide'?150:k==='flat'?Math.round(card.offsetWidth*.42):null}
+ // 기다릴 때 보여 줄 한 줄: 고른 상황의 설명
+ const plan=document.createElement('p');plan.id='plan83';$('signalReadout').after(plan)
+ // 재생 막대에 남기는 경고 구간. 카드에 표시된 상태와 진행률만 읽는다
+ const bar=$('routeProgress'),marks=document.createElement('span');marks.id='marks83';marks.setAttribute('aria-hidden','true');bar.after(marks)
+ let spans=[],at=0,seconds=0
+ const clock=()=>{const m=/\/\s*(\d+):(\d+)/.exec($('runClock').textContent);return m?m[1]*60+ +m[2]:0}
+ function track(){
+  const v=bar.max?bar.value/bar.max:0,hot=card.dataset.detected==='true';if(clock())seconds=clock()
+  if(v<at-.02){spans=[];marks.replaceChildren()}
+  if(hot&&v>0&&v>=at){let s=spans.at(-1);if(!s||at-s.to>.004){s={from:Math.min(at||v,v),to:v,e:document.createElement('i')};spans.push(s);marks.append(s.e)}s.to=v;s.e.style.left=s.from*100+'%';s.e.style.width=Math.max(0,s.to-s.from)*100+'%'}
+  at=v
+ }
+ new MutationObserver(track).observe(bar,{attributes:true,attributeFilter:['value']})
+ // 끝난 뒤에는 무엇을 알렸는지 정리하고, 다음에 할 일을 단추에 적는다
+ const play=$('play'),sub=$('sub'),say=$('say75'),state=$('state')
+ function paint(){
+  const done=sub.textContent==='주행 완료',idle=state.textContent==='대기 중'
+  put(card.dataset,'idle',String(idle));put(card.dataset,'done',String(done))
+  if(idle){
+   const total=Math.round(spans.reduce((s,q)=>s+q.to-q.from,0)*seconds)
+   put(plan,'textContent',done?(total?'주행하는 동안 사이렌을 '+spans.length+'번, 모두 '+total+'초 알렸어요':'사이렌을 알린 구간이 없어요'):$('laneTxt').textContent.replace(/^[^·]*·\s*/,''))
+   if(done)put(say,'textContent','주행을 마쳤어요')
+  }
+  if(play.textContent==='주행 시작'&&done)play.textContent='다시 주행'
+  else if(play.textContent==='다시 주행'&&!done)play.textContent='주행 시작'
+ }
+ const watch=new MutationObserver(paint);for(const e of [sub,state,play,say,$('laneTxt')])watch.observe(e,{childList:true,characterData:true,subtree:true})
+ paint()
+})()
 </script>
 <script type=module>
 const blob=s=>URL.createObjectURL(new Blob([s],{type:'text/javascript'})),decode=s=>new TextDecoder().decode(Uint8Array.from(atob(s),c=>c.charCodeAt(0)))
@@ -7357,7 +7496,7 @@ function pace77Tick(live){
  if(p.mean>29&&p.level<3){p.level++;p.before=p.mean;sz='';shade77()}
 }
 const scale80=()=>[1,.80,.64,.52][pace77.level]
-const cap77=()=>2150000
+const cap77=()=>document.documentElement?.dataset?.im==='phone'?1000000:2150000
 function lighting62(mx,t,night,dusk,tun,over,rx,rain,target,sir,vt,reduced,my,river,warmth,portal){
  const sky=sky62.material.uniforms
  sky.zenith.value.setHex(night?0x050b1e:rain?0x627789:dusk?0x39508a:0x3b86d2)
@@ -7435,6 +7574,7 @@ function finish77(g,W,H){
 }
 // PC에서는 내비게이션 창이 덮는 폭의 절반쯤 장면을 왼쪽으로 옮긴다
 globalThis.sceneShift77=()=>{
+ const own83=globalThis.sceneShift83?.();if(own83!=null)return own83
  const v=document.getElementById('driveView')?.getBoundingClientRect?.(),n=document.getElementById('navLive')?.getBoundingClientRect?.()
  if(!v?.width||!n?.width||n.left<=v.left+v.width*.5||n.right>v.right+2||n.bottom<=v.top||n.top>=v.bottom||document.body?.classList.contains('focusDrive'))return 0
  return Math.round((v.right-n.left)*.48)
