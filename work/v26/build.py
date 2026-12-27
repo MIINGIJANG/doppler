@@ -958,4 +958,7 @@ s=_town91(s)
 _sys.path.insert(0,str(r.parent.joinpath("cast92").resolve()))
 from cast92 import apply as _cast92
 s=_cast92(s)
+_sys.path.insert(0,str(r.parent.joinpath("wet93").resolve()))
+from wet93 import apply as _wet93
+s=_wet93(s)
 (r/'v26.html').write_text(s)

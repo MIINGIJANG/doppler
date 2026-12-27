@@ -1429,6 +1429,10 @@ dialog .close svg{width:18px;height:18px}
 .focusDrive .focusStatus{bottom:calc(max(12px,env(safe-area-inset-bottom)) + 78px)!important}
 @media(max-height:500px) and (orientation:landscape){.focusDrive .viewer:has(#driveView:not([hidden])) .cameraBar{bottom:78px;left:max(12px,env(safe-area-inset-left))}.focusDrive .focusStatus{bottom:78px!important}}
 @media(prefers-reduced-transparency:reduce){.focusDrive #driveView:not([hidden])~:is(.lvbar,.replayBar:not([hidden])){backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--surface)}}
+</style><style>/* 개발판 93 · 조금 내리는 동안에는 머리말 뒤를 흐리게 깔아 카드 글자와 겹쳐 보이지 않게 한다 */
+[data-im] .top{transition:background .2s linear,border-color .2s linear}
+[data-im][data-roll]:not([data-past]) .top{background:#0d1828c4;backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4)}
+@media(prefers-reduced-transparency:reduce){[data-im][data-roll]:not([data-past]) .top{background:#0d1828;backdrop-filter:none;-webkit-backdrop-filter:none}}
 </style></head>
 <body>
 <header class="top">
@@ -6131,6 +6135,9 @@ review=(()=>{
   const v=document.getElementById('driveView').getBoundingClientRect(),b=[...document.querySelectorAll('.viewer .lvbar,.viewer .replayBar')].find(e=>e.offsetHeight)?.getBoundingClientRect()
   return b&&v.height&&b.top<v.bottom?Math.round((v.bottom-b.top)*.62)+34:0
  }})();
+
+// 개발판 93: 장면 위에서 조금이라도 내리면 머리말 뒤를 흐리게 깔아, 카드 글자와 겹쳐 보이지 않게 한다
+;(()=>{const root=document.documentElement,set=()=>{const on=root.dataset.im&&scrollY>18;if(on)root.dataset.roll='1';else delete root.dataset.roll};addEventListener('scroll',set,{passive:true});set()})();
 </script>
 <script type=module>
 const blob=s=>URL.createObjectURL(new Blob([s],{type:'text/javascript'})),decode=s=>new TextDecoder().decode(Uint8Array.from(atob(s),c=>c.charCodeAt(0)))
@@ -6259,7 +6266,7 @@ const visualMats={
  beaconBlue:new T.MeshStandardMaterial({color:0x1546c4,roughness:.22,emissive:0x0530c0,emissiveIntensity:.09})
 }
 // 짙은 색은 한낮에도 바래지 않게 바탕을 낮춘다(선형 밝기 기준)
-function rich86(color){const c=new T.Color(color),h={};c.getHSL(h);return h.s>.6&&h.l>.10&&h.l<.6?c.setHSL(h.h,Math.min(1,h.s*1.12),h.l*.52):color}
+function rich86(color){const c=new T.Color(color),h={};c.getHSL(h);return h.s>.6&&h.l>.10&&h.l<.6?c.setHSL(h.h,Math.min(1,h.s*1.12),h.l*(h.h<.07||h.h>.93?.52:.92)):color}
 const finishes=new Map()
 function paint75(color){
  if(!finishes.has(color))finishes.set(color,paint77(color))
@@ -7306,7 +7313,7 @@ const rain61=group(scene),drops61=new T.BufferGeometry(),water61=new Float32Arra
 drops61.setAttribute('position',new T.BufferAttribute(water61,3))
 const sheet61=new T.LineSegments(drops61,new T.LineBasicMaterial({transparent:true,opacity:.31,color:0xcde1f5,depthWrite:false}))
 sheet61.frustumCulled=false;rain61.add(sheet61)
-const wet61=duskRoad.clone()
+const wet61=duskRoad.clone();wet61.envMapIntensity=.30
 wet61.color.setHex(0x626e78);wet61.roughness=.24;wet61.metalness=.19
 const sprays61=new T.InstancedMesh(new T.PlaneGeometry(1,1),new T.MeshBasicMaterial({map:flare,transparent:true,opacity:.36,depthWrite:false,color:0xd1dfeb,side:T.DoubleSide}),120)
 const glints61=new T.InstancedMesh(new T.PlaneGeometry(1,1),new T.MeshBasicMaterial({map:flare,transparent:true,opacity:.57,depthWrite:false,blending:T.AdditiveBlending}),48)
@@ -7455,6 +7462,12 @@ function road77(program,renderer){
  share77(program);AT77(program)
  program.vertexShader='varying vec2 asphalt62;\n'+program.vertexShader.replace('world61=modelMatrix*world61;','world61=modelMatrix*world61; asphalt62=world61.xz;')
  program.fragmentShader='varying vec2 asphalt62;uniform float meters62;uniform sampler2D road77,roadN77,lane77;uniform float open86;'+world77+'\n'+program.fragmentShader.replace('#include <opaque_fragment>',`
+  if(night76<.5&&tun76<.5&&wet77>.02){
+   vec3 v=normalize(cameraPosition-at77),n=normalize(vec3(0.,1.,0.)+(texture2D(roadN77,q77/2.6).rgb*2.-1.).xzy*vec3(.30,0.,.30)*exp(-away77/12.)*(1.-.75*pool77)),rr=reflect(-v,n);rr.y=abs(rr.y);rr=normalize(rr);
+   float s=rr.x<0.?-1.:1.,run=(-5.25+s*16.6-at77.x)/(abs(rr.x)<.015?.015*s:rr.x);
+   vec3 glow=min(world77(at77,rr,clamp(log2(max(1.,run*.09/max(.12,abs(rr.x))))-1.2*pool77,1.6,5.)),vec3(1.6));
+   float f=.02+.98*pow(1.-clamp(dot(v,n),0.,1.),5.5);
+   outgoingLight+=glow*f*wet77*(.36+.26*pool77);}
   // 밤에 젖은 노면: 거친 물막이라 멀리 비칠수록 넓게 흐려진다
   if(night76>.5&&tun76<.5){
    vec3 v=normalize(cameraPosition-at77),n=normalize(vec3(0.,1.,0.)+(texture2D(roadN77,q77/2.6).rgb*2.-1.).xzy*vec3(.34,0.,.34)*exp(-away77/9.)),rr=reflect(-v,n);rr.y=abs(rr.y);rr=normalize(rr);
@@ -7479,9 +7492,9 @@ function road77(program,renderer){
   c77=mix(vec3(dot(c77,vec3(.3,.5,.2))),c77,.40)*vec3(.95,.985,1.03);
   float tone77=mix(1.,l77.r*l77.r*4.,.42);
   diffuseColor.rgb*=c77*1.02*tone77*mix(.74,1.,smoothstep(.0,.55,l77.g));
-  float pool77=wet77*mix(smoothstep(.36,.74,l77.b+.12*(texture2D(lane77,q77/vec2(31.,47.)).r-.5)),.30,smoothstep(16.,60.,away77));
+  float pool77=wet77*mix(smoothstep(.38,.72,texture2D(lane77,q77/vec2(9.,30.),3.2).b+.45*(texture2D(lane77,q77/vec2(43.,61.),1.).r-.5)+.10*(l77.b-.5)),.30,smoothstep(16.,60.,away77));
   diffuseColor.rgb*=1.-.45*wet77-.12*pool77;
-  roughnessFactor=mix(.83+.10*(l77.b-.5)+.06*(1.-l77.g),mix(.36,.07,pool77),wet77);
+  roughnessFactor=mix(.83+.10*(l77.b-.5)+.06*(1.-l77.g),mix(.40,.31,pool77),wet77);
   roughnessFactor*=mix(1.,.80,smoothstep(14.,80.,away77));
   // 노면 화살표, 급제동 자국, 덧씌운 아스팔트와 금을 메운 줄. 모두 달린 거리에 붙어 있다
   if(open86>.5){
@@ -7582,7 +7595,7 @@ function strip77(look){
  const eye=new T.OrthographicCamera(-176,176,32,0,.1,27),seen=[],keep=new Set([ground,ambient,sun,sun.target]),z=city.position.z,on=city.visible,back=scene.background,near=scene.fog.near,far=scene.fog.far,bend=curve61.value.clone(),auto=r.shadowMap.autoUpdate
  for(const o of scene.children)if(!keep.has(o)){seen.push([o,o.visible]);o.visible=false}
  for(const o of ground.children)if(o!==city){seen.push([o,o.visible]);o.visible=false}
- u77.strip77.value=blank77;city.visible=true;city.position.z=0;scene.background=null;scene.fog.near=1e4;scene.fog.far=2e4;curve61.value.set(0,0,0,0);r.shadowMap.autoUpdate=false
+ u77.strip77.value=blank77;city.visible=true;city.position.z=0;scene.background=null;scene.fog.near=1e4;scene.fog.far=2e4;curve61.value.set(0,0,0,0);r.shadowMap.autoUpdate=false;if(!sun.shadow.map)r.shadowMap.needsUpdate=true
  for(const {batch,records} of streetTiles){if(batch.userData.lite)batch.userData.lite.count=0;const n=records.length/4;for(let i=0;i<n;i++){const q=records[i];batch.setMatrixAt(i,q.lod==='far'||q.mood&&!(q.mood&mood79.v)?streetMatrix.makeScale(0,0,0):q.m);if(q.color)batch.setColorAt(i,q.color)}batch.count=n;batch.instanceMatrix.needsUpdate=true;if(batch.instanceColor)batch.instanceColor.needsUpdate=true}
  r.setRenderTarget(target);r.setClearColor(0,0);target.scissorTest=true
  for(const s of [-1,1]){const y=s>0?192:0;target.viewport.set(0,y,2048,192);target.scissor.set(0,y,2048,192);r.setRenderTarget(target);eye.position.set(-5.25+s*9,0,-176);eye.lookAt(-5.25+s*40,0,-176);eye.updateMatrixWorld();r.clear();r.render(scene,eye)}
