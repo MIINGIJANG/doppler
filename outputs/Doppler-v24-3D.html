@@ -6031,8 +6031,8 @@ review=(()=>{
   const bar=document.querySelector('.viewer .lvbar'),v=view.getBoundingClientRect(),b=bar?.getBoundingClientRect()
   // 키가 작은 휴대폰에서는 아래 단추와 결과 카드에 내 차가 걸리지 않게 조금 올린다
   if(innerWidth<720&&v.height&&v.height<380)return Math.round((380-v.height)*.6)+10
-  if(!b?.width||!v.height||b.top>=v.bottom||b.bottom>v.bottom+4)return 0
-  return Math.round((v.bottom-b.top)*.62)+(document.body.classList.contains('focusDrive')?34:0)
+  if(!b?.width||!v.height||b.top>=v.bottom||b.bottom>v.bottom+4||document.body.classList.contains('focusDrive'))return 0
+  return Math.round((v.bottom-b.top)*.62)
  }
  // 어두운 화면을 켜면 장면도 밤이 된다. 도시 조명을 직접 고른 뒤에는 그 선택을 따른다.
  let chosen=false
@@ -6123,6 +6123,14 @@ review=(()=>{
  const tell=()=>{const a=$('firstAlert').textContent,b=$('firstDistance').textContent,ok=/\d/.test(a);hero.dataset.ok=String(ok);hero.children[1].textContent=ok?a+' 만에 알아챘어요':'사이렌을 알아채지 못했어요';hero.children[2].textContent=ok&&/\d/.test(b)?'긴급차량까지 '+b+' 남았을 때 · 설정 기준':'소리가 약하거나 짧으면 놓칠 수 있어요'}
  const watch=new MutationObserver(tell);for(const id of ['firstAlert','firstDistance'])watch.observe($(id),{childList:true,characterData:true,subtree:true});tell()
 })()
+
+// 개발판 90: 크게 보기에서도 재생 막대가 덮은 만큼 시점을 올린다
+;(()=>{const lift=globalThis.sceneLift76;if(!lift)return
+ globalThis.sceneLift76=()=>{
+  if(!document.body.classList.contains('focusDrive'))return lift()
+  const v=document.getElementById('driveView').getBoundingClientRect(),b=[...document.querySelectorAll('.viewer .lvbar,.viewer .replayBar')].find(e=>e.offsetHeight)?.getBoundingClientRect()
+  return b&&v.height&&b.top<v.bottom?Math.round((v.bottom-b.top)*.62)+34:0
+ }})();
 </script>
 <script type=module>
 const blob=s=>URL.createObjectURL(new Blob([s],{type:'text/javascript'})),decode=s=>new TextDecoder().decode(Uint8Array.from(atob(s),c=>c.charCodeAt(0)))
