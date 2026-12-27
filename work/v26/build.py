@@ -946,4 +946,7 @@ s=_shops87(s)
 _sys.path.insert(0,str(r.parent.joinpath("ui88").resolve()))
 from ui88 import apply as _ui88
 s=_ui88(s)
+_sys.path.insert(0,str(r.parent.joinpath("folk89").resolve()))
+from folk89 import apply as _folk89
+s=_folk89(s)
 (r/'v26.html').write_text(s)

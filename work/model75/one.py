@@ -87,6 +87,7 @@ if __name__=='__main__':
     m=bake(p,ground=not name.startswith('wheel') and name not in('jetfan','signal_head'),rays=40 if name not in street.BUILD else 24,reach=2.2 if name not in street.BUILD else 1.8)
     if name in street.LEAVES:m['leaf']=street.LEAVES[name]()
     d={f'{g}/{k}':v for g,q in m.items() for k,v in zip('pnci',q)}
+    if name.startswith('person'):import folk;folk.encode(d)
     if name in cars.SPEC or name in heavy.MAKE:
         if name in cars.SPEC or name=='police':q=cars.SPEC['sedan' if name=='police' else name];shells=[cars.lower(q,(10,26,8)),cars.cabin(q,20,11)]
         else:shells=[f(.27 if name in('amb','fire') else .36) for f in heavy.SHELLS]
@@ -94,10 +95,12 @@ if __name__=='__main__':
             for k,v in zip('pnci',q):d[f'far_{g}/{k}']=v
     if name.startswith('person'):
         # 멀리 있는 사람. 부위마다 따로 줄여 틈이 생기지 않게 한다
-        clear();q=street.PROPS[name]();q=[x for x in q if not x.o.name.startswith(('nose','ear','sole','tie','strap','pocket','peak','fringe','cup','eye','brow','lip'))]
+        clear();q=street.PROPS[name]();q=[x for x in q if not x.o.name.startswith(('nose','ear','sole','tie','strap','pocket','peak','fringe','eye','grip','brow','lip'))]
         for x in q:
             n=len(x.o.data.polygons)
-            if n>30:k=x.o.modifiers.new('d','DECIMATE');k.ratio=max(.20,24/n);x.o.data=bpy.data.meshes.new_from_object(x.o.evaluated_get(bpy.context.evaluated_depsgraph_get()));x.o.modifiers.clear();x.o.data.shade_smooth()
+            if n>30:k=x.o.modifiers.new('d','DECIMATE');k.ratio=dict(top=.20,leg=.20,head=.12,hand=.06,hair=.16,hair2=.3,shoe=.25).get(x.o.name.split('.')[0],max(.20,24/n));x.o.data=bpy.data.meshes.new_from_object(x.o.evaluated_get(bpy.context.evaluated_depsgraph_get()));x.o.modifiers.clear();x.o.data.shade_smooth()
+            folk.follow(x.o)
         for g,v_ in bake(q,rays=16,reach=1.).items():
             for k,v in zip('pnci',v_):d[f'far_{g}/{k}']=v
+        folk.encode(d,'far_')
     np.savez_compressed(dst,**TEX,meta=json.dumps({k:v for k,v in meta.items() if isinstance(v,(int,float,str))}),**d);print(name,tris(m),{k:len(v) for k,v in d.items() if k.endswith('/i')})

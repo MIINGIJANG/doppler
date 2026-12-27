@@ -345,5 +345,5 @@ def jetfan():
     for y in (-1.38,1.38):P.append(Part('metal',prism('d',[(.32*math.cos(2*math.pi*i/14),.32*math.sin(2*math.pi*i/14)) for i in range(14)],'y',y-.01,y+.01),hexc(0x22262a),flat=True,keep=True))
     for y in (-.9,.9):P.append(Part('metal',box('h',(0,y,.62),(.08,.10,.46)),hexc(0x5d666d)))
     return P
-from people import person
+from folk import person
 PROPS=dict(person=lambda:person('man'),person_w=lambda:person('woman'),person_s=lambda:person('student'),person_o=lambda:person('office'),busstop=busstop,guide=guide,scooter=scooter,cabinet=cabinet,railcar=railcar,railpier=railpier,cedar=lambda:tree('cedar'),cedar_old=lambda:tree('cedar_old'),tree_round=lambda:tree('round'),tree_tall=lambda:tree('tall'),shrub=shrub,lamp=lamp,bench=bench,planter=planter,signal_pole=signal_pole,signal_head=signal_head,jetfan=jetfan)

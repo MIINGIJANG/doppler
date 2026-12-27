@@ -1,0 +1,9 @@
+/* 개발판 89 · 출발 전에는 할 일 하나만 크게 */
+@media(max-width:719px){
+ [data-im=phone] .lvbar.idle{grid-template-columns:none}
+ [data-im=phone] .lvbar.idle :is(#rewind,.timeline){display:none}
+ [data-im=phone] .lvbar.idle #play{flex:1;width:auto;min-height:52px;font-size:17px;letter-spacing:-.01em}
+ [data-im=phone] .card.live[data-idle=true][data-done=false] #detailOpen{display:none}
+}
+.viewer .lvbar #play{transition:background .2s,scale .12s cubic-bezier(.22,1,.36,1)}
+.live[data-idle=true] .radar{animation:none}
