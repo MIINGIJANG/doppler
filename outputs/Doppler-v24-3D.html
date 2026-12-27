@@ -972,6 +972,12 @@ button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 </style>
 <style>.ph-screen #phBan .ph-appi[data-sector]:not([data-sector=hold]) svg{display:none}
 .ph-screen #phBan .ph-appi[data-sector]:not([data-sector=hold])::after{content:"";display:block;background:white;width:18px;height:18px;clip-path:polygon(50% 0,96% 46%,83% 59%,60% 36%,60% 100%,40% 100%,40% 36%,17% 59%,4% 46%);transform:rotate(var(--turn))}
+@media(prefers-reduced-motion:no-preference){
+.ph-screen #phBan.on .ph-appi[data-sector]:not([data-sector=hold]):not(.instant)::after{transition:transform 160ms ease-out}
+}
+.ph-screen #phT1{font-variant-numeric:tabular-nums}
+.ph-screen .ph-turn.wait .ph-lanes svg{opacity:.38}
+.ph-screen .ph-turn.wait .ph-lanes svg:nth-child(2){opacity:1;background:#ffd6da;color:#a51732}
 .ph-screen .ph-turn.slowing .ph-ti{background:#965103}
 .ph-screen .ph-turn.slowing .ph-lanes svg:nth-child(2){background:#ffe1ac;color:#623501}
 .ph-screen .ph-spd #phSpd{font-weight:760;font-size:23px}
@@ -990,7 +996,13 @@ button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 </style><style>
 #signalReadout #liveScore{font-size:16px}
 #liveScore+small{display:block;font-size:11px;color:#bccfe7;font-weight:500;line-height:1.3}
-#detailHint59{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--sub);padding:10px 0}
+#detailHint59{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:8px;font-size:13px;color:var(--sub);padding:10px 0}
+#detailHint59>div{min-width:0}
+#detailMode59{font-weight:700;color:var(--ink)}
+#detailTime72:not(:empty){display:block;font-size:12px;font-variant-numeric:tabular-nums;margin-top:3px}
+#detailHint59 button,#cancel59,#detailOpen{min-height:44px}
+#detailHint59 button{flex-shrink:0;min-width:84px}
+#detailHint59[data-alert="true"] #detailTime72{color:var(--red);font-weight:650}
 #detailHint59 button,#cancel59{background:#2261d9;color:white;border:0;border-radius:12px;padding:9px 14px;font-weight:650;cursor:pointer;margin-left:auto}
 #audioView{position:relative}#prep59:not([hidden]){position:absolute;z-index:30;inset:0;display:grid;place-items:center;background:#12243966;backdrop-filter:blur(5px)}
 #prep59>div{background:#102440ed;color:white;padding:18px 20px;border-radius:18px;max-width:92%;font-size:14px;display:flex;align-items:center;gap:14px}
@@ -1003,6 +1015,23 @@ button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 #probe59.right span{left:auto;right:6px}
 .viewer #routeProgress{height:4px;cursor:default;pointer-events:none}
 #reviewSeek{height:32px}
+</style><style>
+.cameraBar button,.lens,#play,#rewind,#quietRun,.indicators button,.seg button{touch-action:manipulation}
+.cameraBar button:focus-visible,.lens:focus-visible{outline:3px solid #64bdff;outline-offset:2px}
+@media(pointer:coarse),(max-width:720px){
+ .viewer:has(#driveView:not([hidden])) .cameraBar button{min-height:44px;min-width:44px}
+ .viewer .lens,.viewer #play,.viewer #rewind,.viewer #quietRun,.indicators button,.seg button{min-height:44px}
+ .viewer #rewind,.viewer #quietRun,.viewer .lens{min-width:44px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .quick65 .slideRail.ready{transition-duration:110ms}
+ .quick65 button,.quick65 button svg{animation:none!important;transition-duration:95ms!important}
+ .cameraBar .slideRail{box-shadow:0 2px 7px #071d383d,inset 0 1px #fff}
+ .cameraBar button:active svg{transform:scale(.93,.87)}
+ .cameraBar button[aria-pressed=true]{color:#14365e}
+ .switch:after,.route.tilt{transition-duration:.24s}
+ dialog[open],#quietRun svg,#focusView svg,.toggles button[aria-pressed=true] svg,[aria-pressed=true] .switch:after{animation-duration:.25s}
+}
 </style></head>
 <body>
 <header class="top">
@@ -1217,7 +1246,7 @@ button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 </div>
 <dialog id="pickRoute" aria-label="주행 시나리오"><div class="dialogTop"><h2>주행 시나리오</h2><button class="iconbtn close" aria-label="닫기" data-close><svg class="ic i-close" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div><div id="routePlace" class="scroller"></div></dialog>
 <dialog class="handset" id="phonePreview" aria-labelledby="phonePreviewTitle"><div class="dialogTop"><h2 id="phonePreviewTitle">휴대폰 미리보기</h2><button class="iconbtn close" aria-label="닫기" data-close><svg class="ic i-close" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div><div id="phoneDock"></div><div class="phoneActions"><button data-run class="mainBtn">시작</button><button class="secondary" data-restart>처음으로</button></div></dialog>
-<dialog class="detail" id="inspector" aria-labelledby="inspectorTitle"><div class="dialogTop"><h2 id="inspectorTitle">판단 상세</h2><button class="iconbtn close" aria-label="닫기" data-close><svg class="ic i-close" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div><div id="detailsLive" class="scroller"><div id="detailHint59"><span id="detailMode59"></span><button id="pause59" hidden>일시정지</button></div><p class="explainer" id="dirNote"></p>    <div class="stats judg"  aria-label="네 가지 판단">
+<dialog class="detail" id="inspector" aria-labelledby="inspectorTitle"><div class="dialogTop"><h2 id="inspectorTitle">판단 상세</h2><button class="iconbtn close" aria-label="닫기" data-close><svg class="ic i-close" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div><div id="detailsLive" class="scroller"><div id="detailHint59"><div><span id="detailMode59"></span><small id="detailTime72"></small></div><button id="pause59" hidden>일시정지</button></div><p class="explainer" id="dirNote"></p>    <div class="stats judg"  aria-label="네 가지 판단">
       <div class="stat"><span>앞 / 뒤</span><b id="jFB">–</b><small id="jFBw"></small></div>
       <div class="stat"><span>왼쪽 / 오른쪽</span><b id="jLR">–</b><small id="jLRw"></small></div>
       <div class="stat"><span>다가옴 / 멀어짐</span><b id="jMot">–</b><small id="jMotw"></small></div>
@@ -2529,6 +2558,12 @@ function* simulateSteps(kind, sr, place = 'fb', opts = {}) {
     const gap=bus||front?.bus?9.4:7.3,lag=bus?1.55:1.25
     const zone=mag*mag*(bus?.32:.284),omega=.32+.04*id,phase=1.7*id+.3*y
     const sway=bus?.38:.67
+    // Same track for replay, tyre audio and the rendered vehicle.
+    const closing70=Math.max(0,ve-mag)
+    const approach70=33+closing70*(2.8+.16*id)
+    const release70=21+closing70*2.65
+    const lateral70=lane?.y===0?.54:.32
+    const ease70=v=>v<=0?0:v>=1?1:v*v*v*(10+v*(6*v-15))
     if(front)start=Math.min(start,side*front.pos(0)[0]-gap-lag*mag)
     if(braking)start=Math.min(start,limit-zone-1)
     const position=t=>{
@@ -2548,10 +2583,9 @@ function* simulateSteps(kind, sr, place = 'fb', opts = {}) {
       // Keep the emergency lane clear, yielding within the outer lane.
       if(side>0&&lane?.dir===1&&mag>1){
         const delta=x-(vm*t+xr(t))
-        if(delta<75&&delta>-48){
-          const ease=v=>v<=0?0:v>=1?1:v*v*(3-2*v)
-          const offset=.46*ease((75-delta)/60)*ease((delta+48)/40)
-          return [x,y+Math.sign(y)*offset,.3]
+        if(delta<18+approach70&&delta>-12-release70){
+          const offset=lateral70*ease70((18+approach70-delta)/approach70)*ease70((delta+12+release70)/release70)
+          return [x,y+Math.sign(y-lane.y)*offset,.3]
         }
       }
       return [side*x,y,.3]
@@ -3071,7 +3105,8 @@ function show(r, stereo, tView) {
   }
   const st = $('state'), sub = $('sub');
   document.querySelector('.live').dataset.detected=String(!!r?.detected)
-  document.querySelector('.live').dataset.held=String(!!r?.limited)
+  document.querySelector('.live').dataset.held=String(!!(r?.limited||r?.unresolved))
+  document.querySelector('.live').dataset.checking=String(!!r?.rechecking)
   document.querySelector('.live').dataset.sectors=String(!!(r?.detected&&r?.dir&&!r.unresolved))
   const setting59=review?.active?review.frame?.windowState:opt.win
   $('win59').textContent=mode==='sim'?'시나리오 설정 · '+({closed:'양쪽 닫힘',openL:'운전석 열림',openR:'조수석 열림',openB:'양쪽 열림'}[setting59]||'–'):'소리만으로 추정'
@@ -3586,6 +3621,27 @@ function presentDrive(reading,geo){
     return {...out,displayDir:null,unresolved:true}
   return out
 }
+// Consume every audio hop even if the display skips frames.
+function warningGate71(){
+  let weak=null,recovery=null,held=false
+  return sample=>{
+    const {t,score,detected}=sample
+    if(!detected){
+      weak=recovery=null;held=false
+    }else if(!held){
+      if(score<.30)weak??=t
+      else weak=null
+      held=weak!=null&&t-weak>=.35
+    }else{
+      if(score>=.45)recovery??=t
+      else recovery=null
+      if(recovery!=null&&t-recovery>=.15){
+        weak=recovery=null;held=false
+      }
+    }
+    return held?t-weak:null
+  }
+}
 function playLive() {
   stopAll();
   const L = simObj, sr = L.sr, n = L.n, a = ctx();
@@ -3655,7 +3711,8 @@ function playLive() {
     stop() { stopped = true; speaker.disconnect();if(globalThis.driveOutput===speaker)globalThis.driveOutput=null; clearInterval(timer); for (const s of srcs.splice(0)) { try { s.stop(); } catch (e) {} } try { mGain && mGain.disconnect(); musG && musG.disconnect(); } catch (e) {} }
   };
   pump(); timer = setInterval(pump, 50);
-  let lastChart=-1,visualTime=0,weakSince=null
+  const gate71=warningGate71()
+  let lastChart=-1,visualTime=0,held71=null
   const step = () => {
     if (stopped) return;
     pump();
@@ -3666,16 +3723,13 @@ function playLive() {
     for (let g = 0; fs + N <= upto && g < 400; g++) {
       fl.set(S[0].subarray(fs, fs + N)); fr.set(S[1].subarray(fs, fs + N));
       const tm = (fs + N / 2) / sr, res = A.frame(fl, fr, null, L.yawAt ? L.yawAt(tm) : null, L.spdAt ? L.spdAt(tm) : null);
-      res.t = (fs + N) / sr; results.push(res); fs += hop;
+      res.t = (fs + N) / sr; held71=gate71(res); results.push(res); fs += hop;
     }
     const current = tNow > 0 && results.length ? results[results.length - 1] : null;
     // Road context only limits the UI. Estimates and recordings remain unaltered.
     let cur=presentDrive(current,L.geo);
-    if(cur?.detected&&cur.score<.3){
-      weakSince??=tNow
-    }else if(!cur?.detected||cur.score>=.45||weakSince!=null&&tNow-weakSince<.35)weakSince=null
-    if(cur?.detected&&weakSince!=null&&tNow-weakSince>=.35)
-      cur={...cur,displayDir:null,dir:null,unresolved:true,rechecking:true,heldSeconds:tNow-weakSince,motion:'unknown'}
+    if(cur?.detected&&held71!=null)
+      cur={...cur,displayDir:null,dir:null,unresolved:true,rechecking:true,heldSeconds:held71,motion:'unknown'}
     const elapsed=Math.floor(Math.max(0,tNow))
     driveStatus(Math.floor(elapsed/60)+':'+String(elapsed%60).padStart(2,'0'),Math.max(0,tNow)/dur)
     if(cur)setDuck(cur.detected,cur);
@@ -4066,7 +4120,7 @@ const V3 = (() => {
   function advise(r) {
     if(!r?.detected)return null
     if(r.rechecking)return {k:'keep',t1:'사이렌 감지',t2:'신호 재확인 중'}
-    const dir=r.limited?'방향 보류':r.displayDir==null?'방향 확인 중':secName[r.displayDir]+' 추정'
+    const dir=r.limited||r.unresolved?'방향 보류':r.displayDir==null?'방향 확인 중':secName[r.displayDir]+' 추정'
     const motion={approach:'접근',recede:'멀어짐',pass:'통과',steady:'거리 유지'}[r.motion]
     return {k:'keep',t1:'사이렌 감지',t2:dir+(motion?' · '+motion:'')}
   }
@@ -4199,7 +4253,7 @@ const V3 = (() => {
    cars:f.list.map(q=>{
     const v0=q.c?.pos?Math.max(0,q.s*(q.x-q.c.pos(f.t-.1)[0])*10):f.speed/3.6
     const rank=f.list.filter(a=>a.s===q.s&&a.c?.laneCenter===q.c?.laneCenter&&q.s*(a.x-q.x)>0).length
-    return {...q,offset:q.x-f.mx,v0,lag64:v0<.5?.38+rank*.94:0}
+    return {...q,offset:q.x-f.mx,v0,lag64:v0<.5?.32+(q.c?.bus?.31:q.s<0?.16:q.y<0?.09:0)+rank*1.12:0}
    }),
    length:Math.max(52,g.cross?f.rx+76:0,g.tunnel||g.wall?112:0)}
   home58=true
@@ -4212,7 +4266,13 @@ const V3 = (() => {
     const duration=Math.max(.8,1.5*Math.abs(v-q.v0)/(q.c?.bus?1.9:2.8))
     const a=Math.min(1,u/duration)
     const meters=q.v0*e.time+(v-q.v0)*(duration*(a*a*a-.5*a*a*a*a)+Math.max(0,u-duration))
-    return {...q,x:q.offset+q.s*meters-e.d,brake64:e.time<q.lag64?1:0}
+    const center=q.c?.laneCenter??q.y
+    const u70=Math.min(1,Math.max(0,(e.time-.45)/3.2))
+    const blend70=u70**3*(10+u70*(6*u70-15))
+    const y=q.y+(center-q.y)*blend70
+    const lateral=(center-q.y)*30*u70*u70*(1-u70)**2/3.2
+    const h=Math.abs(center-q.y)<1e-6?q.h:[q.s,lateral/Math.max(1,q.v0+(v-q.v0)*a*a*(3-2*a))]
+    return {...q,y,h,x:q.offset+q.s*meters-e.d,brake64:e.time<q.lag64?1:0}
   })
   const fronts=new Map()
   for(const q of [...list].sort((a,b)=>b.s*b.offset-a.s*a.offset)){
@@ -4221,7 +4281,11 @@ const V3 = (() => {
       const gap=q.c?.bus||ahead.c?.bus?9.4:7.3
       // Smooth gap cap with zero displacement for a stationary follower.
       const moved=Math.max(0,q.s*(q.x+e.d-q.offset))
-      const clearance=q.s*(ahead.x-q.x)-gap
+      // Open a rolling gap progressively as the leader clears the stop line.
+      const advance=Math.max(0,ahead.s*(ahead.x+e.d-ahead.offset))
+      const reserve=Math.min(22,(ahead.c?.cruise??16)*(q.c?.bus?1.3:1.05))
+      const rolling=reserve*(-Math.expm1(-advance/(reserve*2.8)))
+      const clearance=q.s*(ahead.x-q.x)-gap-rolling
       q.x-=q.s*4*Math.log1p(-Math.expm1(-moved/4)*Math.exp(-clearance/4))
     }
     fronts.set(lane,q)
@@ -4272,6 +4336,8 @@ const V3 = (() => {
   } catch (e) { return null; } })();
   let phK = '', phDet = false, phBanT = 0, phRun = null;
   if (typeof globalThis !== 'undefined') globalThis.__V3 = { nav: (...a) => navMap(...a), sim: typeof simulate !== 'undefined' ? simulate : null, carsAt: (G, t, w) => carsAt(G, t, w), laneMap: (G) => laneMap(G) };
+  function navTunnel67(G){return !!(G?G.tunnel&&(!frame.exit||frame.exit.d<79):!home58&&opt.tunnel&&!/^cross|^over/.test(scenario))}
+  function navSector67(r){return r?.detected&&!r.rechecking&&!r.limited&&!r.unresolved?r.displayDir:null}
   function phone(r, tv) {
     if (!PH || !PH.cv || !PH.cv.getContext) return;
     const pc = PH.cv, w = pc.clientWidth || 0, h = pc.clientHeight || 0; if (!w || !h) return;
@@ -4291,9 +4357,16 @@ const V3 = (() => {
     const upcoming=rx!=null&&rx>0
     const distance=m=>m>=1000?(m/1000).toFixed(1)+' km':Math.round(m)+' m'
     const slowing=atLight&&!wait&&speed>0&&frame.remaining<50
-    const next=slowing?'교차로 · 정차 예정':atLight?'교차로 · 2차로 직진':upcoming?((G||frame.exit.g).over?'고가도로 아래':'중앙사거리'):live?'한빛광장':'중앙대로'
-    const beneath=(G||frame.exit?.g)?.over&&Math.abs(rx)<=6
-    const nav=frame.exit&&G==null&&frame.exit.g.cross&&!frame.exit.g.over&&rx>0?['직진','교차로 통과']:beneath?['고가 아래','중앙대로 직진']:wait?['신호 대기','교차로 · 2차로']:live&&sec===0?['도착','주행 종료']:[live?distance(upcoming&&!atLight?Math.max(1,rx-(G.over?6:0)):slowing?Math.max(1,Math.ceil(frame.remaining)):meters):'직진',atLight?next:live?next+(!upcoming?' 방면 직진':' · 직진'):'중앙대로']
+    const road=G||frame.exit?.g
+    const beneath=road?.over&&rx!=null&&Math.abs(rx)<=6
+    const tunnel=navTunnel67(road)
+    const nav=wait?['신호 대기','교차로 · 2차로']:
+      beneath?['직진','고가 아래 통과 중']:
+      atLight?[distance(Math.max(1,Math.ceil(remaining))),slowing?'정지선까지 · 감속 중':'교차로 정지선까지']:
+      upcoming&&road?.over?[distance(Math.max(1,rx-6)),'고가 아래 직진']:
+      frame.exit&&road?.cross&&!road.over&&rx>-12?['직진','녹색 신호 · 교차로 통과']:
+      upcoming&&road?.cross?[distance(Math.max(1,rx)),'교차로 직진']:
+      ['직진',tunnel?'터널 · 2차로':'2차로 유지']
     const put=(id,s)=>{const el=$p(id);if(el.textContent!==s)el.textContent=s}
     const state=wait?'wait':slowing?'slowing':beneath?'bridge':upcoming?'approach':'normal'
     if(phK!==state){
@@ -4307,9 +4380,9 @@ const V3 = (() => {
 
     put('phT1',nav[0]);put('phT2',nav[1])
     const countdown=(sec>=60?Math.floor(sec/60)+'분 ':'')+sec%60+'초'
-    put('tripTitle',!live?'모의 주행':!sec?'주행 완료':atLight?countdown+' 남음':countdown+' 후 도착')
-    put('tripTime',!live?'중앙대로 · 2차로':atLight?(wait?'교차로 정차 중':'교차로 정차 예정'):!sec?'목적지 도착':upcoming?'한빛광장 · '+distance(meters):'한빛광장 방면')
-    $p('tripFill').style.transform='scaleX('+(live?Math.min(1,Math.max(0,(mx-G.myX(0))/Math.max(1,goal-G.myX(0)))):0)+')'
+    put('tripTitle',live?(sec?countdown+' 남음':'주행 완료'):'모의 주행')
+    put('tripTime',wait?'신호 대기 중':live?(atLight?'정차까지 ':'남은 거리 ')+distance(meters):frame.exit?'일반 주행 복귀 중':'2차로 직진')
+    $p('tripFill').style.transform='scaleX('+(live&&endT>0?Math.max(0,Math.min(1,t/endT)):0)+')'
     put('phSpd',String(Math.round(speed)))
     $p('phSpd').parentElement.classList.toggle('stopped',!!wait)
     if(phRun!==(live?G:null)){
@@ -4327,12 +4400,17 @@ const V3 = (() => {
     }
     if(a)PH.ban.classList.toggle('small',t-phBanT>=3.6)
     PH.ban.classList.toggle('on',!!a)
-    const sector=a&&!r.limited?r.displayDir:null
+    const sector=a?navSector67(r):null
     const icon=PH.ban.querySelector('.ph-appi')
     const mode=sector==null?'hold':String(sector)
     if(icon.dataset.sector!==mode){
       icon.dataset.sector=mode
-      if(sector!=null)icon.style.setProperty('--turn',(-45*sector)+'deg')
+      if(sector!=null){
+        const old=parseFloat(icon.style.getPropertyValue('--turn'))||0
+        const angle=-45*sector
+        icon.style.setProperty('--turn',(angle+360*Math.round((old-angle)/360))+'deg')
+      }
+      icon.classList.toggle('instant',!!review?.active)
     }
     if(PH.ban.getAttribute('aria-hidden')!==String(!a))PH.ban.setAttribute('aria-hidden',String(!a))
     const d=new Date();put('phClock',String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0'))
@@ -4340,20 +4418,22 @@ const V3 = (() => {
   // ---- v21: the phone's map, drawn like a navigation app's driving view: the roads, my route in blue and my place as an
   // arrow. No cars (a navigation app does not see them). It moves with the same drive as the road view, at the same speed.
   function navMap(g, w, h, G, mx, r) {
-    const night=document.documentElement.dataset.appearance==='dark'
+    const covered=navTunnel67(G),night=covered||$('driveView').dataset.light==='night'
     const cr = !!(G && G.cross && !G.over), ov = !!(G && G.over), XI = G && G.cross ? G.XI : null;
     const hz=Math.max(76,Math.min(112,h*.26)),cx=w*.5,D0=h<340?32:28,k0=Math.min(w*.65/21,h*.022), f = k0 * D0, camH = (h * (h<340?.67:h<450?.69:.705) - hz) / k0;
     const bend61=document.getElementById('driveView').dataset.roadshape==='flat'?0:Math.cos(mx/132)*.00138
-    const offset61=x=>{const a=Math.max(0,x-mx-10);return covered?0:bend61*a*a/(1+a/150)}
+    const offset61=x=>{const a=Math.max(0,x-mx-10);return roadGain66*bend61*a*a/(1+a/150)}
     const P = (x, y) => { const z = x - mx + D0; return z < 2 ? null : [cx + (offset61(x)-y) * f / z, hz + camH * f / z]; };
     const xN = mx + camH * f / (h - hz) - D0 - 4, xF = mx + 520;
-    const quad = (x0, x1, y0, y1, fs) => { x0 = Math.max(x0, xN); x1 = Math.min(x1, xF); if (x1 <= x0) return; const a = P(x0, y0), b = P(x1, y0), c = P(x1, y1), d = P(x0, y1); if (!a || !b || !c || !d) return; g.fillStyle = fs; g.beginPath(); g.moveTo(...a);const n=covered||!bend61?1:Math.ceil((x1-x0)/10)
+    const quad = (x0, x1, y0, y1, fs) => { x0 = Math.max(x0, xN); x1 = Math.min(x1, xF); if (x1 <= x0) return; const a = P(x0, y0), b = P(x1, y0), c = P(x1, y1), d = P(x0, y1); if (!a || !b || !c || !d) return; g.fillStyle = fs; g.beginPath(); g.moveTo(...a);const n=!roadGain66||!bend61?1:Math.ceil((x1-x0)/10)
     for(let i=1;i<n;i++)g.lineTo(...P(x0+(x1-x0)*i/n,y0));g.lineTo(...b);g.lineTo(...c)
     for(let i=n-1;i>0;i--)g.lineTo(...P(x0+(x1-x0)*i/n,y1));g.lineTo(...d);g.closePath();g.fill() };
     g.fillStyle = (night?'#182538':'#eef0f3'); g.fillRect(0, 0, w, h);
     let gr = g.createLinearGradient(0, 0, 0, hz + 30); gr.addColorStop(0, (night?'#233650':'#dfe9f5')); gr.addColorStop(1, (night?'#182538':'#eef0f3')); g.fillStyle = gr; g.fillRect(0, 0, w, hz + 30);
     // The WebGL city repeats every 352 m, with shopfronts at 16 m intervals.
-    const covered=!!(G?G.tunnel&&(!frame.exit||frame.exit.d<79):!home58&&opt.tunnel&&!/^cross|^over/.test(scenario))
+
+    const progress66=G?.tunnel&&frame.exit?Math.max(0,Math.min(1,(frame.exit.d+frame.exit.start%8-65)/34)):0
+    const roadGain66=G?.tunnel&&frame.exit?progress66*progress66*(3-2*progress66):covered?0:1
     const riverMode61=document.getElementById('driveView').dataset.roadshape==='bridge'&&!covered&&XI==null&&!(G?G.wall:!home58&&opt.wall)
     if(riverMode61)quad(xN,xF,-300,300,night?'#244a64':'#a7d5ea')
     // Uniform street setback, depth and gap, in world metres before projection.
@@ -4440,7 +4520,7 @@ const V3 = (() => {
     }
     g.restore()
     // One orientation for the navigation cue and the banner, relative to the driver.
-    const active=G&&r?.detected,sector=active&&!r.limited?r.displayDir:null
+    const active=G&&r?.detected,sector=active?navSector67(r):null
     g.save();g.translate(...P(mx,0))
     if(short)g.scale(.88,.88)
     const ring=(radius,color,width)=>{
@@ -4633,7 +4713,8 @@ const V3 = (() => {
     const vm=(opt.my||(home58?60:0))/3.6
     return IDLE_CARS.map(([y,s,x0,kph],i)=>{
       // Bounded offsets prevent the two cars in the right lane from catching each other.
-      const wave=i===1||i===2?(i===1?1:-1)*12*Math.sin(idleS/9):0
+      const phase=i*2.17,period=6+i*.73
+      const wave=(i===1||i===2?6.5:5)*(Math.sin(phase+idleS/period)-Math.sin(phase))
       const travel=kph/3.6*idleS+wave
       const x=((x0+s*travel-vm*idleS+60)%260+260)%260-60
       return {x,y,h:[s,0],s,travel,previewKey:i}
@@ -4945,6 +5026,12 @@ $('play').addEventListener('click', () => { spkMode = null; }, true);
      if($('win59').textContent!==desc)$('win59').textContent=desc
     }
     const playing=!!liveRun
+    const status72=document.querySelector('.card.live').dataset
+    const alert72=status72.detected==='true'
+    const clock72=playing||livePaused?$('runClock').textContent:''
+    const info72=[clock72,alert72?(status72.checking==='true'?'경고 유지 · 재확인':status72.held==='true'?'방향 보류':'사이렌 감지'):''].filter(Boolean).join(' · ')
+    if($('detailTime72').textContent!==info72)$('detailTime72').textContent=info72
+    if($('detailHint59').dataset.alert!==String(alert72))$('detailHint59').dataset.alert=String(alert72)
     $('pause59').hidden=!playing&&!livePaused
     const text=review?.active?'무음 다시보기':playing?'실시간 주행 중':livePaused?'주행 일시정지':s==='preparing'?'주행 준비 중':s==='analyzing'?'실시간 분석 중':'주행 대기'
     if($('detailMode59').textContent!==text){$('detailMode59').textContent=text;$('pause59').textContent=playing?'일시정지':'이어서'}
@@ -5246,17 +5333,6 @@ review=(()=>{
  }
  new MutationObserver(()=>pop43($('roadName'),[{opacity:.35,transform:'translateY(3px)'},{opacity:1,transform:'none'}],220)).observe($('roadName'),{childList:true,subtree:true,characterData:true})
  new MutationObserver(()=>pop43($('driveView').hidden?$('audioView'):$('driveView'),[{opacity:.6},{opacity:1}],180)).observe($('driveView'),{attributes:true,attributeFilter:['hidden']})
- const stat43=$('liveScore')
- let previous43='',last43=-1000
- new MutationObserver(()=>{
-  if(previous43===stat43.textContent)return
-  previous43=stat43.textContent
-  if(performance.now()-last43>650){
-   pop43(stat43,[{opacity:.75,transform:'translateY(2px)'},{opacity:1,transform:'none'}],160)
-   last43=performance.now()
-  }
- }).observe(stat43,{childList:true,characterData:true,subtree:true})
-
  const view=$('driveView'), viewer=view.parentElement, focus=$('focusView'), hud=view.querySelector('.focusStatus')
  const text=(el,value)=>{if(el.textContent!==value)el.textContent=value}
  const setText=()=>{
@@ -5266,17 +5342,19 @@ review=(()=>{
    const data=document.querySelector('.card.live').dataset
    const alert=data.detected==='true'
    const dir=$('liveDir').textContent
-   const note=data.held==='true'?'방향 보류':dir&&dir!=='–'?dir:'감지'
+   const note=data.checking==='true'?'재확인 중':data.held==='true'?'방향 보류':dir&&dir!=='–'?dir:'감지'
    text($('focusRead'),alert?'사이렌 · '+note:'시뮬레이션')
    hud.classList.toggle('alert',alert)
  }
  const watch=new MutationObserver(setText)
+ watch.observe(document.querySelector('.card.live'),{attributes:true,attributeFilter:['data-checking','data-held','data-detected']})
  for(const key of ['quickLabel','driveSpeed','liveDir','state'])watch.observe($(key),{childList:true,characterData:true,subtree:true})
  setText()
  $('roadPicker').onclick=()=>$('chooseScenario').click()
  const controls=[...view.querySelectorAll('[data-cam]')]
  function refresh(){requestAnimationFrame(()=>{V3.kick();globalThis.refreshDrive?.()})}
  for(const b of controls)b.onclick=()=>{
+   if(view.dataset.camera===b.dataset.cam)return
    view.dataset.camera=b.dataset.cam
    for(const btn of controls)btn.setAttribute('aria-pressed',String(b===btn))
    refresh()
@@ -5336,32 +5414,19 @@ review=(()=>{
    try{return el.animate(frames,{duration:ms,easing:ease,...opts})}catch{}
  }
  const byId=id=>document.getElementById(id)
- // The time output remains a single readable string. Animate only the digits that changed.
- const clock=byId('runClock')
- let lastTime=clock.textContent
- new MutationObserver(()=>{
-  const value=clock.textContent,old=lastTime
-  lastTime=value
-  if(reduce.matches||!clock.offsetWidth||!value.includes(' / ')||old.length!==value.length||!clock.firstChild||clock.firstChild.nodeType!==3)return
-  const range=document.createRange(),base=clock.parentElement.getBoundingClientRect()
-  for(let i=value.indexOf(' ')-1,delay=0;i>=0;i--){
-   if(value[i]===old[i]||!/[0-9]/.test(value[i]))continue
-   range.setStart(clock.firstChild,i);range.setEnd(clock.firstChild,i+1)
-   const r=range.getBoundingClientRect()
-   const mask=document.createElement('span')
-   mask.className='clockDigit';mask.setAttribute('aria-hidden','true')
-   mask.style.cssText='left:'+(r.x-base.x)+'px;top:'+(r.y-base.y)+'px;width:'+r.width+'px;height:'+r.height+'px'
-   clock.parentElement.append(mask)
-   for(const incoming of [false,true]){
-    const digit=document.createElement('span')
-    digit.textContent=incoming?value[i]:old[i]
-    mask.append(digit)
-    const fx=anim(digit,incoming?[{transform:'translateY(.52em) scale(.72)',opacity:0,filter:'blur(1px)'},{transform:'translateY(-.02em) scale(1.03)',opacity:1,filter:'none',offset:.62},{transform:'none',opacity:1}]:[{transform:'none',opacity:1},{transform:'translateY(-.52em)',opacity:0}],incoming?500:155,{delay,fill:'both'})
-    if(incoming){if(fx)fx.onfinish=fx.oncancel=()=>mask.remove();else mask.remove()}
-   }
-   delay+=40
-  }
- }).observe(clock,{childList:true,characterData:true,subtree:true})
+ // Keep rapidly changing telemetry still. Only user actions and state changes get emphasis.
+ const lastAction65=new WeakMap()
+ document.addEventListener('click',event=>{
+  const b=event.target.closest('button')
+  if(!b||reduce.matches||b.disabled)return
+  const group=b.closest('.cameraBar,.seg,.lvbar,.indicators,.toggles,nav')||b
+  const now=performance.now(),repeat=now-(lastAction65.get(group)??-Infinity)<650
+  lastAction65.set(group,now)
+  group.classList.toggle('quick65',repeat)
+  if(repeat)setTimeout(()=>{if(lastAction65.get(group)===now)group.classList.remove('quick65')},650)
+  if(!b.matches('[data-cam],#play,[data-indicate]')||repeat)return
+  anim(b.querySelector('svg')||b,[{scale:'.94 1.02'},{scale:'1.04 .96',offset:.39},{scale:'1'}],205)
+ },true)
  const reveal=el=>anim(el,[{opacity:.4,transform:'translateY(5px)',filter:'blur(2px)'},{opacity:1,transform:'none',filter:'none'}],280)
  for(const card of document.querySelectorAll('.route')){
   card.addEventListener('pointermove',e=>{
@@ -5407,8 +5472,8 @@ review=(()=>{
   if(!b||reduce.matches)return
   if(b.matches('[data-s]'))b.closest('.route')?.classList.remove('tilt')
   if(b.matches('[data-s]')){reveal(byId('laneTxt'));reveal(byId('roadName'))}
-  if(b.matches('[data-s],.seg button'))anim(b,[{scale:'.965'},{scale:'1.012',offset:.56},{scale:'1'}],220)
-  if(b.id==='rewind')anim(b.querySelector('svg'),[{transform:'rotate(0)'},{transform:'rotate(-360deg)'}],400)
+  if(b.matches('[data-s],.seg button')&&!b.closest('.quick65'))anim(b,[{scale:'.965'},{scale:'1.012',offset:.56},{scale:'1'}],220)
+  if(b.id==='rewind')anim(b.querySelector('svg'),[{transform:'rotate(0)'},{transform:'rotate(-360deg)'}],280)
   if(b.id==='focusView')anim(byId('driveView'),[{opacity:.83},{opacity:1}],230)
  })
  for(const id of ['driveRange','driveSpeed','liveScore','liveDir','vehicleSpeed','vehicleTxt','tone']){
@@ -5418,7 +5483,7 @@ review=(()=>{
    const v=el.textContent
    if(v===prev)return
    if(id==='driveSpeed'&&v==='0 km/h'){
-    anim(el,[{transform:'translateY(.24em) scale(.92)'},{transform:'translateY(-.025em) scale(1.02)',offset:.6},{transform:'none'}],340)
+    anim(el,[{transform:'translateY(.24em) scale(.92)'},{transform:'translateY(-.025em) scale(1.02)',offset:.6},{transform:'none'}],250)
     prev=v;return
    }
    const pop=prev==='–'||id.startsWith('vehicle')||id==='tone'
@@ -6008,7 +6073,20 @@ const tunnelWallTop=3.72,amber60=new T.Color(0xffbc71),bounce60=new T.Color(0xc5
  geo.setAttribute('position',new T.Float32BufferAttribute(v,3))
  geo.setAttribute('color',new T.Float32BufferAttribute(colors,3))
  geo.setIndex(idx)
- tunnel.add(new T.Mesh(geo,new T.MeshBasicMaterial({vertexColors:true,side:T.DoubleSide})))
+ const vault=new T.MeshBasicMaterial({vertexColors:true,side:T.DoubleSide})
+ // Preserve the baked ceiling lights and add the beacon in world coordinates.
+ vault.onBeforeCompile=function(program,renderer){
+  T.Material.prototype.onBeforeCompile.call(this,program,renderer)
+  program.uniforms.beacon66={value:pulse62.position}
+  program.uniforms.tint66={value:bounce66}
+  program.vertexShader='varying vec3 ceiling66;\n'+program.vertexShader.replace('world61=modelMatrix*world61;','world61=modelMatrix*world61;ceiling66=world61.xyz;')
+  program.fragmentShader='varying vec3 ceiling66;uniform vec3 beacon66,tint66;\n'+program.fragmentShader.replace('#include <opaque_fragment>',`
+    vec3 delta66=(ceiling66-beacon66)*vec3(.92,1.,.73);
+    outgoingLight+=tint66*exp(-dot(delta66,delta66)*.012);
+    #include <opaque_fragment>
+  `)
+ }
+ tunnel.add(new T.Mesh(geo,vault))
 }
 // Batches are local to the sealed tunnel. Equal eight-metre pitch matches its existing scrolling phase.
 function tunnelBoxes(material,items){
@@ -6117,6 +6195,11 @@ box(city,body,b,height*.5,z,depth,height,span);
 // Street level has a recessed storefront, visibly thicker head and idle bays.
 box(city,pane,walkEdge-s*.06,h0*.435,z,.14,h0*.86,span-.6);
 box(city,trim,walkEdge-s*.26,h0,z,variety===0?1.5:.66,.19,span+.12);
+// Framed shop entry with a shaded transom, kept inside the lot.
+const entry68=z+lopsided*(variety===0?3.4:1.72)
+box(city,0x566d7a,walkEdge-s*.19,1.25,entry68,.16,2.5,1.98)
+for(const sign of [-1,1])box(city,pane,walkEdge-s*.28,1.19,entry68+sign*.465,.06,2.26,.86)
+box(city,trim,walkEdge-s*.33,2.52,entry68,.6,.1,2.22)
 const bases=variety===0?3:5;
 for(let k=0;k<bases;k++)box(city,trim,walkEdge-s*.17,h0*.46,z+(k/(bases-1)-.5)*(span-.62),.33,h0*.92,.20);
 if(variety===1){
@@ -6128,8 +6211,14 @@ if(variety===1){
 }
 const floorStep=variety===0?2.15:variety===3?3.08:2.79;
 for(let y=h0+floorStep*.49,level=0;y<height-.45;y+=floorStep,level++){
+ if(y+(variety===3?.99:variety===0?.52:.775)>height-.16)break;
  const glassHeight=variety===0?1.04:variety===3?1.98:1.55,wide=variety===3?span*.35:span*.402;
  for(let k of [-1,1]){
+  // Return windows on both end walls for oblique and reverse views.
+  if(variety!==0||level===0){
+   const end68=z+k*(half+.025)
+   for(const bay of [-1,1])box(city,pane,b+bay*depth*.22,y,end68,depth*(variety===3?.38:.29),glassHeight,.075)
+  }
   const value62=local(40+level*3+(k>0?1:0))
   const tone=value62>.82?0x819096:value62>.62?0x677d8b:pane;
   box(city,tone,walkEdge-s*.064,y,z+k*(half*.475)+(variety===3?lopsided*.24:0),.12,glassHeight,wide);
@@ -6159,10 +6248,12 @@ box(city,0xc4cdd2,tx,.09,z,2.05,.18,5.7)
 mesh(city,pole,0x76563e,tx,1.365,z).scale.y=2.73
 box(city,0x799548,tx,.188,z,1.871,.047,5.49)
 for(let q of [-1,1])box(city,0x468349,tx,.378,z+q*1.85,1.695,.395,1.352)
-const growth=.81+local(25)*.31,spread=.82+local(26)*.35;
+const slim68=local(23)<.36
+const growth=.85+local(25)*.26,spread=slim68?.72:.93+local(26)*.16;
+const leaf68=local(27)>.5?0x6f9b55:0x508561;
 for(let [dx,dz,dy,r0] of [[0,0,3.3,1.51],[-.69,.42,3.06,.92],[.58,-.53,3.15,1.01]]){
- const rad=r0*growth,aspect59=.85+.36*local(29);
- mesh(city,foliage,seed>0?0x6f9b55:0x508561,tx+dx*spread,dy+seed*.47,z+dz*spread).scale.set(rad*spread,rad*(1+growth*.19)*aspect59,rad);
+ const rad=r0*growth,aspect59=slim68?1.38:.84+.24*local(29);
+ mesh(city,foliage,leaf68,tx+dx*spread*lopsided,dy+(slim68?.85:.23)+seed*.22,z+dz*spread).scale.set(rad*spread,rad*(1+growth*.19)*aspect59,rad*(slim68?.8:1));
 }
 let treeInner=Infinity;
 for(let k=treeStart;k<city.children.length;k++){
@@ -6266,8 +6357,11 @@ for(const side of [-1,1])for(const dir of [-1,1]){
  box(junction,0xd6d6d0,corner+side*44,.032,dir*9.47,88,.135,3.86)
  box(junction,0xbcbdba,corner+side*44,.044,dir*7.56,88,.115,.10)
  const x=corner+side*13.4
- box(junction,0xdce0df,x,5.35,dir*13.45,11.5,10.7,3.95)
- for(let floor=0;floor<4;floor++){
+ const floors68=side===dir?4:side>0?3:5
+ const height68=10.7+(floors68-4)*2.58
+ box(junction,side===dir?0xdce0df:0xd7cdbf,x,height68/2,dir*13.45,11.5,height68,3.95)
+ box(junction,0xb2c0c9,x,height68,dir*13.45,11.72,.18,4.04)
+ for(let floor=0;floor<floors68;floor++){
   const y=1.52+floor*2.58
   for(let k=-1;k<=1;k++)box(junction,0x65869b,x+3.68*k,y,dir*11.45,3.37,floor?1.45:2.26,.09)
   box(junction,0x65869b,x-side*5.76,y,dir*13.45,.084,floor?1.45:2.26,3.4)
@@ -6435,25 +6529,41 @@ senseMarker.visible=false
 const cameraMotion=matchMedia('(prefers-reduced-motion: reduce)')
 const shownEye=new T.Vector3(),shownAim=new T.Vector3(),eyeDelta=new T.Vector3(),aimDelta=new T.Vector3()
 let zoomFrom47=.865,shownMode=null,wasTunnel=false,moveStart=-Infinity,redraw=0
-function moveCamera(mode,tunnel,eye,aim,live){
+function moveCamera(mode,tunnel,eye,aim,live,speed){
+ mode=mode||'drive'
+ // Keep the ego anchor at the same elevation on screen while changing focal length.
+ const v=Math.min(1,Math.max(0,(speed-4)/54))
+ const cruising=v*v*(3-2*v)
+ const baseZoom=mode==='wide'?.84:mode==='clay'?.89:.85
+ const zoom=baseZoom+(cameraMotion.matches||mode==='clay'?0:(1-cruising)*(mode==='wide'?.023:.045))
+ if(zoom!==baseZoom){
+  const pitch=Math.atan2(eye.y-aim.y,eye.z-aim.z)
+  const anchor=Math.atan2(eye.y-.73,eye.z)
+  const adjusted=anchor-Math.atan(Math.tan(anchor-pitch)*baseZoom/zoom)
+  aim.y=eye.y-(eye.z-aim.z)*Math.tan(adjusted)
+ }
  const now=performance.now()
- const zoom=mode==="wide"?.84:mode==="clay"?.89:.85
+
  if(cameraMotion.matches||!!tunnel!==wasTunnel||!shownMode)moveStart=-Infinity
  else if(shownMode!==mode){
   zoomFrom47=cam.zoom;eyeDelta.subVectors(shownEye,eye);aimDelta.subVectors(shownAim,aim);moveStart=now
  }
- const u=Math.min(1,(now-moveStart)/620)
+ const u=Math.min(1,(now-moveStart)/460)
  const rest=1-u*u*u*(10+u*(6*u-15))
  const next=zoom+(zoomFrom47-zoom)*rest
  if(cam.zoom!==next){cam.zoom=next;cam.updateProjectionMatrix()}
  shownEye.copy(eye).addScaledVector(eyeDelta,rest)
  shownAim.copy(aim).addScaledVector(aimDelta,rest)
+ // A short arc keeps the camera outside the body on oblique changes.
+ const arc=16*u*u*(1-u)*(1-u)*Math.min(1,eyeDelta.length()/6)
+ shownEye.z+=arc*.85
+ if(!tunnel)shownEye.y+=arc*.36
  if(tunnel)shownEye.y=Math.min(5.42,shownEye.y)
  cam.position.copy(shownEye);cam.lookAt(shownAim)
  shownMode=mode;wasTunnel=!!tunnel
- if(u<1&&live&&!redraw)redraw=requestAnimationFrame(()=>{
+ if(u<1&&!redraw)redraw=requestAnimationFrame(()=>{
   redraw=0
-  if(document.querySelector('.lvbar.paused,.lvbar.idle'))globalThis.refreshDrive?.()
+  if(!document.querySelector('.lvbar.running'))globalThis.refreshDrive?.()
  })
 }
 // Reuse the original normals and paint, sampling every third longitudinal ring.
@@ -6512,20 +6622,25 @@ const sprays61=new T.InstancedMesh(new T.PlaneGeometry(1,1),new T.MeshBasicMater
 const glints61=new T.InstancedMesh(new T.PlaneGeometry(1,1),new T.MeshBasicMaterial({map:flare,transparent:true,opacity:.57,depthWrite:false,blending:T.AdditiveBlending}),48)
 rain61.add(sprays61,glints61);sprays61.frustumCulled=glints61.frustumCulled=false
 const mist61=new T.Object3D(),color61=new T.Color()
-function weather61(wet,time,speed,night,dusk,reduced,bridge){
+function weather61(wet,time,speed,night,dusk,reduced,bridge,portal,amount){
  rain61.visible=wet
  asphalt.material=wet?wet61:duskRoad
  crossingPavement.material=wet?wet61:crossingPavement.userData.night
  if(!dusk)scene.background.setHex(night?0x17253f:wet?0xb8c6d1:0xd8e8f5)
  if(!wet)return
  wet61.color.setHex(night?0x465069:dusk?0x645f68:0x606a74)
- wet61.roughness=night?.19:.29
- scene.fog.near=44;scene.fog.far=181
- if(!night&&!dusk){scene.fog.color.setHex(0xb8c6d1);sun.intensity=1.03}
+ wet61.color.lerp(duskRoad.color,1-amount)
+ wet61.roughness=T.MathUtils.lerp(duskRoad.roughness,night?.19:.29,amount)
+ wet61.metalness=T.MathUtils.lerp(duskRoad.metalness,.19,amount)
+ sprays61.material.opacity=.36*amount
+ glints61.material.opacity=.57*amount
+ scene.fog.near=T.MathUtils.lerp(scene.fog.near,44,amount)
+ scene.fog.far=T.MathUtils.lerp(scene.fog.far,181,amount)
+ if(!night&&!dusk){scene.fog.color.lerp(rainTint66,amount);sun.intensity=T.MathUtils.lerp(sun.intensity,1.03,amount)}
  const tick=reduced?0:time
  for(let i=0;i<water61.length;i+=6){
   const x=(i*.7351)%38-19,y=14-((i*1.2321+tick*13)%14),z=12-((i*2.789+tick*3)%64)
-  if(bridge!=null&&Math.abs(z+bridge)<6.1&&y<7.3){water61.fill(-500,i,i+6);continue}
+  if(z>=-portal-.22||bridge!=null&&Math.abs(z+bridge)<6.1&&y<7.3){water61.fill(-500,i,i+6);continue}
   water61[i]=x;water61[i+1]=y;water61[i+2]=z
   water61[i+3]=x+.047;water61[i+4]=y-.29;water61[i+5]=z+.22
  }
@@ -6607,7 +6722,22 @@ function patch62(batch,x,y,z,w,h,color,intensity){
  batch.setMatrixAt(batch.count,tmp62.matrix)
  batch.setColorAt(batch.count++,hue62.setHex(color).multiplyScalar(intensity))
 }
-function lighting62(mx,t,night,dusk,tun,over,rx,rain,target,sir,vt,reduced,my,river){
+const bounce66=new T.Color(0),rainTint66=new T.Color(0xb8c6d1)
+ let previousTunnel66=null,start66=0,from66=0,level66=0
+ function adapt66(tun,exit,reduced){
+  const now=performance.now()
+  if(previousTunnel66!==!!tun){
+   from66=previousTunnel66===null?+!!tun:level66
+   start66=now;previousTunnel66=!!tun
+  }
+  // The front portal is at local z=-255 and the exit animation starts at 176 + the tile phase.
+  const portal=tun&&exit?79-exit.start%8-exit.d:Infinity
+  const inside=tun?1-T.MathUtils.smoothstep(-portal,-14,20):0
+  const mix=reduced||exit?1:T.MathUtils.smoothstep(now-start66,0,760)
+  level66=T.MathUtils.lerp(from66,inside,mix)
+  return level66
+ }
+function lighting62(mx,t,night,dusk,tun,over,rx,rain,target,sir,vt,reduced,my,river,warmth,portal){
  const sky=sky62.material.uniforms
  sky.zenith.value.setHex(night?0x061127:rain?0x627789:dusk?0x454876:0x428cd0)
  sky.horizon.value.setHex(night?0x1b2b46:rain?0xb8c6d1:dusk?0xffaa72:0xd8e8f5)
@@ -6617,20 +6747,35 @@ function lighting62(mx,t,night,dusk,tun,over,rx,rain,target,sir,vt,reduced,my,ri
  distance62.value=mx
  if(duskRoad.map)duskRoad.map.offset.y=mx*148/490%1
  if(!tun&&dusk&&!rain)scene.fog.color.setHex(0xf4b48a)
- if(!tun&&night){ambient.intensity=.81;sun.intensity=.47}
+ if(tun&&portal!==Infinity&&!reduced){
+  const exposure=Math.exp(-((portal/12)**2))
+  ambient.intensity*=1+exposure*(night?-.09:dusk?.04:.12)
+ }
  const active=target&&sir&&!over&&Math.abs(target[0])<110
  pulse62.intensity=0
  if(active){
   const x=-(target[1]+my),d=Math.max(0,target[0]-10),shift=d*d/(1+d/150)
   pulse62.position.set(x+curve61.value.x*shift,2.92+curve61.value.y*shift,-target[0])
   pulse62.color.setHex(vt==='police'&&Math.sin(t*9)>0?0x2865ff:0xff1426)
-  pulse62.intensity=(night||tun?86:54)*(reduced?.45:.08+.92*Math.pow(Math.abs(Math.sin(t*9)),2))
+  const envelope=reduced?.45:.1+.9*Math.sin(t*9)**2
+  pulse62.intensity=(night?86:54+32*warmth)*envelope*(1-T.MathUtils.smoothstep(Math.abs(target[0]),75,110))
  }
+ bounce66.copy(pulse62.color).multiplyScalar(tun?pulse62.intensity*.0045:0)
  const strength=night?1:dusk?.53:rain?.24:0
  pools62.count=halos62.count=0
- if(strength&&!tun&&!river){
+ if(tun){
+  for(let z=tunnel.position.z%8+8;z>-115;z-=8){
+   if(z>235+tunnel.position.z||z< -portal+2)continue
+   for(const side of [-1,1]){
+    const x=-5.25+side*8.45
+    patch62(halos62,x,6.97,z,2.45,1.72,0xffab42,.5)
+    patch62(pools62,x-side*.85,.051,z,9.2,12,0xff942a,.072)
+   }
+  }
+ }
+ if(strength&&(!tun||portal<150)&&!river){
   for(let z=mx%16+8;z>-154;z-=16){
-   if(rx!=null&&Math.abs(z+rx)<(over?12:17))continue
+   if(tun&&z> -portal-1||rx!=null&&Math.abs(z+rx)<(over?12:17))continue
    for(const side of [-1,1]){
     const x=-5.25+side*10.37
     patch62(halos62,x,6.27,z,3.3,3.3,0xffcc77,strength*.74)
@@ -6639,14 +6784,14 @@ function lighting62(mx,t,night,dusk,tun,over,rx,rain,target,sir,vt,reduced,my,ri
    }
   }
  }
- if(night||tun||dusk||rain){
-  const power=night?.105:tun?.057:.043
+ if(night||warmth>0||dusk||rain){
+  const power=T.MathUtils.lerp(night?.105:dusk||rain?.043:0,.057,warmth)
   for(const side of [-1,1])patch62(pools62,side*1.27,.064,-10.6,5.1,17.4,0xdceeff,power)
   for(const o of fleet){
    if(!o?.visible||o.position.z< -68||Math.cos(o.rotation.y)>-.85)continue
    const z=o.position.z+(o.userData.bus61?4:2.45)
    for(const side of [-1,1]){
-    patch62(halos62,o.position.x+side*.77,.76,z,1.55,1.1,0xe2edff,night?1.2:.53)
+    patch62(halos62,o.position.x+side*.77,.76,z,1.55,1.1,0xe2edff,night?1.2:.53*(dusk||rain?1:warmth))
     patch62(pools62,o.position.x+side*.86,.057,z+4,3,9,0xcbdfff,power*.84)
    }
   }
@@ -6668,7 +6813,7 @@ const compact=Math.max(0,1/Math.max(a,.38)-1), yaw=0;
 // Fixed lane reference for display only. Physical paths still drive audio and wheel travel.
 const rootX=0;
 ego.position.x=rootX;ego.rotation.y=yaw;route.position.x=rootX;
-const rise=over?Math.min(1,Math.max(0,(65-Math.abs(rx??65))/55)):0;
+const rise=over?Math.min(1,Math.max(0,(79-Math.abs(rx??79))/69)):0;
 const bridgeFrame=rise*rise*rise*(10+rise*(6*rise-15));
 const back=10.4+compact*2.55+bridgeFrame*(10.3+compact*2.35);
 worldCenter.set(rootX,0,0);
@@ -6689,7 +6834,7 @@ if(viewMode==='clay'){
  eyeOffset.set(0,tun?5.42+16.18*lift59:21.6+bridgeFrame*4,15.9+portrait*3+bridgeFrame*5)
  cameraAhead.set(0,.35,tun?-9-1.7*lift59:-10.7-bridgeFrame*3)
 }
-moveCamera(viewMode,tun&&!lift59,eyeOffset,cameraAhead,live);
+moveCamera(viewMode,tun&&!lift59,eyeOffset,cameraAhead,live,speed);
 senseMarker.visible=!!(live&&result?.detected&&!result.limited&&result.displayDir!=null)
 if(senseMarker.visible){
  const theta=result.displayDir*Math.PI/4
@@ -6757,9 +6902,10 @@ if(lastDuskMode!==light47){
  ambient.groundColor.setHex(night47?0x6c7391:useDusk?0x997676:0xbabec7)
  lastDuskMode=light47
 }
-const warmth60=tun?1-lift59:0
-sun.intensity=T.MathUtils.lerp(night47?.58:useDusk?2.12:1.72,.42,warmth60)
-ambient.intensity=T.MathUtils.lerp(night47?1.04:useDusk?1.7:1.94,2.15,warmth60)
+const warmth60=adapt66(tun,exit,reduced)
+const portal66=tun&&exit?79-exit.start%8-exit.d:Infinity
+sun.intensity=T.MathUtils.lerp(night47?.47:useDusk?2.12:1.72,.42,warmth60)
+ambient.intensity=T.MathUtils.lerp(night47?.81:useDusk?1.7:1.94,2.15,warmth60)
 sun.color.setHex(night47?0xbad4ff:useDusk?0xffbb76:0xfff1df).lerp(amber60,warmth60)
 ambient.color.setHex(night47?0xa4c5ff:useDusk?0xb6ceff:0xdcefff).lerp(amber60,warmth60)
 ambient.groundColor.setHex(night47?0x6c7391:useDusk?0x997676:0xbabec7).lerp(bounce60,warmth60)
@@ -6926,10 +7072,11 @@ roll(ev,paths?.emergency?odometer(paths.key,'emergency',t,paths.emergency):((mx+
 visualMats.ambulanceBeacon.emissiveIntensity=amb.visible&&sir?(reduced?1.3:.45+2.8*Math.pow(Math.cos(t*9),4)):.09
 mats.get(0xfe3649).emissive.setHex(target&&sir&&(reduced||Math.cos(t*9)>0)?0xdd0015:0)
 const settings61=document.getElementById('driveView').dataset
- const rolling61=settings61.roadshape!=='flat'&&(!tun||exit&&exit.d>79)
- curve61.value.set(rolling61?.00138*Math.cos(mx/132):0,rolling61?.00039*Math.sin(mx/94+.55):0,over?1:0,rx??0)
- weather61(settings61.weather==='rain'&&!tun,live?t:mx*.06,speed,night47,useDusk,reduced,over?rx:null)
-lighting62(mx,t,night47,useDusk,tun,over,rx,settings61.weather==='rain',target,sir,VT,reduced,my,isRiver61)
+ const rolling61=settings61.roadshape!=='flat'&&(!tun||!!exit)
+ const bend66=rolling61?(tun?1-warmth60:1):0
+ curve61.value.set(bend66*.00138*Math.cos(mx/132),bend66*.00039*Math.sin(mx/94+.55),over?1:0,rx??0)
+ weather61(settings61.weather==='rain'&&(!tun||portal66<50),live?t:mx*.06,speed,night47,useDusk,reduced,over?rx:null,tun?portal66:-Infinity,tun?1-warmth60:1)
+lighting62(mx,t,night47,useDusk,tun,over,rx,settings61.weather==='rain',target,sir,VT,reduced,my,isRiver61,warmth60,portal66)
 r.render(scene,cam);g.drawImage(r.domElement,0,0,W,H)
 if(behind&&target&&target[0]<-3&&H>205){
  const width=Math.min(W*.48,295,H*1.05),height=Math.min(width/3.75,H*.178)

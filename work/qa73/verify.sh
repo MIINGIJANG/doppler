@@ -1,0 +1,12 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")/../.."
+f=Doppler-v24-3D.html
+python3 -B work/v26/build.py
+cmp work/v26/v26.html "$f"
+cmp "outputs/$f" "$f"
+for test in speed63/test.cjs motion64/test.cjs motion64/brake.mjs camera65/test.mjs flow69/test.cjs yield70/test.cjs yield70/exit.cjs stable71/test.cjs review59/geometry.mjs
+do
+  echo "$test"
+  node "work/$test" "$f"
+done

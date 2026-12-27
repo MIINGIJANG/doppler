@@ -1,0 +1,7 @@
+3600 Three.js render-graph checks; 10 environment families × 3 models × 2 truck states × 4 aspect ratios × 5 geometry phases.
+drive [ '2.18', '1.49', '4.98' ]
+drive [ '2.44', '2.92', '5.84' ]
+clay [ '2.18', '1.49', '4.98' ]
+clay [ '2.44', '2.92', '5.84' ]
+wide [ '2.18', '1.49', '4.98' ]
+wide [ '2.44', '2.92', '5.84' ]

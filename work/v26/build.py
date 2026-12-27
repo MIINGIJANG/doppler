@@ -871,4 +871,28 @@ s=_speed63(s)
 _sys.path.insert(0,str(r.parent.joinpath("motion64").resolve()))
 from motion64 import apply as _motion64
 s=_motion64(s)
+_sys.path.insert(0,str(r.parent.joinpath("camera65").resolve()))
+from camera65 import apply as _camera65
+s=_camera65(s)
+_sys.path.insert(0,str(r.parent.joinpath("light66").resolve()))
+from light66 import apply as _light66
+s=_light66(s)
+_sys.path.insert(0,str(r.parent.joinpath("nav67").resolve()))
+from nav67 import apply as _nav67
+s=_nav67(s)
+_sys.path.insert(0,str(r.parent.joinpath("city68").resolve()))
+from city68 import apply as _city68
+s=_city68(s)
+_sys.path.insert(0,str(r.parent.joinpath("flow69").resolve()))
+from flow69 import apply as _flow69
+s=_flow69(s)
+_sys.path.insert(0,str(r.parent.joinpath("yield70").resolve()))
+from yield70 import apply as _yield70
+s=_yield70(s)
+_sys.path.insert(0,str(r.parent.joinpath("stable71").resolve()))
+from stable71 import apply as _stable71
+s=_stable71(s)
+_sys.path.insert(0,str(r.parent.joinpath("ui72").resolve()))
+from ui72 import apply as _ui72
+s=_ui72(s)
 (r/'v26.html').write_text(s)

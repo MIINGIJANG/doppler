@@ -9,7 +9,13 @@
 
 <img src="docs/assets/demo-iphone.webp" width="560">
 
-## 최신 개발 기록 (2026-12-21)
+## 2026-12-27 개발 브랜치
+
+[인수인계와 빌드 방법](CLAUDE.md) · [주행 화면](work/qa73/drive.jpg) · [통합 검사](work/qa73/verify.sh)
+
+카메라와 터널 조명, 내비게이션, 도시 모델, 교통 흐름, 구급차 양보, 경고 재확인과 판단 상세를 업데이트했어요.
+
+## 이전 개발 기록 (2026-12-21)
 
 고가도로·터널·교차로 장면, 조명, 경로 표현과 차량 감속·재출발 및 브레이크등을 개선했어요. 실행본과 개발 소스, 검증 기록을 함께 갱신했습니다.
 
@@ -21,7 +27,7 @@
 1. 저장소를 내려받으세요:
 
 ```bash
-git clone https://github.com/MIINGIJANG/doppler.git
+git clone --branch codex/doppler-claude-20261227 https://github.com/MIINGIJANG/doppler.git
 ```
 
 2. 브라우저로 여세요:
