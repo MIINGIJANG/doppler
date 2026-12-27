@@ -40,13 +40,12 @@ const lots78=[],crowns78=[]
  const shade=[0xb9b3a8,0x8f7466,0xc9c6bf,0x8d959b,0xa89a88,0x6f767d,0xd2cec6,0x9b8b7c]
  for(let j=0;j<22;j++)for(const s of [-1,1]){
   const z=-16*j+32,x=-5.25+s*11
-  const box78=jobs75.get(cube.uuid+ghost75.uuid)?.items.find(q=>Math.abs(q.z-z)<.1&&Math.sign(q.m.elements[12]+5.25)===s),h=box78?box78.m.elements[5]+.4:18
   const c=new T.Color(shade[Math.floor(rnd(j,s,1)*8)]).multiplyScalar(.90+.2*rnd(j,s,2))
-  lots78.push({x:x+s*13.2,z,w:11.5,h,l:14.45,c,front:true})
-  if(rnd(j,s,3)<.7)lots78.push({x:x+s*(11.5+3*rnd(j,s,4)),z:z+4*(rnd(j,s,5)-.5),w:4.5,h:h+2.7,l:5,c:c.clone().multiplyScalar(.85),front:true})
+  for(const M of [1,2,4]){const box78=jobs75.get(cube.uuid+ghost75.uuid)?.items.find(q=>q.mood===M&&Math.abs(q.z-z)<.1&&Math.sign(q.m.elements[12]+5.25)===s),h=box78?box78.m.elements[5]+.4:18
+   lots78.push({x:x+s*13.2,z,w:11.5,h,l:14.45,c,front:true,mood:M});if(rnd(j,s,3)<.7)lots78.push({x:x+s*(11.5+3*rnd(j,s,4)),z:z+4*(rnd(j,s,5)-.5),w:4.5,h:h+2.7,l:5,c:c.clone().multiplyScalar(.85),front:true,mood:M})}
   // 뒷줄
   for(const [row,near] of [[0,27],[1,58]])if(rnd(j,s,20+row)<.62){
-   const w=12+12*rnd(j,s,21+row),l=15+13*rnd(j,s,23+row),H=(row?26:17)+(row?62:38)*rnd(j,s,25+row)**2.1,q=new T.Color(shade[Math.floor(rnd(j,s,27+row)*8)]),X=x+s*(near+w/2+8*rnd(j,s,29+row)),Z=z+5*(rnd(j,s,31+row)-.5)
+   const w=12+12*rnd(j,s,21+row),l=15+13*rnd(j,s,23+row),H=(row?26:17)+(row?62:38)*rnd(j,s,25+row)**2.1,apt=row?rnd(j,s,35)<.75:H>34,q=new T.Color(apt?[0xdedcd4,0xd2d6d6,0xe2d8c6,0xc9cfd0][Math.floor(rnd(j,s,27+row)*4)]:shade[Math.floor(rnd(j,s,27+row)*8)]),X=x+s*(near+w/2+8*rnd(j,s,29+row)),Z=z+5*(rnd(j,s,31+row)-.5)
    lots78.push({x:X,z:Z,w,h:H,l,c:q});if(H>34)lots78.push({x:X,z:Z,w:w*.72,h:H+5+8*rnd(j,s,33+row),l:l*.7,c:q.clone().multiplyScalar(.94)})
    else lots78.push({x:X+w*.2,z:Z,w:4,h:H+2.6,l:4.6,c:q.clone().multiplyScalar(.8)})
   }
@@ -83,14 +82,14 @@ const bodies78=['paint','glass'].filter(g=>kit75('hatch').far[g]).map(g=>{const 
 const turn78=new T.Quaternion(),flip78=new T.Quaternion().setFromAxisAngle(new T.Vector3(0,1,0),Math.PI),spot78=new T.Vector3(),size78=new T.Vector3(),tint78=new T.Color()
 let lastFar78=''
 function fill78(base,gap,half,rear){
- const key=[Math.floor(base/8),gap===Infinity?'':Math.round(gap/4),half,rear].join();if(key===lastFar78)return;lastFar78=key
+ const key=[mood79.v,Math.round((rail79.w-base)/4),Math.floor(base/8),gap===Infinity?'':Math.round(gap/4),half,rear].join();if(key===lastFar78)return;lastFar78=key
  const lo=-272,hi=230;for(const [i,m] of mass78.entries()){let n=0;for(const shift of [352,0,-352,-704,-1056])for(const q of lots78){
    const z=q.z+shift,w=z+base;if(i?(!rear||w<-10||w>620||q.front&&w<hi-8):(w<-930||w>-14||q.front&&w-7.7>=lo))continue
-   if(Math.abs(z-gap)<(half+q.l/2)&&q.front)continue
+   if(q.mood&&!(q.mood&mood79.v)||railClear79(w,q.l/2)||Math.abs(z-gap)<(half+q.l/2)&&q.front)continue
    if(n>=lots78.length*4)break
    streetMatrix.compose(spot78.set(q.x,q.h/2-.1,w),turn78,size78.set(q.w,q.h,q.l));m.setMatrixAt(n,streetMatrix);m.setColorAt(n++,q.c)}
   m.count=n;m.instanceMatrix.needsUpdate=m.instanceColor.needsUpdate=true}
- for(const [i,m] of trees78.entries()){let n=0;for(const shift of [352,0,-352,-704,-1056])for(const q of crowns78){const z=q.z+shift,w=z+base;if(i?(!rear||w<hi||w>600):(w<-900||w+1.4>=lo)||Math.abs(z-gap)<half+3)continue;if(n>=crowns78.length*4)break
+ for(const [i,m] of trees78.entries()){let n=0;for(const shift of [352,0,-352,-704,-1056])for(const q of crowns78){const z=q.z+shift,w=z+base;if(i?(!rear||w<hi||w>600):(w<-900||w+1.4>=lo)||Math.abs(z-gap)<half+3||railClear79(w,1))continue;if(n>=crowns78.length*4)break
    streetMatrix.compose(spot78.set(q.x,4.1*q.s,w),turn78,size78.set(1.9*q.s,1.95*q.s,1.9*q.s));m.setMatrixAt(n++,streetMatrix)}m.count=n;m.instanceMatrix.needsUpdate=true}
 }
 // 걷는 사람: 보도 안쪽에서만 움직인다

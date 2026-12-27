@@ -11,9 +11,9 @@ leaf75.onBeforeCompile=function(p,q){
   // 멀어질수록 축소된 그림에서 잎이 사라지지 않게 문턱을 낮춘다
   float d77=length(at76-cameraPosition),edge75=max(fwidth(leaf.a),.0001),cut77=mix(.42,.40,smoothstep(12.,70.,d77)),cover75=clamp((leaf.a-cut77)/edge75+.5,0.,1.);
   if(cover75<.03)discard;
-  float shade77=vColor.b*vColor.b*1.05+.24;
+  float shade77=vColor.b*vColor.b*1.05+.32;
   vec3 tint77=mix(vec3(.80,.86,.74),vec3(1.05,.98,.80),hue75);
-  diffuseColor.rgb=leaf.rgb*leaf.rgb*tint77*1.62*shade77*(.72+.5*fract(vColor.b*37.))*mix(vec3(1.),vec3(1.22,1.05,.62),step(.72,fract(vColor.b*91.)))+leaf.rgb*.10*shade77;diffuseColor.rgb*=mix(.45,1.35,smoothstep(.16,.52,leaf.g));diffuseColor.a=cover75;
+  diffuseColor.rgb=leaf.rgb*leaf.rgb*tint77*1.62*shade77*(.72+.5*fract(vColor.b*37.))*mix(vec3(1.),vec3(1.22,1.05,.62),step(.72,fract(vColor.b*91.)))+leaf.rgb*.10*shade77;diffuseColor.rgb*=mix(.66,1.42,smoothstep(.16,.52,leaf.g));diffuseColor.a=cover75;
  `).replace('#include <normal_fragment_begin>',`#include <normal_fragment_begin>
   normal=normalize(vNormal);
  `)

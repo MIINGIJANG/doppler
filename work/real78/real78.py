@@ -39,6 +39,6 @@ const maps77={}""")
      outgoingLight*=mix(vec3(1.),c*2.1,.32)*mix(1.,.72,wet)*(1.-.35*seam78(arc/4.2,.003));}
     outgoingLight+=tint66*exp(-dot(delta66,delta66)*.012);""")
     # 낮: 맑은 날의 채도와 따뜻한 햇빛
-    R("color=mix(vec3(l),color,.94);","color=max(mix(vec3(l),color,1.13),0.);")
+    R("color=mix(vec3(l),color,.94);","color=max(mix(vec3(l),color,1.20),0.);")
     R("useDusk?0xffb981:0xfff0dc","useDusk?0xffb981:0xffe7c4")
     return s

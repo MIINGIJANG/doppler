@@ -7,7 +7,7 @@ const skyAt77=`
 const world77=`
  varying vec3 at77;uniform float meters76,night76,tun76,day76;uniform sampler2D strip77;uniform vec4 sun77;`+skyAt77+`
  vec3 world77(vec3 p,vec3 d,float lod){
-  float s=d.x<0.?-1.:1.;
+  float s=d.x<0.?-1.:1.,lamp79=step(lod,2.5);
   if(tun76>.5){
    float x=-5.25+s*10.9,k=(x-p.x)/(abs(d.x)<.02?.02*s:d.x);vec3 q=p+d*k;
    float up=max(d.y,.03),kt=(7.1-p.y)/up;vec3 c=p+d*kt;c.z-=meters76;
@@ -26,7 +26,7 @@ const world77=`
    c=mix(c,b.rgb/max(b.a,.02),smoothstep(.0,.6,b.a)*exp(-k*.0045));
   }
   // 밤: 가로등이 차체 위로 흐른다
-  if(night76>0.&&k>0.){float lamp=smoothstep(1.3,.15,length(vec2(fract((q.z-meters76)/16.+.5)*16.-8.,(q.y-6.6)*1.4)));c+=vec3(3.4,2.4,1.4)*lamp*night76;}
+  if(night76>0.&&k>0.){float lamp=smoothstep(1.3,.15,length(vec2(fract((q.z-meters76)/16.+.5)*16.-8.,(q.y-6.6)*1.4)));c+=vec3(3.4,2.4,1.4)*lamp*night76*lamp79;}
   return c;
  }`
 const share77=p=>Object.assign(p.uniforms,{meters76:street76.meters,night76:street76.night,tun76:street76.tun,day76:street76.day},Object.fromEntries(['sky77','strip77','turn77','photo77','top77','low77','gain77','sun77'].map(k=>[k,u77[k]])))

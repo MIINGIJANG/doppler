@@ -8,8 +8,8 @@ function stone77(layer,o={}){
    vec3 ax77=abs(face77);bool sx77=ax77.x>max(ax77.y,ax77.z),sy77=ax77.y>=max(ax77.x,ax77.z);
    vec2 uv77=(sx77?spot77.zy:sy77?spot77.xz:spot77.xy)/2.4;
    vec3 wallc77=texture(wall77,vec3(uv77,layer77)).rgb;
-   float soot77=texture(wall77,vec3(uv77*vec2(.21,.045)+.37,3.)).g,patch77=texture(wall77,vec3(uv77*.11,1.)).g;
-   diffuseColor.rgb*=wallc77*${o.lift||'1.55'}*mix(.66,1.10,smoothstep(.22,.62,soot77))*mix(.86,1.06,smoothstep(.45,.75,patch77))*mix(.62,1.,smoothstep(-.1,1.5,spot77.y));`)
+   float soot77=texture(wall77,vec3(uv77*vec2(.13,.06)+.37,3.)).g;
+   diffuseColor.rgb*=wallc77*${o.lift||'1.55'}*mix(.88,1.06,smoothstep(.22,.62,soot77))*mix(.62,1.,smoothstep(-.1,1.5,spot77.y));`)
   .replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
    {vec2 b=texture(wallN77,vec3(uv77,layer77)).rg*2.-1.;float g=${o.bump||'.9'};vec3 a=sx77?vec3(0.,b.y,b.x):sy77?vec3(b.x,0.,b.y):vec3(b.x,b.y,0.);
     vec3 tn=normalize(face77+a*g)-normalize(face77);normal=normalize(normal+(viewMatrix*vec4(face77.x==0.&&false?tn:tn,0.)).xyz);}`)
@@ -20,8 +20,8 @@ function stone77(layer,o={}){
 }
 mats.set(white,line77(0xf4f7fa))
 const brick77=stone77(0),plaster77=stone77(1),slate77=stone77(2),concrete77=stone77(3)
-const walls77={brick:brick77,retail:brick77,terrace:plaster77,homes:plaster77,arcade:slate77,curtain:slate77,tower:slate77,fins:concrete77}
-const clay77=[0xb0654a,0x9a4f3c,0xc08a62,0x8f6a58,0xb98a6a,0x84503f],mild77=[0xe2d6bf,0xc9bda6,0xeae6dc,0xb2b0a8,0xdcc096,0x9fb0b8,0xd8d2c6,0xc79f78]
+const walls77={brick:brick77,retail:brick77,terrace:plaster77,homes:plaster77,arcade:slate77,curtain:slate77,tower:slate77,fins:slate77}
+const clay77=[0xb0654a,0x9a4f3c,0xc08a62,0x8f6a58,0xb98a6a,0x84503f],mild77=[0xeae3d4,0xd8cdb8,0xf0eee8,0xc9c8c2,0xe0d6c2,0xbccad0,0xe4dfd5,0xcfc3b2]
 const tone77=(name,k)=>{const a=walls77[name]===brick77?clay77:mild77;return a[Math.floor(k*a.length)%a.length]}
 // 차선 도료: 노면 결이 비치고 바퀴가 지나는 곳부터 벗겨진다
 function line77(color){

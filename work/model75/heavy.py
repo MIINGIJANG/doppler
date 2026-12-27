@@ -28,13 +28,13 @@ def hood_text(s,size,body,y,color):
     def at(u,v):
         h=t.ray_cast(Vector((-u,y-v*1.5,5)),Vector((0,0,-1)));return (-u,y-v*1.5,(h[0].z if h[0] else 1.2)+.034)
     return Part('detail',facing(text(s,size,at,color),(0,0,1)),color,flat=True,keep=True,occlude=False,ao=False)
-def slab(name,n,y0,y1,z0,z1,w,r=.10,top=None,front=0,back=0,lean=.0,plan=0):
+def slab(name,n,y0,y1,z0,z1,w,r=.10,top=None,front=0,back=0,lean=.0,plan=0,rake=0,sill=1.45,nose=0):
     """앞뒤가 다르게 기운 둥근 상자. top은 (y,z) 곡선"""
     yc,yl=(y0+y1)/2,(y1-y0)/2;h=(z1-z0)/2
     def warp(x,y,z):
         v=(z+h)/(2*h);Y=yc+y;t=curve(top,Y) if top else z1;Z=z0+(t-z0)*v;e=np.clip(y/yl,-1,1)
         X=x*(1-lean*ss(.45,1,(Z-z0)/(z1-z0)))*(1-plan*ss(.72,1,e))
-        Y=Y-front*ss(.6,1,e)*(np.abs(x)/w)**2.2+back*ss(.6,1,-e)*(np.abs(x)/w)**2.6
+        Y=Y-front*ss(.6,1,e)*(np.abs(x)/w)**2.2+back*ss(.6,1,-e)*(np.abs(x)/w)**2.6-rake*ss(.55,1,e)*np.clip((Z-sill)/(z1-sill),0,1)-nose*ss(.7,1,e)*np.clip((.95-Z)/.6,0,1)**1.5
         return X,Y,Z
     return rbox(name,*n,warp,r=r,half=(w,yl,h))
 def pr(ax,pts,lo,hi,r=0):return prism('c',roundpoly(pts,r) if r else pts,ax,lo,hi)
@@ -232,7 +232,7 @@ def ambulance():
 
 def firetruck():
     W=1.20;R=.50;ax=(2.35,-1.75);F=3.75;B=-3.75;CAB=1.35
-    c=slab('cab',(16,18,18),CAB,F,.42,2.92,W,r=.14,top=[(CAB,2.90),(3.05,2.88),(3.45,2.72),(3.75,2.5)],front=.16,lean=.045,plan=.04)
+    c=slab('cab',(16,18,18),CAB,F,.42,2.92,W,r=.14,top=[(CAB,2.90),(3.05,2.89),(3.45,2.80),(3.75,2.66)],front=.16,lean=.045,plan=.04,rake=.30,sill=1.42,nose=.10)
     sk=Skin(c,arches((ax[0],),R,W,.7,.075),wheels=[(ax[0],R)]);sk.room(CAB+.08,F-.12,1.20,2.78)
     sk.pocket('glass',pr('y',[(-1.02,1.48),(1.02,1.48),(.94,2.48),(-.94,2.48)],F-.5,F+.5,.08))
     for q in (-1,1):
@@ -241,6 +241,7 @@ def firetruck():
     sk.pocket('detail',pr('y',rect(-.60,.60,.86,1.32),F-.4,F+.4,.05),DARK)
     g=.008;S=[]
     S+=door([(2.47,1.13),(3.49,1.13),(3.49,1.80),(3.33,2.53),(2.47,2.53)],.07)+door([(1.47,1.13),(2.41,1.13),(2.41,2.53),(1.47,2.53)],.07)
+    S+=[pr('y',rect(-1.12,1.12,1.405-g,1.405+g),F-.5,F+.4)]+[pr('y',rect(q*.655-g,q*.655+g,.84,1.40),F-.5,F+.4) for q in (-1,1)]+[pr('x',rect(CAB+.02,F-.1,2.66-g,2.66+g),q*.9,q*1.6) for q in (-1,1)]
     sk.seam(S)
     sk.band(pr('x',rect(-9,9,1.24,1.40),-2,2),WHITE);sk.band(pr('x',rect(-9,9,1.18,1.225),-2,2),LIME)
     sk.band(pr('z',rect(-2,2,CAB-1,F+1),.0,.70),hexc(0xd4d9de))
@@ -253,7 +254,8 @@ def firetruck():
         sk.pocket('ruby',pr('y',rect(*sorted((q*.98,q*1.13)),.95,1.45),B-.3,B+.2,.02))
     sk.pocket('detail',pr('y',rect(-.62,.62,1.02,2.25),B-.3,B+.2,.02),hexc(0xaeb7bf))
     for q in (-1,1):chevrons(sk,*sorted((q*.64,q*.965)),.72,2.5,B-.3,B+.2,(RED,LIME),n=2,rise=q*-.35)
-    sk.band(pr('x',rect(-9,9,2.42,2.58),-2,2),WHITE)
+    sk.seam([pr('x',rect(y-.008,y+.008,.60,2.40),q*(W-.05),q*1.6) for q in (-1,1) for y in (-3.62,-2.44,-1.08,.04,1.14)]+[pr('x',rect(-3.66,1.18,2.36,2.376),q*(W-.05),q*1.6) for q in (-1,1)])
+    sk.band(pr('x',rect(-9,9,2.42,2.58),-2,2),WHITE);sk.band(pr('x',rect(-9,9,.0,.80),-2,2),hexc(0x9ba2a7))
     P+=sk.done('paint')
     for q in (-1,1):
         for y in (2.64,1.64):P.append(Part('detail',box('hd',(q*(W+.012),y,1.47),(.03,.18,.04)),DARK))
@@ -272,7 +274,7 @@ def firetruck():
         for y in (-3.3,-1.75,-.2):P.append(Part('beacon',box('sl',(q*(W+.005),y,2.36),(.02,.20,.06)),(1,1,1),flat=True))
         for y in (-3.02,-.52,.59):P.append(Part('detail',box('bar',(q*(W+.012),y,.905),(.03,.62,.035)),SILVER,flat=True))
     cells(P,3.0,3.032,-.93,.93,8,.088,.175)
-    for q in (-1,1):P.append(Part('detail',sweep('wp',[(q*.12,F+.0,1.50),(q*.70,F-.07,1.66)],.013,4),DARK))
+    for q in (-1,1):P.append(Part('detail',sweep('wp',[(q*.12,F-.005,1.52),(q*.40,F-.045,1.60),(q*.70,F-.115,1.70)],.013,4),DARK))
     # 사다리
     for h,x0 in ((3.12,.30),):
         for q in (-1,1):P.append(Part('detail',box('lr',(.36+q*x0,-1.35,h),(.05,4.5,.09)),SILVER))
@@ -309,18 +311,18 @@ def police():
 
 def truck():
     W=1.20;R=.47;ax=(3.0,-2.0,-3.0);F=4.5;B=-4.33
-    c=slab('cab',(16,16,18),2.42,F,.42,2.92,1.18,r=.14,top=[(2.42,2.86),(3.5,2.82),(4.0,2.62),(4.5,2.35)],front=.16,lean=.05,plan=.05)
+    c=slab('cab',(16,16,18),2.42,F,.42,2.92,1.18,r=.14,top=[(2.42,2.86),(3.5,2.84),(4.0,2.76),(4.5,2.58)],front=.18,lean=.05,plan=.05,rake=.36,sill=1.42,nose=.12)
     sk=Skin(c,arches((ax[0],),R,1.18,.7,.075),wheels=[(ax[0],R)]);sk.room(2.52,F-.16,1.20,2.70)
     sk.pocket('glass',pr('y',[(-1.0,1.50),(1.0,1.50),(.90,2.36),(-.90,2.36)],F-.6,F+.5,.08))
     for q in (-1,1):
         sk.pocket('glass',pr('x',[(3.02,1.52),(4.00,1.52),(4.00,1.68),(3.80,2.36),(3.02,2.36)],q*.8,q*1.6,.06));sk.pocket('head',pr('y',[(q*x,z) for x,z in roundpoly([(.62,.80),(1.4,.80),(1.4,1.00),(.56,.96)],.03)],F-.5,F+.4));sk.pocket('detail',pr('y',[(q*x,z) for x,z in [(.60,.74),(1.4,.74),(1.4,.795),(.61,.795)]],F-.5,F+.4),DARK);sk.pocket('head',pr('y',rect(*sorted((q*.70,q*.92)),.48,.57),F-.4,F+.4,.02))
     sk.pocket('detail',pr('y',rect(-.86,.86,1.02,1.36),F-.4,F+.4,.04),DARK)
-    sk.seam(door([(2.92,1.16),(3.30,1.12),*archedge(3.0,R,1.0,.72,False),(4.08,.72),(4.10,1.70),(3.87,2.46),(2.92,2.46)],.06))
+    sk.seam([pr('y',rect(-1.1,1.1,1.395,1.409),F-.5,F+.4)]+[pr('y',rect(q*.91-.007,q*.91+.007,.70,1.40),F-.5,F+.4) for q in (-1,1)]+[pr('y',rect(-1.1,1.1,.695,.709),F-.5,F+.4)]+door([(2.92,1.16),(3.30,1.12),*archedge(3.0,R,1.0,.72,False),(4.08,.72),(4.10,1.70),(3.87,2.46),(2.92,2.46)],.06))
     sk.band(pr('z',rect(-2,2,0,9),0,.62),TRIM);P=sk.done('paint')
     fy=lambda x:F-.16*(abs(x)/1.18)**2.2
     for z in (1.09,1.17,1.25):P.append(Part('detail',sweep('sl',[(x,fy(x)-.008,z) for x in np.linspace(-.82,.82,9)],.014,5),SILVER))
     
-    for q in (-1,1):P.append(Part('detail',sweep('wp',[(q*.10,F-.01,1.46),(q*.62,F-.10,1.56)],.012,4),DARK))
+    for q in (-1,1):P.append(Part('detail',sweep('wp',[(q*.10,F-.005,1.50),(q*.36,F-.045,1.56),(q*.62,F-.11,1.64)],.012,4),DARK))
     for q in (-1,1):P.append(Part('detail',box('hd',(q*1.19,3.10,1.40),(.03,.18,.04)),DARK))
     f=rbox('fair',10,8,6,lambda x,y,z:(x*1.02,2.98+y*.55,3.08+z*.30*(1-.75*ss(-.3,1,y))-.28*ss(-.3,1,y)*.6),r=.3);P.append(Part('paint',f))
     b=slab('cargo',(14,26,14),B,2.28,.98,3.74,W+.02,r=.035);sk=Skin(b);S=[]

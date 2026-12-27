@@ -2,9 +2,9 @@
 // 무늬는 8m마다 되풀이되어 터널이 흐를 때 끊기지 않는다.
 const GRIT78=`precision highp sampler2DArray;uniform sampler2DArray wall77;
  vec3 concrete78(vec2 uv,float h){
-  vec3 c=texture(wall77,vec3(uv/2.6667,3.)).rgb;float g=texture(wall77,vec3(uv.x*.125,uv.y*.021+.3,3.)).g,p=texture(wall77,vec3(uv*.125+.41,1.)).g;
+  vec3 c=texture(wall77,vec3(uv/2.6667,3.)).rgb;float g=texture(wall77,vec3(uv.x*.125,uv.y*.021+.3,3.),2.2).g,p=texture(wall77,vec3(uv*.125+.41,1.)).g;
   float drip=smoothstep(.34,.60,g),patchy=smoothstep(.42,.72,p);
-  return c*1.75*mix(.52,1.06,drip)*mix(.84,1.08,patchy)*mix(.55,1.,smoothstep(-.1,1.3,h));}
+  return c*1.75*mix(mix(.52,.86,smoothstep(3.8,4.8,h)*step(h,8.4)),1.06,drip)*mix(.84,1.08,patchy)*mix(.55,1.,smoothstep(-.1,1.3,h));}
  float seam78(float x,float w){float a=fwidth(x),d=abs(fract(x+.5)-.5);return (1.-smoothstep(w,w+a*1.5,d))*clamp(w*4./max(a,.0001),0.,1.);}
 `
 const gritty78=new Map()

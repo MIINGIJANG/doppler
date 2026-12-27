@@ -916,4 +916,7 @@ s=_real77(s)
 _sys.path.insert(0,str(r.parent.joinpath("real78").resolve()))
 from real78 import apply as _real78
 s=_real78(s)
+_sys.path.insert(0,str(r.parent.joinpath("daegu79").resolve()))
+from daegu79 import apply as _daegu79
+s=_daegu79(s)
 (r/'v26.html').write_text(s)
