@@ -9,5 +9,5 @@ def apply(s):
     i=s.index('<script type=module');j=s.rindex('</script>',0,i);s=s[:j]+'\n'+(r/'ui83.js').read_text()+s[j:]
     R("globalThis.sceneShift77=()=>{\n","globalThis.sceneShift77=()=>{\n const own83=globalThis.sceneShift83?.();if(own83!=null)return own83\n")
     # 넓어진 장면만큼 점 수를 아껴 그리는 시간을 지킨다
-    R("const cap77=()=>2150000","const cap77=()=>document.documentElement?.dataset?.im==='phone'?1000000:2150000")
+    R("const cap77=()=>2150000","const cap77=()=>document.documentElement?.dataset?.im==='phone'?920000:2150000")
     return s

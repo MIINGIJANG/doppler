@@ -41,7 +41,7 @@ def cedar(old=False):
                 p=at(t);side=V((-d.y,d.x,0));w=.26+.36*(1-abs(t-.45))
                 T.append((p,(d*1.0+side*U(-.25,.25)+V((0,0,.10-.62*t))).normalized(),w))
                 for e in (-1,1):T.append((p,(d*.62+side*e*U(.75,1.05)+V((0,0,-.28-.30*t))).normalized(),w))
-        z+=U(.66,.92) if old else U(.50,.66)
+        z+=U(.56,.74) if old else U(.50,.66)
     for q in range(7):T.append((V((0,0,H-1.0+q*.15)),V((U(-.5,.5),U(-.5,.5),.9)).normalized(),.3))
     return S,T,cr,R
 def boughs(T,cr,R,seed):
