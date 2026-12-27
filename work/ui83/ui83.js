@@ -42,7 +42,7 @@
   put(card.dataset,'idle',String(idle));put(card.dataset,'done',String(done))
   if(idle){
    const total=Math.round(spans.reduce((s,q)=>s+q.to-q.from,0)*seconds)
-   put(plan,'textContent',done?(total?'주행하는 동안 사이렌을 '+spans.length+'번, 모두 '+total+'초 알렸어요':'사이렌을 알린 구간이 없어요'):$('laneTxt').textContent.replace(/^[^·]*·\s*/,''))
+   put(plan,'textContent',done?(total?'주행하는 동안 사이렌을 '+spans.length+'번, 모두 '+total+'초 알렸어요':'사이렌을 알린 구간이 없어요'):($('laneTxt').textContent.split(' · ')[1]??$('laneTxt').textContent))
   }
   if(play.textContent==='주행 시작'&&done)play.textContent='다시 주행'
   else if(play.textContent==='다시 주행'&&!done)play.textContent='주행 시작'

@@ -820,7 +820,7 @@ html[data-appearance=dark]{color-scheme:dark;--base:#0b111b;--surface:#151f30;--
 .indicators svg{width:26px;height:18px;fill:currentColor}
 .indicators button[aria-pressed=true]{color:#995606;background:#ffe6b6}
 .reviewing :is(.indicators,.toggles){display:none}
-.reviewing .cabin:after{content:'녹화 구간 복기 중 · 실시간 제어 꺼짐';display:block;font-size:12px;color:var(--sub);text-align:center;padding:13px 0}
+.reviewing .cabin:after{content:'다시보기를 끝내면 바꿀 수 있어요';display:block;font-size:12px;color:var(--sub);text-align:center;padding:13px 0}
 .reviewing .dial{max-height:300px}
 @media(prefers-reduced-motion:no-preference){
  .live[data-detected=true] .vehicleRing{animation:ping39 1.65s ease-out 2}
@@ -1439,6 +1439,23 @@ dialog .close svg{width:18px;height:18px}
 [data-im] .top{transition:background .2s linear,border-color .2s linear}
 [data-im][data-roll]:not([data-past]) .top{background:#0d1828c4;backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4)}
 @media(prefers-reduced-transparency:reduce){[data-im][data-roll]:not([data-past]) .top{background:#0d1828;backdrop-filter:none;-webkit-backdrop-filter:none}}
+</style><style>/* 개발판 95 · 다시보기 막대 */
+.replayBar{--hot95:#e5294d;display:grid;gap:8px}.replayBar[hidden]{display:none}
+.replayBar .scrubRow{display:flex;align-items:center;gap:10px;margin:0}
+.replayBar .scrubRow b{font-size:14px;font-weight:720;white-space:nowrap;color:var(--ink)}
+.replayBar #reviewClock{font-size:13px;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--sub);min-width:86px;text-align:right}
+#reviewSeek{-webkit-appearance:none;appearance:none;flex:1;min-width:0;height:32px;margin:0;background:none;cursor:pointer;touch-action:none}
+#reviewSeek::-webkit-slider-runnable-track{height:8px;border-radius:9px;background:var(--marks95,none),color-mix(in srgb,var(--ink) 16%,transparent)}
+#reviewSeek::-moz-range-track{height:8px;border-radius:9px;background:var(--marks95,none),color-mix(in srgb,var(--ink) 16%,transparent)}
+#reviewSeek::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;margin-top:-7px;border-radius:50%;background:#fff;border:0;box-shadow:0 1px 6px #0a142659,0 0 0 1px #0a142614;transition:scale .12s cubic-bezier(.22,1,.36,1)}
+#reviewSeek::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#fff;border:0;box-shadow:0 1px 6px #0a142659}
+#reviewSeek:active::-webkit-slider-thumb{scale:1.18}
+#reviewSeek:focus-visible{outline:2px solid #1b62f2;outline-offset:2px;border-radius:10px}
+.replayBar .scrubRow button{min-height:42px;border-radius:14px}
+.replayBar #reviewPlay{min-width:84px;font-size:15px;font-weight:700}
+.replayBar :is(#reportAgain,#reviewExit){padding:0 12px;border:0;background:color-mix(in srgb,var(--ink) 8%,transparent);color:var(--ink);font-size:13.5px;font-weight:650;white-space:nowrap}
+.replayBar #reportAgain{margin-left:auto}
+@media(max-width:719px){.replayBar .rates button{min-width:38px;padding:0 6px}.replayBar .scrubRow{gap:7px}.replayBar #reviewPlay{min-width:74px;padding:0 10px}.replayBar :is(#reportAgain,#reviewExit){padding:0 10px;font-size:13px}}
 </style></head>
 <body>
 <header class="top">
@@ -1575,8 +1592,8 @@ dialog .close svg{width:18px;height:18px}
    <p class="help" id="audioHint">녹음과 마이크 입력은 이 기기 안에서 분석합니다.</p>
   </section>
 <div class="replayBar" hidden>
- <div class="scrubRow"><b>다시보기 · 무음</b><input type="range" id="reviewSeek" aria-label="복기 위치" min="0" max="1" step="0.01" value="0"><output id="reviewClock"></output></div>
- <div class="scrubRow"><button id="reviewPlay" class="mainBtn">재생</button><div class="rates" role="group" aria-label="재생 속도"><button data-rate=".25" aria-pressed="false">¼×</button><button data-rate=".5" aria-pressed="true">½×</button><button data-rate="1" aria-pressed="false">1×</button></div><button id="reportAgain">리포트</button><button id="reviewExit">복기 종료</button></div>
+ <div class="scrubRow"><b>다시보기 · 무음</b><input type="range" id="reviewSeek" aria-label="다시보기 위치" min="0" max="1" step="0.01" value="0"><output id="reviewClock"></output></div>
+ <div class="scrubRow"><button id="reviewPlay" class="mainBtn">재생</button><div class="rates" role="group" aria-label="재생 속도"><button data-rate=".25" aria-pressed="false">¼×</button><button data-rate=".5" aria-pressed="true">½×</button><button data-rate="1" aria-pressed="false">1×</button></div><button id="reportAgain">리포트</button><button id="reviewExit">끝내기</button></div>
 </div>
   <div class="lvbar" role="group" aria-label="시뮬레이션 재생">
    <button id="play" class="mainBtn">시작</button><button hidden id="stop">일시정지</button>
@@ -6097,7 +6114,7 @@ review=(()=>{
   put(card.dataset,'idle',String(idle));put(card.dataset,'done',String(done))
   if(idle){
    const total=Math.round(spans.reduce((s,q)=>s+q.to-q.from,0)*seconds)
-   put(plan,'textContent',done?(total?'주행하는 동안 사이렌을 '+spans.length+'번, 모두 '+total+'초 알렸어요':'사이렌을 알린 구간이 없어요'):$('laneTxt').textContent.replace(/^[^·]*·\s*/,''))
+   put(plan,'textContent',done?(total?'주행하는 동안 사이렌을 '+spans.length+'번, 모두 '+total+'초 알렸어요':'사이렌을 알린 구간이 없어요'):($('laneTxt').textContent.split(' · ')[1]??$('laneTxt').textContent))
   }
   if(play.textContent==='주행 시작'&&done)play.textContent='다시 주행'
   else if(play.textContent==='다시 주행'&&!done)play.textContent='주행 시작'
@@ -6145,6 +6162,20 @@ review=(()=>{
 
 // 개발판 93: 장면 위에서 조금이라도 내리면 머리말 뒤를 흐리게 깔아, 카드 글자와 겹쳐 보이지 않게 한다
 ;(()=>{const root=document.documentElement,set=()=>{const on=root.dataset.im&&scrollY>18;if(on)root.dataset.roll='1';else delete root.dataset.roll};addEventListener('scroll',set,{passive:true});set()})();
+
+// 개발판 95: 다시보기 막대에 경고 구간을 함께 그린다. 재생 막대에 남은 표시(#marks83)를 시간으로 바꿔 쓴다
+;(()=>{const $=id=>document.getElementById(id),seek=$('reviewSeek'),bar=document.querySelector('.replayBar'),marks=$('marks83');if(!seek||!marks)return
+ const total=()=>{const m=/\/\s*(\d+):(\d+)/.exec($('runClock').textContent);return m?m[1]*60+ +m[2]:0}
+ function paint(){
+  const all=total(),end=+seek.max||0;if(!all||!end)return
+  const cut=[...marks.children].map(e=>[parseFloat(e.style.left),parseFloat(e.style.left)+parseFloat(e.style.width)].map(v=>Math.min(100,Math.max(0,v*all/end)))).filter(([a,b])=>b>a)
+  let at=0;const stops=[];for(const [a,b] of cut){stops.push(`transparent ${at}% ${a}%`,`var(--hot95) ${a}% ${b}%`);at=b}
+  stops.push(`transparent ${at}% 100%`);seek.style.setProperty('--marks95',`linear-gradient(90deg,${stops.join(',')})`)
+ }
+ const sync=()=>seek.style.setProperty('--at95',(seek.value-seek.min)/((seek.max-seek.min)||1)*100+'%')
+ seek.addEventListener('input',sync);new MutationObserver(()=>{paint();sync()}).observe(bar,{attributes:true,attributeFilter:['hidden']})
+ new MutationObserver(sync).observe($('reviewClock'),{childList:true,characterData:true,subtree:true})
+})();
 </script>
 <script type=module>
 const blob=s=>URL.createObjectURL(new Blob([s],{type:'text/javascript'})),decode=s=>new TextDecoder().decode(Uint8Array.from(atob(s),c=>c.charCodeAt(0)))

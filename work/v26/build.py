@@ -961,4 +961,7 @@ s=_cast92(s)
 _sys.path.insert(0,str(r.parent.joinpath("wet93").resolve()))
 from wet93 import apply as _wet93
 s=_wet93(s)
+_sys.path.insert(0,str(r.parent.joinpath("replay95").resolve()))
+from replay95 import apply as _replay95
+s=_replay95(s)
 (r/'v26.html').write_text(s)

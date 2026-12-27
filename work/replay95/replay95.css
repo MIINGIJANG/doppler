@@ -1,0 +1,17 @@
+/* 개발판 95 · 다시보기 막대 */
+.replayBar{--hot95:#e5294d;display:grid;gap:8px}.replayBar[hidden]{display:none}
+.replayBar .scrubRow{display:flex;align-items:center;gap:10px;margin:0}
+.replayBar .scrubRow b{font-size:14px;font-weight:720;white-space:nowrap;color:var(--ink)}
+.replayBar #reviewClock{font-size:13px;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--sub);min-width:86px;text-align:right}
+#reviewSeek{-webkit-appearance:none;appearance:none;flex:1;min-width:0;height:32px;margin:0;background:none;cursor:pointer;touch-action:none}
+#reviewSeek::-webkit-slider-runnable-track{height:8px;border-radius:9px;background:var(--marks95,none),color-mix(in srgb,var(--ink) 16%,transparent)}
+#reviewSeek::-moz-range-track{height:8px;border-radius:9px;background:var(--marks95,none),color-mix(in srgb,var(--ink) 16%,transparent)}
+#reviewSeek::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;margin-top:-7px;border-radius:50%;background:#fff;border:0;box-shadow:0 1px 6px #0a142659,0 0 0 1px #0a142614;transition:scale .12s cubic-bezier(.22,1,.36,1)}
+#reviewSeek::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#fff;border:0;box-shadow:0 1px 6px #0a142659}
+#reviewSeek:active::-webkit-slider-thumb{scale:1.18}
+#reviewSeek:focus-visible{outline:2px solid #1b62f2;outline-offset:2px;border-radius:10px}
+.replayBar .scrubRow button{min-height:42px;border-radius:14px}
+.replayBar #reviewPlay{min-width:84px;font-size:15px;font-weight:700}
+.replayBar :is(#reportAgain,#reviewExit){padding:0 12px;border:0;background:color-mix(in srgb,var(--ink) 8%,transparent);color:var(--ink);font-size:13.5px;font-weight:650;white-space:nowrap}
+.replayBar #reportAgain{margin-left:auto}
+@media(max-width:719px){.replayBar .rates button{min-width:38px;padding:0 6px}.replayBar .scrubRow{gap:7px}.replayBar #reviewPlay{min-width:74px;padding:0 10px}.replayBar :is(#reportAgain,#reviewExit){padding:0 10px;font-size:13px}}
