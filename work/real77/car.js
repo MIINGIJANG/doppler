@@ -6,7 +6,7 @@ function paint77(color){
  const m=new T.MeshStandardMaterial({color,roughness:.55,metalness:0,vertexColors:true,envMapIntensity:1})
  return coat77(m,{key:solid?'solid':'metal',f0:'.085',lod:'.6',flake:solid?'':'.62',lit:1,more:dust79})
 }
-const clear77=coat77(new T.MeshStandardMaterial({color:0x0a1012,roughness:.2,envMapIntensity:.3,vertexColors:true,transparent:true,opacity:1}),{key:'clear',f0:'.11',lod:'.4',clear:'.74'})
+const clear77=coat77(new T.MeshStandardMaterial({color:0x0a1012,roughness:.2,envMapIntensity:.3,vertexColors:true,transparent:true,opacity:1}),{key:'clear',f0:'.13',lod:'.4',clear:'.93'})
 coat77(Object.assign(visualMats.glass,{envMapIntensity:.3}),{key:'glass',f0:'.07',lod:'.4'})
 const cabin77=new T.MeshStandardMaterial({color:0xb8b2aa,roughness:.8,vertexColors:true,envMapIntensity:.55})
 // 글자와 플라스틱은 번들거리면 햇빛에 색이 날아간다

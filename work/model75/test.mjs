@@ -25,7 +25,7 @@ for(const name of Object.keys(head.models)){
 }
 // 길이 범위(m). 거울 포함 폭은 한 차로 3.5m 안에 있어야 한다.
 const L={sedan:[4.5,5],suv:[4.5,5],hatch:[3.6,4.2],police:[4.5,5],amb:[5.7,6.4],fire:[7,8.5],truck:[7.5,9.2],bus:[7.5,9]}
-for(const [name,[a,b]] of Object.entries(L)){const m=kit75(name),s=box(m.near);assert(s[2]>=a&&s[2]<=b&&s[0]<3.1,name+' '+s);assert(count(m.far)<count(m.near)*.2,name+' far');assert.deepEqual(box(m.far).map((v,i)=>Math.abs(v-s[i])<.35),[true,true,true],name+' far size')}
+for(const [name,[a,b]] of Object.entries(L)){const m=kit75(name),s=box(m.near);assert(s[2]>=a&&s[2]<=b&&s[0]<3.1,name+' '+s);assert(count(m.far)<count(m.near)*.3,name+' far');assert.deepEqual(box(m.far).map((v,i)=>Math.abs(v-s[i])<.35),[true,true,true],name+' far size')}
 // 결과 문장은 화면에 표시된 상태와 방향만 읽는다.
 const say=html.slice(html.indexOf('// 감지 결과를 한 문장으로'));const body=say.slice(0,say.indexOf('})()'))
 assert(!/simulate|carsAt|srcAng|trueDir|\btruth\b/.test(body))

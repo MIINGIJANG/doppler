@@ -126,7 +126,7 @@ def retail():
     b.parapet(7.3,up=.55,color=0xcfcfca);deck(b,7.3);b.roof(7.3,2);aircon(b,-7.0+.4,4.0);aircon(b,3.7,4.0);b.ends(7.3,3.4,3.8,frame=0xd8d8d2);b.blade('만두',SPAN/2-.5,4.1,0xb8402f,.62);return b.parts(),7.85
 def brick():
     """붉은 벽돌 4층 상가주택"""
-    H=3.8;n=3;h=H+3.0*n;b=Building(8);b.shell(h);b.shop(H,[('국밥',0x8e2a20),('부동산',0x1f5f9a),('세탁소',0x2f7f6b)],frame=0x3a4046);b.grid(0,-SPAN/2,SPAN/2,H,h,5,n,.44,.55,.85,.14,mull=1,frame=hexc(0xe6e7e4))
+    H=3.8;n=3;h=H+3.0*n;b=Building(8);b.shell(h);b.shop(H,[('국밥',0x8e2a20),('부동산',0x1f5f9a),('세탁소',0x2f7f6b)],frame=0x3a4046);b.grid(0,-SPAN/2,SPAN/2,H,h,5,n,.44,.55,.85,.14,mull=1,frame=hexc(0xa9aca8))
     T=b.g('trim',hexc(0xcfc9bd))
     for f in range(n):T.box(-.05,.02,-SPAN/2,SPAN/2,H+3.0*f-.07,H+3.0*f+.07,'r')
     for y in (-SPAN/2+SPAN/5,SPAN/2-SPAN/5):b.g('trim',hexc(0xc9a23a)).box(-.10,-.05,y-.03,y+.03,1.2,h-1,'r')
@@ -155,7 +155,7 @@ def homes():
     """주상복합: 아래 두 층은 상가, 위는 발코니 창이 이어지는 아파트"""
     H=4.4;P=8.0;n=11;F=2.9;h=P+F*n;b=Building(23);b.shell(h);b.shop(H,[('마트',0x1d6b46),('약국',0x15803f),('치과',0x2a6fb0)],frame=0x3b444d);b.grid(0,-SPAN/2,SPAN/2,H,P,4,1,.10,.95,.55,.12,mull=2,lit=.8)
     board(b,'소아과 이비인후과',-7.0,.2,P-1.0,P-.12,0xf3f1ea,0x1d4f86);board(b,'요가 필라테스',.5,7.0,P-1.0,P-.12,0x3b4650)
-    b.grid(0,-SPAN/2,SPAN/2,P,h,4,n,.30,.36,.62,.34,lit=.52,mull=3,frame=hexc(0xc3cacd))
+    b.grid(0,-SPAN/2,SPAN/2,P,h,4,n,.30,.36,.62,.34,lit=.52,mull=1,frame=hexc(0x79838a))
     T=b.g('trim',hexc(0xdfe0dc));A=b.g('trim',hexc(0x7d8b92));R=b.g('rail',(1,1,1));cw=SPAN/4
     for c in range(4):
         y=-SPAN/2+cw*(c+.5);R.quad((-.02,y-cw/2+.32,P+.1),(-.02,y-cw/2+.32,h-.2),(-.02,y+cw/2-.32,h-.2),(-.02,y+cw/2-.32,P+.1)) if False else None
@@ -192,7 +192,7 @@ def terrace():
     b.parapet(h,up=.8,color=0x5c6468);deck(b,h);b.ends(h,F,H,frame=0x747c80,band=False);b.blade('학원',SPAN/2-.45,H+.6,0x1b57a6,.72);b.crownsign('달구벌학원',-.4,h+.8,1.25,0xffffff);b.roof(h);return b.parts(),h+.8
 def arcade():
     """근린상가: 밝은 석재 벽, 넓은 창, 층마다 가로 간판과 튀어나온 간판"""
-    H=4.1;n=4;F=3.35;h=H+F*n;b=Building(41);b.shell(h);b.shop(H,[('막창',0xa3271f),('휴대폰',0xd92f6a if False else 0x1c4fa0),('빵집',0x6b4327)],frame=0x2a3037);b.grid(0,-SPAN/2,SPAN/2-2.5,H,h,4,n,.18,1.05,.62,.18,mull=2,lit=.68,frame=hexc(0xd3d6d6));stair(b,SPAN/2-2.5,SPAN/2,H,h,F,('wall',(1,1,1)))
+    H=4.1;n=4;F=3.35;h=H+F*n;b=Building(41);b.shell(h);b.shop(H,[('막창',0xa3271f),('휴대폰',0xd92f6a if False else 0x1c4fa0),('빵집',0x6b4327)],frame=0x2a3037);b.grid(0,-SPAN/2,SPAN/2-2.5,H,h,4,n,.18,1.05,.62,.18,mull=2,lit=.68,frame=hexc(0x59626a));stair(b,SPAN/2-2.5,SPAN/2,H,h,F,('wall',(1,1,1)))
     N=[('노래방',0x4a2a7a,'만화카페',0xe9a92c),('정형외과',0xf3f4f1,'미용실',0xb23a5c),('세무사무소',0x23465f,'탁구장',0x2d7a4b),('헬스',0x1b1f24,'북성스튜디오',0xe6e2d8)]
     for f,(p,c,q,d) in enumerate(N):
         z=H+F*f+F-.96;board(b,p,-SPAN/2+.15,-1.3,z,z+.82,c,0x1f4f7a if c>0xd00000 else 0xffffff);board(b,q,-1.05,SPAN/2-2.65,z,z+.82,d,0x2b2b2b if d>0xe00000 else 0xffffff)

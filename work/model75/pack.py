@@ -25,6 +25,24 @@ for name in names:
         for a in range(3):raw+=np.diff(C[:,a].astype('i2'),prepend=0).astype('u1').tobytes()
         raw+=(zz&255).astype('u1').tobytes()+(zz>>8).astype('u1').tobytes();total+=len(idx)//3
     head[name]=dict(parts=parts,**json.loads(str(z['meta'])))
+# 먼 차에 입힐 그림을 한 장에 모은다. 왼쪽 반은 색, 오른쪽 반은 (도장, 유리와 등, 빈칸) 표시
+from PIL import Image
+W_=1024;x=y=row=0;R_={};todo=[]
+for name in names:
+    z=np.load(f'{src}/{name}.npz')
+    if 'texbox' not in z.files:continue
+    R_[name]=dict(box=[round(float(v),4) for v in z['texbox']],r=[None]*5);todo+=[(name,k,z[f'tex{k}']) for k in range(5)]
+if todo:
+    todo.sort(key=lambda q:-q[2].shape[0]);place=[]
+    for name,k,t in todo:
+        h,w=t.shape[:2]
+        if x+w+6>W_:x=0;y+=row+6;row=0
+        place.append((name,k,t,x+3,y+3));x+=w+6;row=max(row,h)
+    H_=(y+row+6+7)//8*8;im=np.zeros((H_,W_*2,3),'f4')
+    for name,k,t,a,b in place:
+        h,w=t.shape[:2];t=np.pad(t,((3,3),(3,3),(0,0)),mode='edge')[::-1];col=np.where(t[...,3:4]>.5,srgb(t[...,:3].mean(-1,keepdims=True))*np.ones(3),srgb(t[...,:3]))
+        yy=H_-(b-3)-h-6;im[yy:yy+h+6,a-3:a+w+3]=col;im[yy:yy+h+6,W_+a-3:W_+a+w+3]=np.stack([t[...,3],t[...,4],0*t[...,3]],-1);R_[name]['r'][k]=[a,b,w,h]
+    Image.fromarray((np.clip(im,0,1)*255).astype('u1')).save(dst+'/far.webp',quality=80,method=6);json.dump(dict(w=W_*2,h=H_,cars=R_),open(dst+'/far.json','w'),separators=(',',':'));print('far skin',W_*2,H_,os.path.getsize(dst+'/far.webp'))
 co=zlib.compressobj(9,zlib.DEFLATED,-15);b=co.compress(bytes(raw))+co.flush()
 open(dst+'/kit.bin','wb').write(b);json.dump(dict(size=len(raw),models=head),open(dst+'/kit.json','w'),separators=(',',':'))
 print('models',len(names),'tris',total,'raw',len(raw),'deflated',len(b))

@@ -5,10 +5,18 @@ import os
 RED=hexc(0xd2202f);LIME=hexc(0xc9e24a);WHITE=(1,1,1);NAVY=hexc(0x1d4fb4);AMBER=hexc(0xf0a63a)
 FONT=os.environ.get('DOPPLER_FONT','/root/.fonts/Pretendard-ExtraBold.otf')
 
-def text(s,size,place,color,group='detail'):
+def text(s,size,place,color,group='detail',fine=False):
     """place(u,v)->(x,y,z). 가운데 정렬한 글자를 면에 붙인다"""
     f=bpy.data.fonts.load(FONT,check_existing=True);c=bpy.data.curves.new('t','FONT');c.body=s;c.font=f;c.size=size;c.align_x='CENTER';c.align_y='CENTER';c.resolution_u=2
     o=bpy.data.objects.new('t',c);bpy.context.scene.collection.objects.link(o);dg=bpy.context.evaluated_depsgraph_get();me=bpy.data.meshes.new_from_object(o.evaluated_get(dg));bpy.data.objects.remove(o)
+    # 굽은 면에 붙여도 글자가 면 속으로 파묻히지 않게 긴 변을 잘게 나눈다
+    bm=bmesh.new();bm.from_mesh(me);bmesh.ops.triangulate(bm,faces=bm.faces)
+    if fine:
+        for _ in range(4):
+            E=[e for e in bm.edges if e.calc_length()>size*.30]
+            if not E:break
+            bmesh.ops.subdivide_edges(bm,edges=E,cuts=1);bmesh.ops.triangulate(bm,faces=bm.faces)
+    bm.to_mesh(me);bm.free()
     for v in me.vertices:v.co=Vector(place(v.co.x,v.co.y))
     q=bpy.data.objects.new('txt',me);bpy.context.scene.collection.objects.link(q);return q
 def facing(o,d):
@@ -20,14 +28,14 @@ def side_text(s,size,q,body,y,z,color):
     body.data.calc_loop_triangles();t=BVHTree.FromPolygons([v.co.copy() for v in body.data.vertices],[tuple(k.vertices) for k in body.data.loop_triangles])
     def at(u,v):
         h=t.ray_cast(Vector((q*4,y+q*u,z+v)),Vector((-q,0,0)));return (h[0].x+q*.014 if h[0] else q*1.2,y+q*u,z+v)
-    o=text(s,size,at,color);return Part('detail',facing(o,(q,0,0)),color,flat=True,keep=True,occlude=False,ao=False)
+    o=text(s,size,at,color,fine=True);return Part('detail',facing(o,(q,0,0)),color,flat=True,keep=True,occlude=False,ao=False)
 
 def hood_text(s,size,body,y,color):
     """앞에서 바로 읽히도록 보닛에 내려 붙인 글자"""
     body.data.calc_loop_triangles();t=BVHTree.FromPolygons([v.co.copy() for v in body.data.vertices],[tuple(k.vertices) for k in body.data.loop_triangles])
     def at(u,v):
-        h=t.ray_cast(Vector((-u,y-v*1.5,5)),Vector((0,0,-1)));return (-u,y-v*1.5,(h[0].z if h[0] else 1.2)+.045)
-    return Part('detail',facing(text(s,size,at,color),(0,0,1)),color,flat=True,keep=True,occlude=False,ao=False)
+        h=t.ray_cast(Vector((-u,y-v*1.5,5)),Vector((0,0,-1)));return (-u,y-v*1.5,(h[0].z if h[0] else 1.2)+.016)
+    return Part('detail',facing(text(s,size,at,color,fine=True),(0,0,1)),color,flat=True,keep=True,occlude=False,ao=False)
 def slab(name,n,y0,y1,z0,z1,w,r=.10,top=None,front=0,back=0,lean=.0,plan=0,rake=0,sill=1.45,nose=0):
     """앞뒤가 다르게 기운 둥근 상자. top은 (y,z) 곡선"""
     yc,yl=(y0+y1)/2,(y1-y0)/2;h=(z1-z0)/2
@@ -36,7 +44,9 @@ def slab(name,n,y0,y1,z0,z1,w,r=.10,top=None,front=0,back=0,lean=.0,plan=0,rake=
         X=x*(1-lean*ss(.45,1,(Z-z0)/(z1-z0)))*(1-plan*ss(.72,1,e))
         Y=Y-front*ss(.6,1,e)*(np.abs(x)/w)**2.2+back*ss(.6,1,-e)*(np.abs(x)/w)**2.6-rake*ss(.55,1,e)*np.clip((Z-sill)/(z1-sill),0,1)-nose*ss(.7,1,e)*np.clip((.95-Z)/.6,0,1)**1.5
         return X,Y,Z
+    SHELLS.append(lambda k:rbox(name,*[max(4,round(2*v/k)) for v in (w,yl,h)],warp,r=r,half=(w,yl,h)))
     return rbox(name,*n,warp,r=r,half=(w,yl,h))
+SHELLS=[]
 def pr(ax,pts,lo,hi,r=0):return prism('c',roundpoly(pts,r) if r else pts,ax,lo,hi)
 def rect(a,b,c,d):return [(a,c),(b,c),(b,d),(a,d)]
 def door(pts,r=.08,sides=(-1,1),g=.0058):
@@ -190,7 +200,7 @@ def ambulance():
     for box_ in (pr('y',rect(-1.3,1.3,0,.46),F-.8,F+.4),pr('y',rect(-1.3,1.3,0,.52),B-.4,B+.5),pr('x',rect(-2.4,2.2,0,.44),-1.4,1.4)):sk.band(box_,TRIM)
     P=sk.done()
     P+=liners(ax,R,W)+mirrors(1.20,1.72,1.52)
-    P.append(hood_text('구급차',.21,b,2.40,hexc(0xb30d1c)))
+    P.append(hood_text('구급차',.21,b,2.40,hexc(0xa00716)))
     # 운전석과 환자실
     for q in (-1,1):seat_(P,q*.48,.78,1.02)
     dash_(P,1.62,1.36,.86,-.48)

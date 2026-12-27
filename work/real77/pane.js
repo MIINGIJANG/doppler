@@ -25,17 +25,19 @@ pane75.onBeforeCompile=function(p,q){
   in76=mix(in76,vec3(.74,.71,.65)*fold76,curtain75*.92);in76=mix(in76,vec3(.70,.70,.67)*(.70+.30*step(.3,fract(p76.y*17.))),blind76*.95);
   vec2 l76=vec2(fract(b76.x*mix(.42,.62,shop75))-.5,shop75>.5?b76.y-2.75:fract(b76.y*.3)-.86);
   float bulb76=exp(-dot(l76*vec2(3.,9.),l76*vec2(3.,9.))*2.2)*(1.-curtain75)*(1.-blind76);
+  // 멀리서는 커튼과 창틀이 흰 막대처럼 어른거리지 않게 안쪽을 고르게 가라앉힌다
+  in76=mix(in76,vec3(.27,.28,.30),.80*smoothstep(22.,70.,length(at77-cameraPosition))*(1.-.45*step(.3,night75)));
   diffuseColor.rgb=in76*.10;
  `).replace('#include <emissivemap_fragment>',`
   vec3 lamp75=mix(mix(vec3(1.,.66,.36),vec3(.86,.92,1.),step(.72,room75)),vec3(1.,.78,.54),shop75);
   float on76=lit75*lit75*(night75*(1.05+.55*room75)+.035+.06*shop75)*mix(1.,.80,shop75);
-  totalEmissiveRadiance+=in76*lamp75*on76*1.25+lamp75*bulb76*on76*1.6+in76*day76*(.040+.10*curtain75+.10*blind76);
+  totalEmissiveRadiance+=in76*lamp75*on76*1.25+lamp75*bulb76*on76*1.6+in76*day76*(.040+.055*curtain75+.055*blind76);
  `).replace('#include <opaque_fragment>',`
   {vec3 v=normalize(cameraPosition-at77),n=inverseTransformDirection(normalize(vNormal),viewMatrix);
    // 판유리마다 아주 조금씩 다른 각도와 울렁임
    vec2 g=floor(p76*vec2(.74,.62)+room75*9.);n=normalize(n+vec3(r76(g)-.5,(r76(g+3.)-.5)*.7,r76(g+5.)-.5)*.030+.006*vec3(sin(at77.y*3.1+g.x),sin(p76.x*4.3+g.y),0.));
    vec3 rr=reflect(-v,n);float f=.075+.925*pow(1.-clamp(dot(v,n),0.,1.),4.2);
-   outgoingLight=outgoingLight*(1.-f)+world77(at77,rr,.6)*f*vec3(.93,.98,1.);
+   outgoingLight=outgoingLight*(1.-f)+mix(world77(at77,rr,4.2),skyAt77(normalize(vec3(rr.x*.5,abs(rr.y)+.30,rr.z))),.42)*f*vec3(.90,.97,1.04);
    #if NUM_DIR_LIGHTS>0
     outgoingLight+=directionalLights[0].color*9.*pow(max(dot(rr,sun77.xyz),0.),900.);
    #endif

@@ -922,4 +922,7 @@ s=_daegu79(s)
 _sys.path.insert(0,str(r.parent.joinpath("street80").resolve()))
 from street80 import apply as _street80
 s=_street80(s)
+_sys.path.insert(0,str(r.parent.joinpath("cars81").resolve()))
+from cars81 import apply as _cars81
+s=_cars81(s)
 (r/'v26.html').write_text(s)

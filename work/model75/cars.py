@@ -287,19 +287,11 @@ def car(kind):
     if s.get('dark_roof'):
         # 지붕 유리에서 뒷유리까지 검은 유광 판 하나로 이어 보이게 한다. 차체색은 옆 지붕선에만 남는다
         band=prism('blk',roundpoly([(.585,.262),(-.585,.262),(-.590,-.93),(-.705,-1.60),(-.690,-1.90),(.690,-1.90),(.705,-1.60),(.590,-.93)],[.09,.09,.02,.02,.05,.05,.02,.02]),'z',s['belt']+.0,1.9)
-        parts.append(Part('detail',boolean(frame,[band],'INTERSECT'),hexc(0x07090c),src=cab,angle=30));frame=boolean(frame,[band])
-        # 뒷유리 열선과 위쪽 보조 제동등
+        parts.append(Part('gloss',boolean(frame,[band],'INTERSECT'),(1,1,1),src=cab,angle=30));frame=boolean(frame,[band])
+        # 위쪽 보조 제동등
         ci_=shrink(cab,.0145)
         ci_.data.calc_loop_triangles();gt=BVHTree.FromPolygons([v.co.copy() for v in ci_.data.vertices],[tuple(k.vertices) for k in ci_.data.loop_triangles])
         def onglass(x,y,d):h=gt.ray_cast(Vector((x,y,3)),Vector((0,0,-1)));return tuple(h[0]+h[1]*d)
-        for k,y in enumerate(np.linspace(-1.14,-1.70,11)):
-            w=.50+.10*(-1.14-y)/.56;P=[];n=9
-            for i in range(n):
-                x=-w+2*w*i/(n-1);yy=y+.035*(x/w)**2
-                P+=[onglass(x,yy-.0022,.0165),onglass(x,yy+.0022,.0165)]
-            o=obj('heat',P,[(2*i,2*i+1,2*i+3,2*i+2) for i in range(n-1)],False)
-            if sum(f.normal.z for f in o.data.polygons)<0:o.data.flip_normals()
-            parts.append(Part('detail',o,hexc(0x3a2f28),flat=True,keep=True,occlude=False,ao=False))
         P=[];n=9
         for i in range(n):
             x=-.17+.34*i/(n-1);P+=[onglass(x,-1.030+.02*(x/.17)**2,.018),onglass(x,-1.008+.02*(x/.17)**2,.018)]
@@ -344,7 +336,7 @@ def car(kind):
             o=obj('refl',P,[(2*i,2*i+1,2*i+3,2*i+2) for i in range(6)],False)
             if sum(f.normal.y for f in o.data.polygons)>0:o.data.flip_normals()
             parts.append(Part('detail',o,hexc(0x6d0c14),flat=True,keep=True,occlude=False,ao=False))
-        parts.append(Part('detail',rbox('strip',14,3,3,lambda x,y,z:(x*.60,bk(0,.40)-.004+y*.012+.10*np.abs(x)**2.3,.405+z*.007),r=.4,edge=1),SILVER))
+        parts.append(Part('detail',rbox('strip',14,3,3,lambda x,y,z:(x*.60,bk(0,.40)-.004+y*.012+.10*np.abs(x)**2.3,.405+z*.007),r=.4,edge=1),hexc(0x2a2f34)))
     # 지붕 안테나, 뒤 디퓨저 핀
     ay=s['roof'][3 if kind=='sedan' else 4][0]+.16;az=float(curve(s['roof'],ay))
     fin=prism('fin',[(ay-.09,az-.03),(ay+.08,az-.03),(ay+.03,az+.012),(ay-.05,az+.042),(ay-.085,az+.042)],'x',-.013,.013);parts.append(Part('detail',fin,DARK,flat=True))
