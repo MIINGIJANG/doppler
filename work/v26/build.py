@@ -949,4 +949,7 @@ s=_ui88(s)
 _sys.path.insert(0,str(r.parent.joinpath("folk89").resolve()))
 from folk89 import apply as _folk89
 s=_folk89(s)
+_sys.path.insert(0,str(r.parent.joinpath("dusk90").resolve()))
+from dusk90 import apply as _dusk90
+s=_dusk90(s)
 (r/'v26.html').write_text(s)
