@@ -13,6 +13,7 @@
 
 | Revision date <img width="10%"> | Version # <img width="10%"> | Description <img width="10%"> | Author <img width="10%"> |
 | --- | --- | --- | --- |
+| 2026년 12월 27일 일요일 <img height="50"> | v1.3 (개발판 76) | 낮은 시점, 차 실내와 유리, 밤 장면, 방향별 경고 빛, 가로 화면 | 장민기 |
 | 2026년 12월 27일 일요일 <img height="50"> | v1.2 (개발판 75) | Blender 차량·거리 모델, 화면 구성 전면 개편 | 장민기 |
 | 2026년 12월 21일 월요일 <img height="50"> | v1.1 (개발판 64) | 장면·조명·교통 움직임 개선 | 장민기 |
 | 2026년 12월 17일 목요일 <img height="50"> | v1.0 | 소스코드 공개 · 문서 정리 | 장민기 |
@@ -25,7 +26,7 @@
 
 | 항목 | 내용 |
 |------|------|
-| 실행본 | `Doppler-v24-3D.html` (HTML·CSS·JavaScript 한 파일, 약 5.4MB) |
+| 실행본 | `Doppler-v24-3D.html` (HTML·CSS·JavaScript 한 파일, 약 6MB) |
 | 3D | three.js (MIT)를 파일 안에 포함 |
 | 소리 분석 | FFT 기반 분석기와 차 안 마이크 2개 패턴 모델 (브라우저 안에서 실행) |
 | 빌드 | Python 3 (`work/v26/build.py`), 검사는 `work/motion64/test.cjs` |

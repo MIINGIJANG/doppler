@@ -38,6 +38,6 @@ if __name__=='__main__':
     d={f'{g}/{k}':v for g,q in m.items() for k,v in zip('pnci',q)}
     if name in cars.SPEC or name in heavy.MAKE:
         # 멀리서는 틈과 속면이 보이지 않으니 겉면만 줄인다
-        for g,q in lod(m,.13).items():
+        for g,q in lod({k:v for k,v in m.items() if k not in('cabin','led')},.13).items():
             for k,v in zip('pnci',q):d[f'far_{g}/{k}']=v
     np.savez(dst,meta=json.dumps({k:v for k,v in meta.items() if isinstance(v,(int,float,str))}),**d);print(name,tris(m),{k:len(v) for k,v in d.items() if k.endswith('/i')})

@@ -30,10 +30,10 @@ def obj(name,verts,faces,smooth=True):
     if smooth:me.shade_smooth()
     o=bpy.data.objects.new(name,me);bpy.context.scene.collection.objects.link(o);return o
 
-def rbox(name,nx,ny,nz,warp,r=.12,half=(1,1,1)):
+def rbox(name,nx,ny,nz,warp,r=.12,half=(1,1,1),edge=0):
     """모서리를 둥글린 상자 격자를 만들고 warp(x,y,z)로 조형한다. 면마다 고른 사각망이라 극점이 없다."""
     def ticks(n,h):
-        k=max(2,round(n*.22));a=math.pi/4
+        k=edge or max(2,round(n*.22));a=math.pi/4
         e=[h-r+r*math.tan(a*i/k) for i in range(k+1)]
         c=np.linspace(-(h-r),h-r,max(2,n-2*k)+1)[1:-1]
         return np.array([-v for v in e[::-1]]+list(c)+e)
@@ -122,7 +122,7 @@ def drop(*objs):
 
 class Part:
     """한 재질 묶음. src가 있으면 절단 전 곡면의 법선을 그대로 써서 절단면 주변 음영이 깨지지 않는다."""
-    def __init__(s,group,o,color=(1,1,1),src=None,flat=False,angle=35,keep=False,occlude=True,ao=True,deg=2.2):s.deg=deg;s.occlude,s.ao=occlude,ao and group not in('head','ruby','beacon','blue');s.group,s.o,s.color,s.src,s.flat,s.angle,s.keep=group,o,color,src,flat,angle,keep
+    def __init__(s,group,o,color=(1,1,1),src=None,flat=False,angle=35,keep=False,occlude=True,ao=True,deg=2.2):s.deg=deg;s.occlude,s.ao=occlude,ao and group not in('head','ruby','led','beacon','blue');s.group,s.o,s.color,s.src,s.flat,s.angle,s.keep=group,o,color,src,flat,angle,keep
 
 def bake(parts,ground=True,rays=40,reach=2.2,cull=True,floor=.0,power=1.0,under=.42):
     """보이지 않는 면을 지우고 꼭짓점 AO를 계산해 {group:(pos,nrm,col,idx)}로 돌려준다."""

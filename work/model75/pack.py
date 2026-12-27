@@ -29,7 +29,7 @@ co=zlib.compressobj(9,zlib.DEFLATED,-15);b=co.compress(bytes(raw))+co.flush()
 open(dst+'/kit.bin','wb').write(b);json.dump(dict(size=len(raw),models=head),open(dst+'/kit.json','w'),separators=(',',':'))
 print('models',len(names),'tris',total,'raw',len(raw),'deflated',len(b))
 # 원본 보관
-clear();LOOK=dict(paint=(.86,.89,.93),glass=(.02,.03,.04),ruby=(.6,.01,.03),head=(.9,.95,1),beacon=(.7,.0,.03),blue=(.02,.1,.8),pane=(.08,.13,.18),wall=(.78,.72,.64),rail=(.5,.65,.7))
+clear();LOOK=dict(paint=(.86,.89,.93),glass=(.02,.03,.04),ruby=(.6,.01,.03),head=(.9,.95,1),beacon=(.7,.0,.03),blue=(.02,.1,.8),pane=(.08,.13,.18),wall=(.78,.72,.64),rail=(.5,.65,.7),led=(1,.1,.1))
 mats={};x=0;W={}
 for name in names:
     z=np.load(f'{src}/{name}.npz');col=bpy.data.collections.new(name);bpy.context.scene.collection.children.link(col);em=bpy.data.objects.new(name,None);col.objects.link(em);w=[]

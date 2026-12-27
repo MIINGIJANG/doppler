@@ -5,20 +5,20 @@ DARK=hexc(0x15191f);PILLAR=hexc(0x3a434d);TRIM=hexc(0x262c34);SILVER=hexc(0xb9c2
 
 SPEC={
  # 낮고 긴 패스트백. 내 차
- 'sedan':dict(L=2.39,W=.955,front=1.45,rear=-1.456,R=.376,
+ 'sedan':dict(tag='도 플러 76',L=2.39,W=.955,front=1.45,rear=-1.456,R=.376,
   top=[(-2.42,.915),(-2.30,.955),(-2.0,.955),(-1.5,.955),(-.8,.94),(.4,.935),(1.0,.935),(1.5,.92),(2.0,.84),(2.42,.715)],
   bottom=[(-2.42,.36),(-2.1,.24),(-1.6,.19),(1.6,.18),(2.1,.2),(2.42,.27)],
   plan=[(-2.42,.86),(-2.1,.925),(-1.45,.965),(-.5,.945),(.5,.94),(1.45,.955),(2.0,.90),(2.42,.79)],
   nose=.30,tail=.25,lip=.8,
   roof=[(-2.16,.90),(-1.86,1.045),(-1.4,1.225),(-.9,1.375),(-.35,1.45),(.05,1.445),(.4,1.36),(.8,1.13),(1.13,.86),(1.3,.74)],
-  cab=[(-2.16,.70),(-1.6,.80),(-.8,.868),(.1,.875),(.7,.862),(1.05,.82),(1.3,.68)],lean=.55,belt=.915,glass=(-1.55,-1.20),
+  cab=[(-2.16,.50),(-1.95,.665),(-1.6,.79),(-.8,.868),(.1,.875),(.7,.862),(1.05,.82),(1.3,.68)],lean=.55,belt=.915,glass=(-1.55,-1.20),
   side=[(.92,.945),(.33,1.30),(.0,1.385),(-.45,1.385),(-.95,1.29),(-1.42,1.12),(-1.62,.985),(-1.5,.945)],
   shield=[(.62,1.30),(-.62,1.30),(-.49,.36),(.0,.30),(.49,.36)],
   top_glass=[(.50,.20),(-.50,.20),(-.485,-.86),(.485,-.86)],
-  back=[(.49,-1.0),(-.49,-1.0),(-.55,-2.3),(.55,-2.3)],
-  doors=(.86,-.12,-1.02),lampz=(.775,.812),plate=.56,valance=.36),
+  back=[(.50,-.98),(-.50,-.98),(-.585,-1.75),(-.56,-2.3),(.56,-2.3),(.585,-1.75)],
+  room=(-1.86,1.02),seat=.02,rear_seat=-.86,dash=.78,doors=(.86,-.12,-1.02),lampz=(.775,.812),plate=.56,valance=.36),
  # 지붕이 높고 뒤가 선 크로스오버
- 'suv':dict(L=2.36,W=.975,front=1.46,rear=-1.48,R=.396,
+ 'suv':dict(tag='34도 1207',L=2.36,W=.975,front=1.46,rear=-1.48,R=.396,
   top=[(-2.40,1.05),(-2.2,1.075),(-1.4,1.06),(.4,1.04),(1.0,1.045),(1.6,1.02),(2.05,.925),(2.40,.785)],
   bottom=[(-2.40,.42),(-2.1,.3),(-1.6,.25),(1.6,.24),(2.1,.27),(2.40,.36)],
   plan=[(-2.40,.90),(-2.1,.955),(-1.45,.985),(-.5,.965),(.5,.965),(1.45,.98),(2.0,.93),(2.40,.83)],
@@ -29,9 +29,9 @@ SPEC={
   shield=[(.655,1.40),(-.655,1.40),(-.575,.44),(.0,.37),(.575,.44)],
   top_glass=[(.48,.10),(-.48,.10),(-.48,-1.10),(.48,-1.10)],
   back=None,rear_glass=[(.60,1.14),(.55,1.50),(-.55,1.50),(-.60,1.14)],
-  doors=(.88,-.12,-1.06),lampz=(.915,.955),plate=.62,valance=.48),
+  room=(-2.02,1.05),seat=.02,rear_seat=-.90,dash=.80,doors=(.88,-.12,-1.06),lampz=(.915,.955),plate=.62,valance=.48),
  # 짧은 해치백
- 'hatch':dict(L=1.90,W=.90,front=1.21,rear=-1.19,R=.352,
+ 'hatch':dict(tag='52로 8810',L=1.90,W=.90,front=1.21,rear=-1.19,R=.352,
   top=[(-1.94,.95),(-1.78,.965),(-1.1,.95),(.35,.93),(.8,.94),(1.22,.925),(1.62,.845),(1.94,.735)],
   bottom=[(-1.94,.36),(-1.70,.24),(-1.3,.2),(1.3,.19),(1.70,.21),(1.94,.29)],
   plan=[(-1.94,.82),(-1.70,.88),(-1.18,.91),(-.35,.89),(.45,.89),(1.20,.905),(1.60,.86),(1.94,.765)],
@@ -40,7 +40,7 @@ SPEC={
   cab=[(-1.84,.60),(-1.30,.795),(-.55,.830),(.1,.832),(.64,.815),(.92,.78),(1.17,.64)],lean=.44,belt=.945,glass=(-1.20,-1.00),
   shield=[(.60,1.17),(-.60,1.17),(-.53,.37),(0,.31),(.53,.37)],
   top_glass=None,back=None,rear_glass=[(.54,1.04),(.48,1.35),(-.48,1.35),(-.54,1.04)],
-  doors=(.72,-.18,-.92),lampz=(.735,.865),plate=.52,valance=.36),
+  room=(-1.56,.88),seat=-.03,rear_seat=-.80,dash=.64,doors=(.72,-.18,-.92),lampz=(.735,.865),plate=.52,valance=.36),
 }
 
 def lower(s,n=(20,52,14)):
@@ -158,6 +158,35 @@ def doors(s,body):
     rear=A+[(c+.0,line(c)-.115),(c,line(c))]+[(c,zc)]
     seams=[smooth(front,.10)+up1[1:]+[(b,zb)],[(b,zb+.004),(b,z0-.004)],up2+[(c,zc)],smooth(rear,.09),[(a0-.13,z0),(A[0][0],z0)]]
     return dict(glass=outline,seams=seams,line=line,a=a0,b=b,c=c)
+SEAT=hexc(0xa39685);SEAM=hexc(0x6d6358);SOFT=hexc(0x2a2f36);FLOOR=hexc(0x15181c)
+def tub(s,d=.075,lo=.33,hi=1.34):
+    a,b=s['room'];ys=np.linspace(a,b,9);R=[(float(curve(s['cab'],y))-d,y) for y in ys];return prism('tub',R+[(-x,y) for x,y in R[::-1]],'z',lo,hi)
+def interior(s):
+    """앞좌석 둘, 뒷좌석, 계기판, 운전대, 화면. 지붕 유리와 뒷유리로 들여다보인다"""
+    P=[];f=s['seat'];add=lambda o,c,**k:P.append(Part('cabin',o,c,occlude=True,**k))
+    top=s['belt']+.235
+    def seat(x,y,w,back=.20,h=top):
+        add(rbox('cush',5,5,3,lambda a,b,c:(x+a*w,y+b*.27,.53+c*.085+.03*b+.018*np.abs(a)**3),r=.35,edge=1),SEAT)
+        add(rbox('back',5,3,6,lambda a,b,c:(x+a*w*(1-.16*ss(.1,1,c)),y-.27+b*.062-back*(c+1)*.5+.03*np.abs(a)**3,.56+(h-.70)*(c+1)*.5),r=.35,edge=1),SEAT)
+    for q in (-1,1):
+        seat(q*.375,f,.245);add(rbox('rest',6,4,5,lambda a,b,c:(q*.375+a*.125,f-.475+b*.045,top-.035+c*.075),r=.5,edge=1),SEAT)
+        add(sweep('post',[(q*.375,f-.46,top-.17),(q*.375,f-.47,top-.08)],.03,6),SOFT)
+        # 가운데 바느질 띠
+        add(rbox('line',4,3,8,lambda a,b,c:(q*.375+a*.10,f-.27+.018+b*.055-.20*(c+1)*.5,.60+(top-.78)*(c+1)*.5),r=.3,edge=1),SEAM)
+    r=s['rear_seat'];add(rbox('bench',10,5,3,lambda a,b,c:(a*.62,r+b*.27,.54+c*.09),r=.3,edge=1),SEAT)
+    add(rbox('bback',12,3,5,lambda a,b,c:(a*.62,r-.30+b*.07-.16*(c+1)*.5,.58+(top-.80)*(c+1)*.5),r=.3,edge=1),SEAT)
+    for q in (-.36,0,.36):add(rbox('rrest',6,4,4,lambda a,b,c:(q+a*.115,r-.48+b*.045,top-.17+c*.055),r=.5,edge=1),SEAT)
+    add(rbox('cons',5,8,4,lambda a,b,c:(a*.10,f+.05+b*.46,.56+c*.10),r=.3,edge=1),SOFT)
+    # 뒷선반
+    ys=np.linspace(s['room'][0],r-.40,6);e=[(float(curve(s['cab'],y))-.06,y) for y in ys];z=s['belt']-.02
+    add(prism('shelf',e+[(-x,y) for x,y in e[::-1]],'z',z-.03,z),hexc(0x1c2025),flat=True)
+    d=s['dash'];w=float(curve(s['cab'],d))-.10
+    add(rbox('dash',10,5,4,lambda a,b,c:(a*w,d+b*.21-.05*a*a,s['belt']-.10+c*.085+.02*b),r=.3,edge=1),SOFT)
+    add(box('screen',(.0,d-.245,s['belt']+.03),(.34,.02,.20)),hexc(0x1d3a5c),flat=True)
+    c=Vector((-.375,d-.36,s['belt']-.045));u=Vector((1,0,0));v=Vector((0,-.38,.925)).normalized()
+    add(sweep('wheel',[tuple(c+(u*math.cos(t)+v*math.sin(t))*.175) for t in np.linspace(0,2*math.pi,16,endpoint=False)],.016,5,closed=True),SOFT)
+    add(sweep('spoke',[tuple(c-u*.17),tuple(c),tuple(c+u*.17)],.022,6),SOFT)
+    return P
 def car(kind):
     s=SPEC[kind];parts=[];L=s['L'];Wd=s['W']
     body=lower(s);cab=cabin(s);rm=[]
@@ -165,7 +194,7 @@ def car(kind):
     arch=[];
     for y in (s['front'],s['rear']):
         for q in (-1,1):arch.append(cyl('arch',(y,s['R']+.012),s['R']+.046,q*.56,q*1.3,30))
-    skin=boolean(body,arch)
+    skin=boolean(body,arch);hollow=tub(s);skin=boolean(skin,[hollow])
     # 문: 문턱에서 필러를 따라 유리 둘레를 돌아 내려오는 한 줄. 차체와 온실을 같은 칼로 자른다
     D=doors(s,body);seams=[];lid=[]
     for path in D['seams']:
@@ -200,18 +229,28 @@ def car(kind):
         clad=[cyl('ca',(y,s['R']+.012),s['R']+.105,q*.5,q*1.4,30) for y in (s['front'],s['rear']) for q in (-1,1)]
         clad.append(prism('rock',[(-1.2,.0),(1.2,.0),(1.2,.40),(-1.2,.40)],'x',-1.4,1.4));clad.append(prism('rf',[(-1.4,0),(1.4,0),(1.4,.43),(-1.4,.43)],'y',L-.7,L+.4));clad.append(prism('rr',[(-1.4,0),(1.4,0),(1.4,.50),(-1.4,.50)],'y',-L-.4,-L+.6))
         for t in clad:parts.append(Part('detail',boolean(skin,[t],'INTERSECT'),TRIM,src=body,angle=30));skin=boolean(skin,[t])
-    core=boolean(shrink(body,.016),arch)
+    core=boolean(boolean(shrink(body,.016),arch),[hollow])
     inside=lambda c,p:c(p)
     def coat(p,n):
         # 휠하우스 안쪽으로 잘린 면은 도장하지 않는다
         for y in (s['front'],s['rear']):
             v=Vector((0,p.y-y,p.z-s['R']-.012))
             if v.length<s['R']+.056 and n.dot(v)<-.25*v.length:return (.02,.022,.026)
+        # 유리 안쪽에 놓이는 차체 윗면은 검은 선반이다
+        if n.z>.3 and s['cab'][0][0]<p.y<s['cab'][-1][0] and abs(p.x)<float(curve(s['cab'],p.y))-.02 and p.z<float(curve(s['roof'],p.y))-.05:return FLOOR
         return (1,1,1)
     parts.append(Part('paint',skin,coat,src=body,angle=30))
     lamp=boolean(core,tl,'INTERSECT') if len(tl)==1 else None
     for t in tl:
-        i=boolean(core,[t],'INTERSECT');parts.append(Part('ruby',i,src=body))
+        i=boolean(core,[t],'INTERSECT');zm=(za+zb)/2
+        if kind=='sedan':line=[prism('l',[(-1.2,zm-.011),(1.2,zm-.011),(1.2,zm+.011),(-1.2,zm+.011)],'y',-L-.3,-L+.27)]+[prism('l',rect2(q*.735,q*1.2,za-.066,za-.050),'y',-L-.3,-L+.27) for q in (-1,1)]
+        elif kind=='suv':line=[prism('l',[(-1.2,zm-.010),(1.2,zm-.010),(1.2,zm+.010),(-1.2,zm+.010)],'y',-L-.3,-L+.20)]+[prism('l',rect2(q*.80,q*1.2,za-k-.010,za-k+.010),'y',-L-.3,-L+.20) for q in (-1,1) for k in (.07,.14)]
+        else:line=[prism('l',rect2(*sorted((q*.52,q*1.2)),za+k,za+k+.02),'y',-L-.3,-L+.22) for q in (-1,1) for k in (.028,.085)]
+        for l in line:
+            try:h=boolean(i,[l],'INTERSECT')
+            except AssertionError:continue
+            if len(h.data.polygons):parts.append(Part('led',h,src=body));i=boolean(i,[l])
+        parts.append(Part('ruby',i,src=body))
     for t in hl:
         i=boolean(core,[t],'INTERSECT')
         q=1 if t.data.vertices[0].co.x>0 else -1
@@ -224,18 +263,22 @@ def car(kind):
     if s['top_glass']:cut.append(prism('topg',roundpoly(s['top_glass'],.06),'z',s['belt']+.2,1.9))
     if s['back']:cut.append(prism('backg',s['back'],'z',s['belt']-.10,1.9))
     if s.get('rear_glass'):cut.append(prism('rearg',roundpoly(s['rear_glass'],.05),'y',-L-.3,-L+.75))
-    frame=boolean(boolean(cab,cut),lid);parts.append(Part('paint',frame,src=cab,angle=30))
-    ci=shrink(cab,.012);parts.append(Part('glass',ci,src=cab))
+    ci=shrink(cab,.012);inner=shrink(cab,.034);inner.data.validate()
+    frame=boolean(boolean(boolean(cab,cut),lid),[boolean(inner,[prism('keep',[(-2,s['room'][0]-.25),(2,s['room'][0]-.25),(2,s['room'][1]),(-2,s['room'][1])],'z',0,3)],'INTERSECT')]);parts.append(Part('paint',frame,src=cab,angle=30))
+    parts.append(Part('glass',ci,src=cab,occlude=False,keep=True));parts+=interior(s)
     # B필러와 뒷문 유리 세로대: 유리와 같은 면에 얹힌 검은 띠. 문 이음선과 가운데가 맞는다
-    slab=shrink(cab,.0075);bars=[prism('bp',[(y-w+dy*0,.7),(y+w,.7),(y+w,1.9),(y-w,1.9)],'x',-1.3,1.3) for y,w,dy in ((b,.042,0),(D['c'],.016,0))]
+    skinny=shrink(cab,.030);slab=boolean(shrink(cab,.0075),[skinny]);bars=[prism('bp',[(y-w+dy*0,.7),(y+w,.7),(y+w,1.9),(y-w,1.9)],'x',-1.3,1.3) for y,w,dy in ((b,.042,0),(D['c'],.016,0))]
     for t in bars:
         k=boolean(slab,[t],'INTERSECT');parts+=[Part('detail',boolean(k,[sd],'INTERSECT'),PILLAR,src=cab) for sd in side]
     # 유리 둘레 검은 고무. 폭이 일정하다
-    rim=shrink(cab,.005);loop=list(D['glass'])
+    rim=boolean(shrink(cab,.005),[skinny]);loop=list(D['glass'])
     for q in (-1,1):parts.append(Part('detail',boolean(rim,[ribbon(openloop(loop),.0095,q*.30,q*1.3)],'INTERSECT'),hexc(0x0b0e12),src=cab))
     # 번호판
     y=min(v.co.y for v in body.data.vertices if abs(v.co.z-pz)<.12 and abs(v.co.x)<.3)
+    parts.append(Part('detail',box('platef',(0,y+.030,pz),(.53,.018,.125)),DARK,flat=True))
     parts.append(Part('detail',box('plate',(0,y+.028,pz),(.50,.02,.105)),PLATE,flat=True))
+    from heavy import rear_text
+    parts.append(rear_text(s['tag'],.088,y+.0165,pz,hexc(0x1b2430)))
     # 거울
     for q in (-1,1):
         my=D['a']-.20;mz=D['line'](my)+.085;mx=float(curve(s['cab'],my))+.10
@@ -264,6 +307,7 @@ def car(kind):
             parts.append(Part('detail',o,hexc(0x0c0f13),keep=True))
     return parts,s
 
+def rect2(a,b,c,d):a,b=min(a,b),max(a,b);return [(a,c),(b,c),(b,d),(a,d)]
 def wheel_hd():
     """대형차 강철 휠. 가운데가 솟은 허브와 둥근 구멍 여덟 개"""
     rub=hexc(0x1b1e22);st=hexc(0xaeb6bd);dk=hexc(0x14171b);P=[]

@@ -904,4 +904,10 @@ s=_model75(s)
 _sys.path.insert(0,str(r.parent.joinpath("ui75").resolve()))
 from ui75 import apply as _ui75
 s=_ui75(s)
+_sys.path.insert(0,str(r.parent.joinpath("scene76").resolve()))
+from scene76 import apply as _scene76
+s=_scene76(s)
+_sys.path.insert(0,str(r.parent.joinpath("ui76").resolve()))
+from ui76 import apply as _ui76
+s=_ui76(s)
 (r/'v26.html').write_text(s)
