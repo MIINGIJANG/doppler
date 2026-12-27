@@ -366,13 +366,13 @@ def wheel_hd():
     def lathe(prof,col,n=36,angle=40):
         V=[(x,r*math.cos(2*math.pi*i/n),r*math.sin(2*math.pi*i/n)) for x,r in prof for i in range(n)];F=[(j*n+i,j*n+(i+1)%n,(j+1)*n+(i+1)%n,(j+1)*n+i) for j in range(len(prof)-1) for i in range(n)]
         me=bpy.data.meshes.new('l');me.from_pydata(V,[],F);o=bpy.data.objects.new('l',me);bpy.context.scene.collection.objects.link(o);P.append(Part('wheel',o,col,angle=angle,keep=True))
-    lathe([(-.118,.235),(-.12,.33),(-.10,.368),(-.05,.376),(.05,.376),(.10,.368),(.12,.33),(.118,.235)],rub);lathe([(.118,.235),(.122,.228),(.105,.215),(.02,.205),(.012,.15),(.03,.105)],st);lathe([(.03,.105),(.10,.098),(.108,.085),(.108,0)],st,20)
+    lathe([(-.118,.235),(-.12,.33),(-.10,.368),(-.05,.376),(.05,.376),(.10,.368),(.12,.33),(.118,.235)],rub);lathe([(.118,.235),(.122,.228),(.105,.215),(.02,.205),(.012,.15),(.03,.105)],st);lathe([(.03,.105),(.10,.098),(.108,.085),(.108,0)],st,20);lathe([(-.118,.235),(-.085,.225),(-.05,0)],dk,20);P[-1].o.name='back'
     for k in range(8):
         a=2*math.pi*(k+.5)/8;n=10;c=np.array([.178*math.cos(a),.178*math.sin(a)]);V=[(.0195,c[0]+.019*math.cos(2*math.pi*i/n),c[1]+.019*math.sin(2*math.pi*i/n)) for i in range(n)]
         o=obj('h',V,[tuple(range(n))],False);P.append(Part('wheel',o,dk,flat=True,keep=True))
         a=2*math.pi*k/8;b=box('nut',(.034,.128*math.cos(a),.128*math.sin(a)),(.03,.020,.020));P.append(Part('wheel',b,hexc(0x7e878f),flat=True,keep=True))
     for p in P:
-        t=sum(f.normal.dot(Vector((1,0,0))+(Vector((0,f.center.y,f.center.z)).normalized()*.6 if Vector((0,f.center.y,f.center.z)).length>.3 else Vector()))*f.area for f in p.o.data.polygons)
+        t=sum(f.normal.dot(Vector((-1 if p.o.name.startswith('back') else 1,0,0))+(Vector((0,f.center.y,f.center.z)).normalized()*.6 if Vector((0,f.center.y,f.center.z)).length>.3 else Vector()))*f.area for f in p.o.data.polygons)
         if t<0 and not p.o.name.startswith('nut'):p.o.data.flip_normals()
     return P
 
@@ -386,9 +386,9 @@ def wheel(far=False):
         f=me.polygons[0];c=f.center;out=Vector((0,c.y,c.z))
         parts.append(Part('wheel',o,col,angle=angle,keep=True));return o
     if far:
-        lathe([(-.10,.30),(-.10,.372),(.10,.372),(.112,.30),(.112,.272)],rub);lathe([(.112,.272),(.095,.25),(.07,.22),(.09,.0)],hexc(0x767e87))
+        lathe([(-.10,.30),(-.10,.372),(.10,.372),(.112,.30),(.112,.272)],rub);lathe([(.112,.272),(.095,.25),(.07,.22),(.09,.0)],hexc(0x767e87));lathe([(-.10,.30),(-.07,.27),(-.05,0)],well).name='back'
     else:
-        lathe([(-.112,.27),(-.116,.335),(-.098,.366),(-.06,.376)],rub)
+        lathe([(-.112,.27),(-.116,.335),(-.098,.366),(-.06,.376)],rub).name='back'
         # 홈 네 줄과 옆면의 테 두 줄
         lathe([(-.06,.376),(-.052,.376),(-.050,.366),(-.040,.366),(-.038,.377),(-.014,.377),(-.012,.367),(-.004,.367),(-.002,.377),(.022,.377),(.024,.367),(.034,.367),(.036,.377),(.06,.376),(.098,.366)],rub,angle=30)
         lathe([(.098,.366),(.108,.354),(.113,.352),(.1185,.338),(.1215,.336),(.122,.328),(.1195,.326),(.120,.304),(.1225,.302),(.121,.294),(.112,.281)],rub,angle=28)
@@ -410,7 +410,7 @@ def wheel(far=False):
     for p in parts:
         me=p.o.data;t=0
         for f in me.polygons:
-            c=f.center;r=Vector((0,c.y,c.z));t+=f.normal.dot(Vector((1.0,0,0))+ (r.normalized()*.6 if r.length>.3 else Vector()))*f.area
+            c=f.center;r=Vector((0,c.y,c.z));t+=f.normal.dot(Vector((-1.0 if p.o.name.startswith('back') else 1.0,0,0))+ (r.normalized()*.6 if r.length>.3 else Vector()))*f.area
         if t<0:me.flip_normals()
     if not far:inner.data.flip_normals()      # 차 안쪽을 보는 면
     return parts

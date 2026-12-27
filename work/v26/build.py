@@ -937,4 +937,7 @@ s=_light84(s)
 _sys.path.insert(0,str(r.parent.joinpath("ui85").resolve()))
 from ui85 import apply as _ui85
 s=_ui85(s)
+_sys.path.insert(0,str(r.parent.joinpath("scene86").resolve()))
+from scene86 import apply as _scene86
+s=_scene86(s)
 (r/'v26.html').write_text(s)

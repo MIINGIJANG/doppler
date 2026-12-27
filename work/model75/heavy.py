@@ -353,7 +353,7 @@ def truck():
     for q in (-1,1):
         for y in np.linspace(-3.6,1.6,9):S.append(pr('x',rect(y-.012,y+.012,1.14,3.6),q*(W-.0),q*1.6))
     S+=[pr('y',rect(-.01,.01,1.12,3.62),B-.3,B+.1)];sk.seam(S)
-    sk.band(pr('x',rect(-9,9,.9,1.13),-2,2),hexc(0x8d959c));sk.band(pr('x',rect(-9,9,3.62,3.9),-2,2),hexc(0x8d959c));P+=sk.done('detail',hexc(0xe9ecee))
+    sk.band(pr('x',rect(-9,9,.9,1.13),-2,2),hexc(0x8d959c));sk.band(pr('x',rect(-9,9,3.62,3.9),-2,2),hexc(0x8d959c));P+=sk.done('detail',hexc(0xe4e7e9),hexc(0x9da3a8))
     for q in (-1,1):
         for x in (.22,.62):P.append(Part('detail',box('bar',(q*x,B-.03,2.35),(.035,.035,2.4)),SILVER))
         P.append(Part('ruby',box('tl',(q*.92,B-.02,.80),(.34,.05,.12))));P.append(Part('detail',box('flap',(q*.95,B+.35,.45),(.45,.02,.5)),DARK))
