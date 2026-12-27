@@ -29,19 +29,19 @@ def grow(kind):
             for _ in range(3):a=U(0,6.28);limb(p,V((math.cos(a),math.sin(a),U(.35,.8))).normalized(),w*U(.75,1.05),.028,2)
         S.append((m,[.085*(1-.10*i) for i in range(9)],0));T.append((p,V((0,0,1)),2))
     return S,T,cr,R
-def cedar():
+def cedar(old=False):
     """히말라야시다: 곧은 줄기에서 층층이 뻗어 끝이 부드럽게 처지는 가지. 넓은 원뿔꼴"""
-    rr=random.Random(37);U=rr.uniform;S=[];T=[];cr=V((0,0,4.6));R=V((1.95,1.95,5.0));H=9.6
+    rr=random.Random(58 if old else 37);U=rr.uniform;S=[];T=[];cr=V((0,0,4.6));R=V((1.95,1.95,5.0));H=9.6
     S.append(([V((.03*math.sin(z*1.3),.03*math.cos(z),z)) for z in np.linspace(-.05,H-.3,8)],[.20*(1-z/(H+.4))+.02 for z in np.linspace(0,H-.3,8)],0));z=2.40;k=0
     while z<H-.45:
         L=1.96*(1-(z-2.40)/(H-2.15))**.86+.16;n=5 if z<7 else 4;o=k*.95;k+=1
         for i in range(n):
-            a=o+6.283*i/n+U(-.18,.18);l=L*(U(.92,1.10) if (i+k)%2 else U(.58,.86));d=V((math.cos(a),math.sin(a),0));at=lambda t:V((0,0,z))+d*(l*t)+V((0,0,.30*l*t-.62*l*t*t));S.append(([at(t) for t in (0,.35,.7,1)],[.045,.032,.02,.008],1))
+            a=o+6.283*i/n+U(-.18,.18);l=L*(U(.92,1.10) if (i+k)%2 else U(.58,.86))*((U(.45,1.22) if z<7.6 else U(.8,1.1)) if old else 1);d=V((math.cos(a),math.sin(a),0));at=lambda t:V((0,0,z))+d*(l*t)+V((0,0,.30*l*t-.62*l*t*t));S.append(([at(t) for t in (0,.35,.7,1)],[.045,.032,.02,.008],1))
             for t in np.linspace(.30,1.02,max(2,int(l*3.4))):
                 p=at(t);side=V((-d.y,d.x,0));w=.26+.36*(1-abs(t-.45))
                 T.append((p,(d*1.0+side*U(-.25,.25)+V((0,0,.10-.62*t))).normalized(),w))
                 for e in (-1,1):T.append((p,(d*.62+side*e*U(.75,1.05)+V((0,0,-.28-.30*t))).normalized(),w))
-        z+=U(.50,.66)
+        z+=U(.66,.92) if old else U(.50,.66)
     for q in range(7):T.append((V((0,0,H-1.0+q*.15)),V((U(-.5,.5),U(-.5,.5),.9)).normalized(),.3))
     return S,T,cr,R
 def boughs(T,cr,R,seed):
@@ -59,21 +59,21 @@ def boughs(T,cr,R,seed):
     # 멀리서는 가지 판을 하나 걸러 그린다. 여섯 칸씩 번갈아 담아 판이 반으로 잘리지 않게 한다
     B=np.array(I,'u4').reshape(-1,12);rr.shuffle(o:=list(range(len(B)//2*2)));I=np.concatenate([np.concatenate([B[a][:6],B[b][:6],B[a][6:],B[b][6:]]) for a,b in zip(o[::2],o[1::2])]).reshape(-1,3)
     return (np.array(P,'f4'),np.array(N,'f4'),np.array(C,'f4'),I)
-def cedar_core():
+def cedar_core(old=False):
     """가지 안쪽의 어두운 속. 빛이 새는 구멍을 막는다"""
-    rr=random.Random(9);deep=hexc(0x26351f);V_=[];F=[];n=9;z=2.0;m=0
+    rr=random.Random(19 if old else 9);deep=hexc(0x26351f);V_=[];F=[];n=9;z=2.0;m=0
     while z<9.1:
-        r=.86*(1-(z-2.0)/7.5)**.9+.05
+        r=(.62*(1+.35*math.sin(z*2.6)) if old else .86)*(1-(z-2.0)/7.5)**.9+.05
         for zz,k in ((z,1.0),(z+.62,.42)):
             for i in range(n):a=6.283*(i+.5*(m%2))/n;q=r*k*(1+.16*rr.uniform(-1,1));V_.append((q*math.cos(a),q*math.sin(a),zz-(.16 if k==1 and i%2 else 0)))
         b=len(V_)-2*n;F+=[(b+i,b+(i+1)%n,b+n+(i+1)%n,b+n+i) for i in range(n)];F.append(tuple(b+i for i in range(n))[::-1]);z+=.60;m+=1
     return Part('core',obj('core',V_,F,False),deep,flat=True,keep=True,ao=False)
 def tree(kind):
-    S,_,_,_=cedar() if kind=='cedar' else grow(kind);bark=hexc(0x6a5a4c);P=[]
+    S,_,_,_=cedar(kind=='cedar_old') if kind.startswith('cedar') else grow(kind);bark=hexc(0x6a5a4c);P=[]
     for path,rad,k in S:
         if k>2:continue
-        P.append(Part('bark',sweep('b',[tuple(p) for p in (path if kind!='cedar' or k<1 else path[::3])],rad if kind!='cedar' or k<1 else rad[::3],3 if kind=='cedar' and k else {-1:9,0:7,1:6}.get(k,3)),lambda p,n:tuple(a*(.8+.35*math.sin(p.z*23+p.x*31)*math.sin(p.y*41+p.z*7)) for a in bark)))
-    if kind=='cedar':P.append(cedar_core())
+        P.append(Part('bark',sweep('b',[tuple(p) for p in (path if kind[:5]!='cedar' or k<1 else path[::3])],rad if kind[:5]!='cedar' or k<1 else rad[::3],3 if kind[:5]=='cedar' and k else {-1:9,0:7,1:6}.get(k,3)),lambda p,n:tuple(a*(.8+.35*math.sin(p.z*23+p.x*31)*math.sin(p.y*41+p.z*7)) for a in bark)))
+    if kind[:5]=='cedar':P.append(cedar_core(kind=='cedar_old'))
     return P
 def cluster(items,cr,R,seed,size,n,flat=False):
     """잎 다발 판. 색 R, G는 그림 좌표, B는 수관 안쪽일수록 어둡다"""
@@ -90,14 +90,16 @@ def cluster(items,cr,R,seed,size,n,flat=False):
         I+=[(k_,k_+1,k_+2),(k_,k_+2,k_+3)]
     return (np.array(P,'f4'),np.array(N,'f4'),np.array(C,'f4'),np.array(I,'u4'))
 def leaves(kind):
-    if kind=='cedar':_,T,cr,R=cedar();return boughs(T,cr,R,5)
+    if kind[:5]=='cedar':_,T,cr,R=cedar(kind=='cedar_old');return boughs(T,cr,R,17 if kind=='cedar_old' else 5)
     _,T,cr,R=grow(kind);return cluster(T,cr,R,5,(.92 if kind=='round' else .80),440 if kind=='round' else 350)
 def shrub():
-    P=[];deep=hexc(0x1b2c16)
-    for x,y in((0,-.95),(.04,-.22),(-.02,.48)):P.append(Part('core',rbox('s',3,3,2,lambda a,b,c,x=x,y=y:(x+a*.24,y+b*.30,.22+c*.20),r=.6,edge=1),deep,angle=180))
+    P=[];deep=hexc(0x2c4524)
+    for x,y in((0,-.72),(.04,-.12),(-.02,.46)):P.append(Part('core',rbox('s',3,3,2,lambda a,b,c,x=x,y=y:(x+a*.20,y+b*.30,.16+c*.18),r=.6,edge=1),deep,angle=180))
     return P
 def shrub_leaves():
     rr=random.Random(3);T=[]
-    for i in range(120):
-        y=rr.uniform(-1.3,1.4);a=rr.uniform(-1.5,1.5);x=.42*math.sin(a);T.append((V((x*rr.uniform(.6,1),y,.18+.34*math.cos(a)*rr.uniform(.7,1))),V((math.sin(a),rr.uniform(-.4,.4),math.cos(a)+.2)).normalized(),2))
-    return cluster(T,V((0,.05,.15)),V((.62,1.65,.75)),8,.42,120)
+    for i in range(170):
+        y=rr.uniform(-1.42,1.46);a=rr.uniform(-1.5,1.5);x=.42*math.sin(a);T.append((V((x*rr.uniform(.6,1),y,.18+.34*math.cos(a)*rr.uniform(.7,1))),V((math.sin(a),rr.uniform(-.4,.4),math.cos(a)+.2)).normalized(),2))
+    for e in (-1,1):
+        for i in range(26):T.append((V((rr.uniform(-.38,.38),e*rr.uniform(1.18,1.42),rr.uniform(.05,.52))),V((rr.uniform(-.5,.5),e*1.,rr.uniform(-.1,.8))).normalized(),2))
+    return cluster(T,V((0,.0,.15)),V((.62,1.65,.75)),8,.42,222)

@@ -219,7 +219,7 @@ def tower():
 BUILD=dict(arcade=arcade,tower=tower,retail=retail,brick=brick,fins=fins,curtain=curtain,homes=homes,terrace=terrace)
 
 from plants import tree,leaves,shrub,shrub_leaves
-LEAVES=dict(cedar=lambda:leaves('cedar'),tree_round=lambda:leaves('round'),tree_tall=lambda:leaves('tall'),shrub=shrub_leaves)
+LEAVES=dict(cedar=lambda:leaves('cedar'),cedar_old=lambda:leaves('cedar_old'),tree_round=lambda:leaves('round'),tree_tall=lambda:leaves('tall'),shrub=shrub_leaves)
 def lamp():
     P=[];st=hexc(0x59646f);pts=[(1.35,0,0),(1.35,0,4.9)]+[(1.35-1.75*(1-math.cos(t)),0,4.9+1.47*math.sin(t)) for t in np.linspace(.15,1.5,8)]+[(-.75,0,6.37)]
     P.append(Part('metal',sweep('p',pts,[.085]*2+[.062]*(len(pts)-2),10),st));P.append(Part('metal',cylz((1.35,0),.15,0,.42,14),st));P.append(Part('metal',cylz((1.35,0),.21,0,.06,14),st))
@@ -253,7 +253,14 @@ def busstop():
     P.append(Part('metal',box('seat',(.30,-.6,.46),(.38,3.0,.05)),hexc(0xa87448),flat=True))
     for y in (-1.8,.6):P.append(Part('metal',box('leg',(.30,y,.22),(.30,.06,.44)),k,flat=True))
     P.append(Part('metal',box('ad',(.05,-W/2+.05,1.30),(1.10,.14,2.0)),k,flat=True))
-    for e in (-1,1):P.append(Part('sign',box('scr',(.05,-W/2+.05+e*.075,1.38),(.94,.01,1.62)),hexc(0x3f9ab8),flat=True,keep=True,ao=False))
+    # 광고판: 지어낸 단풍 걷기 행사 그림. 하늘, 해, 산 세 겹, 글자
+    ax=.05;az=1.38
+    for e in (-1,1):
+        q=lambda pts,d,c,e=e:P.append(Part('metal',prism('ad',[(ax+e*u*-1,az+v) for u,v in pts],'y',min(0,e*d)-W/2+.05+(e*.070),max(0,e*d)-W/2+.05+(e*.070)),hexc(c),flat=True,keep=True,ao=False,occlude=False))
+        q([(-.47,-.81),(.47,-.81),(.47,.81),(-.47,.81)],.004,0xe9b98a);q([(-.47,.25),(.47,.25),(.47,.81),(-.47,.81)],.006,0xd98f5c)
+        q([(.18+.13*math.cos(t),.40+.13*math.sin(t)) for t in np.linspace(0,6.283,17)[:-1]],.008,0xfff0cf)
+        q([(-.47,.02),(-.30,.22),(-.12,.10),(.10,.34),(.30,.12),(.47,.24),(.47,-.81),(-.47,-.81)],.010,0xa5543c);q([(-.47,-.18),(-.20,.02),(.06,-.16),(.28,-.02),(.47,-.14),(.47,-.81),(-.47,-.81)],.012,0x74342d);q([(-.47,-.42),(-.10,-.28),(.22,-.42),(.47,-.32),(.47,-.81),(-.47,-.81)],.014,0x32262a)
+        for t,z_,sz,co in (('단풍길 걷기',.62,.13,0xfffaf0),('11월 7일 토요일',-.60,.075,0xf4dcb8)):P.append(Part('metal',facing(text(t,sz,lambda u,v,z_=z_,e=e:(ax-e*u*-1*-1 if 0 else ax+(u if e<0 else -u),-W/2+.05+e*.088,az+z_+v),(1,1,1)),(0,e,0)),hexc(co),flat=True,keep=True,occlude=False,ao=False))
     P.append(Part('metal',box('led',(-.55,1.4,2.28),(.10,1.10,.34)),hexc(0x11161a),flat=True))
     for t,c,z in (('3분 뒤 도착',0xffb43a,2.35),('여유',0x7be08a,2.20)):P.append(Part('sign',facing(text(t,.13,lambda u,v,z=z:(-.605,1.4-u,z+v),(1,1,1)),(-1,0,0)),hexc(c),flat=True,keep=True,occlude=False,ao=False))
     P.append(Part('sign',facing(text('버스정류장',.17,lambda u,v:(-.98,-u,2.55+v),(1,1,1)),(-1,0,0)),(1,1,1),flat=True,keep=True,occlude=False,ao=False))
@@ -338,13 +345,5 @@ def jetfan():
     for y in (-1.38,1.38):P.append(Part('metal',prism('d',[(.32*math.cos(2*math.pi*i/14),.32*math.sin(2*math.pi*i/14)) for i in range(14)],'y',y-.01,y+.01),hexc(0x22262a),flat=True,keep=True))
     for y in (-.9,.9):P.append(Part('metal',box('h',(0,y,.62),(.08,.10,.46)),hexc(0x5d666d)))
     return P
-def person():
-    """걷는 사람. 겉옷(wall)은 자리마다 색이 바뀌고, 다리와 팔은 화면에서 흔든다. 앞은 +y"""
-    P=[];skin=hexc(0xc99a7c);hair=hexc(0x1d1815);pant=hexc(0x2a3038);shoe=hexc(0x15171a)
-    P.append(Part('wall',rbox('torso',4,3,5,lambda a,b,c:(a*(.175+.045*ss(-.2,.9,c)-.07*ss(.80,1,c)),b*(.105+.02*c-.03*ss(.8,1,c))-.01,1.16+c*.31),r=.4,edge=1),(1,1,1)))
-    for q in (-1,1):
-        P.append(Part('wall',sweep('arm',[(q*.225,0,1.43),(q*.262,-.01,1.20),(q*.265,.05,.97)],[.058,.048,.038],5),(1,1,1)));P.append(Part('trim',rbox('hand',3,3,3,lambda a,b,c:(q*.265+a*.028,.07+b*.035,.92+c*.05),r=.5,edge=1),skin))
-        P.append(Part('trim',sweep('leg',[(q*.092,0,.93),(q*.10,.015,.50),(q*.10,-.02,.09)],[.092,.066,.050],5),pant));P.append(Part('trim',rbox('shoe',3,4,3,lambda a,b,c:(q*.10+a*.046,.045+b*.13,.045+c*.045),r=.4,edge=1),shoe))
-    P.append(Part('trim',sweep('neck',[(0,0,1.44),(0,.01,1.55)],.05,6),skin));P.append(Part('trim',rbox('head',3,3,3,lambda a,b,c:(a*.078,.015+b*.095,1.63+c*.115),r=.7,edge=1),skin));P.append(Part('trim',rbox('hair',3,3,2,lambda a,b,c:(a*.088,-.008+b*.098,1.685+c*.082),r=.7,edge=1),hair))
-    return P
-PROPS=dict(person=person,busstop=busstop,guide=guide,scooter=scooter,cabinet=cabinet,railcar=railcar,railpier=railpier,cedar=lambda:tree('cedar'),tree_round=lambda:tree('round'),tree_tall=lambda:tree('tall'),shrub=shrub,lamp=lamp,bench=bench,planter=planter,signal_pole=signal_pole,signal_head=signal_head,jetfan=jetfan)
+from people import person
+PROPS=dict(person=lambda:person('man'),person_w=lambda:person('woman'),person_s=lambda:person('student'),person_o=lambda:person('office'),busstop=busstop,guide=guide,scooter=scooter,cabinet=cabinet,railcar=railcar,railpier=railpier,cedar=lambda:tree('cedar'),cedar_old=lambda:tree('cedar_old'),tree_round=lambda:tree('round'),tree_tall=lambda:tree('tall'),shrub=shrub,lamp=lamp,bench=bench,planter=planter,signal_pole=signal_pole,signal_head=signal_head,jetfan=jetfan)

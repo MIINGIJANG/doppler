@@ -92,4 +92,12 @@ if __name__=='__main__':
         else:shells=[f(.27 if name in('amb','fire') else .36) for f in heavy.SHELLS]
         for g,q in wrap(shells,m,p,s,name).items():
             for k,v in zip('pnci',q):d[f'far_{g}/{k}']=v
+    if name.startswith('person'):
+        # 멀리 있는 사람. 부위마다 따로 줄여 틈이 생기지 않게 한다
+        clear();q=street.PROPS[name]();q=[x for x in q if not x.o.name.startswith(('nose','ear','sole','tie','strap','pocket','peak','fringe','cup','eye','brow','lip'))]
+        for x in q:
+            n=len(x.o.data.polygons)
+            if n>30:k=x.o.modifiers.new('d','DECIMATE');k.ratio=max(.20,24/n);x.o.data=bpy.data.meshes.new_from_object(x.o.evaluated_get(bpy.context.evaluated_depsgraph_get()));x.o.modifiers.clear();x.o.data.shade_smooth()
+        for g,v_ in bake(q,rays=16,reach=1.).items():
+            for k,v in zip('pnci',v_):d[f'far_{g}/{k}']=v
     np.savez_compressed(dst,**TEX,meta=json.dumps({k:v for k,v in meta.items() if isinstance(v,(int,float,str))}),**d);print(name,tris(m),{k:len(v) for k,v in d.items() if k.endswith('/i')})

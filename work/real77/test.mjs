@@ -12,7 +12,7 @@ const maps=fs.readdirSync(new URL('maps/',import.meta.url)).filter(f=>/jpg|webp/
 assert.deepEqual(maps,['day.jpg','dusk.jpg','lane.jpg','leaf.webp','road.jpg','road_n.jpg','walk.jpg','walk_n.jpg','wall.jpg','wall_n.jpg'])
 for(const f of maps)assert(html.includes(fs.readFileSync(new URL('maps/'+f,import.meta.url)).toString('base64')),f+' is not the packed one')
 assert(!/src=["']https?:|fetch\(["']https?:|\.src=["']https?:/.test(html),'pictures and code must not load from the network')
-assert(html.length<12_000_000,'page too heavy '+html.length)
+assert(html.length<13_000_000,'page too heavy '+html.length)
 const drawing=['maps.js','world.js','car.js','street.js','road.js','pane.js','leaf.js','light.js','finish.js'].map(read).join('\n')
 assert(!/truth|estimate|detected|confidence|liveDir|emergency/.test(drawing),'drawing code must not read detection or simulated positions')
 

@@ -925,4 +925,7 @@ s=_street80(s)
 _sys.path.insert(0,str(r.parent.joinpath("cars81").resolve()))
 from cars81 import apply as _cars81
 s=_cars81(s)
+_sys.path.insert(0,str(r.parent.joinpath("scene82").resolve()))
+from scene82 import apply as _scene82
+s=_scene82(s)
 (r/'v26.html').write_text(s)
