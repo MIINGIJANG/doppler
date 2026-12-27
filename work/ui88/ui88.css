@@ -1,0 +1,5 @@
+/* 개발판 88 · 어두운 화면의 고른 단추, 다시보기 화면 */
+[data-appearance=dark] .rb-choice[aria-pressed=true],[data-appearance=dark] #pickRoute .rb-choice[aria-pressed=true]{background:#1f5fd6;color:#fff}
+@media(max-height:500px) and (min-width:560px) and (max-width:1030px) and (orientation:landscape){
+ [data-im] .hero:has(#driveView:not([hidden])) .card.live{height:calc(100svh - 62px)!important;min-height:0!important;overflow:hidden}
+}

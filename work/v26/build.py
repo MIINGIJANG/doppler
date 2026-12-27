@@ -943,4 +943,7 @@ s=_scene86(s)
 _sys.path.insert(0,str(r.parent.joinpath("shops87").resolve()))
 from shops87 import apply as _shops87
 s=_shops87(s)
+_sys.path.insert(0,str(r.parent.joinpath("ui88").resolve()))
+from ui88 import apply as _ui88
+s=_ui88(s)
 (r/'v26.html').write_text(s)
