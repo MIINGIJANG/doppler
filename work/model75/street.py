@@ -69,7 +69,7 @@ class Building:
             for z in (.42,2.25,h-.87):F.box(x+.34,x+.43,a+.2,b-.2,z-.03,z+.03,'r')
             for y in np.linspace(a+.2,b-.2,4)[1:-1]:F.box(x+.36,x+.43,y-.025,y+.025,.42,h-.85,'rtd')
             S=s.g('trim',hexc(tint));S.box(x-.16,x+.5,a+.22,b-.22,h-.84,h-.14,'r')
-            s.lit.append((name,a+w/2,h-.49,x-.165))
+            s.lit.append((name,a+w/2,h-.49,x-.200))
             if canopy:
                 C=s.g('trim',hexc(canopy[k%len(canopy)]));yy=np.linspace(a+.25,b-.25,9)
                 W2=s.g('trim',hexc(0xf1eee7))
@@ -114,7 +114,7 @@ def board(b,name,y0,y1,z0,z1,color,ink=0xffffff,x=0,size=None):
         w=(y1-y0)*b.r.choice((0,0,.06,.12,.18));e=b.r.random();y0+=w*e;y1-=w*(1-e);k=(z1-z0)*b.r.choice((0,.10,.22,.30));z1-=k*.5;z0+=k*.5;x-=b.r.choice((0,0,.05,.12))
         old=b.r.choice((0,.10,.22,.34));m=lambda v:int(v+(150-v)*old);color=(m(color>>16&255)<<16)|(m(color>>8&255)<<8)|m(color&255)
     S=b.g('trim',hexc(color));S.box(x-.20,0 if size is None else x,y0,y1,z0,z1,'r');E=b.g('trim',hexc(0xd9dad6));E.box(x-.21,x-.19,y0,y1,z1-.03,z1+.02,'r');k=size or min((z1-z0)*.70,(y1-y0)/(len(name)*.98))
-    b.front.append((name,k,(y0+y1)/2,(z0+z1)/2,x-.212,ink))
+    b.front.append((name,k,(y0+y1)/2,(z0+z1)/2,x-.240,ink))
 def stair(b,y0,y1,z0,z1,floor,wall):
     """계단실: 좁은 세로 창"""
     W=b.g(*wall);W.box(-.16,.02,y0,y1,z0,z1+.9,'r');m=(y0+y1)/2;G=b.g('pane',(.75,.92,0));F=b.g('trim',hexc(0x59646c));z=z0+.6
