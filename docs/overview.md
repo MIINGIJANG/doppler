@@ -13,6 +13,7 @@
 
 | Revision date <img width="10%"> | Version # <img width="10%"> | Description <img width="10%"> | Author <img width="10%"> |
 | --- | --- | --- | --- |
+| 2026년 12월 27일 일요일 <img height="50"> | v1.4 (개발판 77) | 실제 하늘 사진과 구운 재질, 반사, 나무, 자동 화질 조절 | 장민기 |
 | 2026년 12월 27일 일요일 <img height="50"> | v1.3 (개발판 76) | 낮은 시점, 차 실내와 유리, 밤 장면, 방향별 경고 빛, 가로 화면 | 장민기 |
 | 2026년 12월 27일 일요일 <img height="50"> | v1.2 (개발판 75) | Blender 차량·거리 모델, 화면 구성 전면 개편 | 장민기 |
 | 2026년 12월 21일 월요일 <img height="50"> | v1.1 (개발판 64) | 장면·조명·교통 움직임 개선 | 장민기 |
@@ -26,8 +27,9 @@
 
 | 항목 | 내용 |
 |------|------|
-| 실행본 | `Doppler-v24-3D.html` (HTML·CSS·JavaScript 한 파일, 약 6MB) |
+| 실행본 | `Doppler-v24-3D.html` (HTML·CSS·JavaScript 한 파일, 약 11MB) |
 | 3D | three.js (MIT)를 파일 안에 포함 |
+| 하늘 사진 | Poly Haven의 Blouberg Sunrise 2, Venice Sunset (CC0) |
 | 소리 분석 | FFT 기반 분석기와 차 안 마이크 2개 패턴 모델 (브라우저 안에서 실행) |
 | 빌드 | Python 3 (`work/v26/build.py`), 검사는 `work/motion64/test.cjs` |
 | 테스트 | 통합본 재빌드 일치 확인 + 구문·설정 검사 (GitHub Actions) |

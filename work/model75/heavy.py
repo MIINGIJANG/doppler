@@ -19,14 +19,14 @@ def side_text(s,size,q,body,y,z,color):
     """옆면 곡면에 쏘아 붙인 글자"""
     body.data.calc_loop_triangles();t=BVHTree.FromPolygons([v.co.copy() for v in body.data.vertices],[tuple(k.vertices) for k in body.data.loop_triangles])
     def at(u,v):
-        h=t.ray_cast(Vector((q*4,y+q*u,z+v)),Vector((-q,0,0)));return (h[0].x+q*.008 if h[0] else q*1.2,y+q*u,z+v)
+        h=t.ray_cast(Vector((q*4,y+q*u,z+v)),Vector((-q,0,0)));return (h[0].x+q*.014 if h[0] else q*1.2,y+q*u,z+v)
     o=text(s,size,at,color);return Part('detail',facing(o,(q,0,0)),color,flat=True,keep=True,occlude=False,ao=False)
 
 def hood_text(s,size,body,y,color):
     """앞에서 바로 읽히도록 보닛에 내려 붙인 글자"""
     body.data.calc_loop_triangles();t=BVHTree.FromPolygons([v.co.copy() for v in body.data.vertices],[tuple(k.vertices) for k in body.data.loop_triangles])
     def at(u,v):
-        h=t.ray_cast(Vector((-u,y-v*1.5,5)),Vector((0,0,-1)));return (-u,y-v*1.5,(h[0].z if h[0] else 1.2)+.010)
+        h=t.ray_cast(Vector((-u,y-v*1.5,5)),Vector((0,0,-1)));return (-u,y-v*1.5,(h[0].z if h[0] else 1.2)+.034)
     return Part('detail',facing(text(s,size,at,color),(0,0,1)),color,flat=True,keep=True,occlude=False,ao=False)
 def slab(name,n,y0,y1,z0,z1,w,r=.10,top=None,front=0,back=0,lean=.0,plan=0):
     """앞뒤가 다르게 기운 둥근 상자. top은 (y,z) 곡선"""
@@ -110,10 +110,20 @@ def clip(p,a,b):
 def grille(y,z0,z1,w,n,out,color=TRIM):
     for i in range(n):out.append(Part('detail',box('g',(0,y,z0+(z1-z0)*(i+.5)/n),(w,.03,(z1-z0)/n*.45)),color,flat=True))
 
+def wipers(b,L):
+    b.data.calc_loop_triangles();t=BVHTree.FromPolygons([v.co.copy() for v in b.data.vertices],[tuple(k.vertices) for k in b.data.loop_triangles]);P=[]
+    for (x0,y0),(x1,y1) in L:
+        pts=[]
+        for k in np.linspace(0,1,9):
+            x,y=x0+(x1-x0)*k,y0+(y1-y0)*k;h=t.ray_cast(Vector((x,y,5)),Vector((0,0,-1)))[0]
+            if h:pts.append((x,y+.012,h.z+.022))
+        P.append(Part('detail',sweep('wp',pts,.011,5),DARK))
+    return P
+
 def ambulance():
     W=1.02;ax=(2.0,-1.55);R=.39;F=2.86;B=-2.86
     top=[(-2.9,2.56),(-2.4,2.62),(.7,2.64),(1.05,2.58),(1.40,2.30),(1.78,1.86),(2.14,1.42),(2.30,1.27),(2.55,1.18),(2.9,1.02)]
-    b=slab('amb',(16,44,17),B,F,.30,2.62,W,r=.12,top=top,front=.24,back=.02,lean=.06,plan=.06)
+    b=slab('amb',(16,44,17),B,F,.30,2.62,W,r=.19,top=top,front=.26,back=.03,lean=.085,plan=.07)
     sk=Skin(b,arches(ax,R,W),wheels=[(y,R) for y in ax])
     sk.pocket('glass',pr('z',[(.86*k,2.16-.08*k*k) for k in np.linspace(1,-1,13)]+[(.76*k,1.30+.06*k*k) for k in np.linspace(-1,1,13)],1.30,3))
     for q in (-1,1):
@@ -130,7 +140,6 @@ def ambulance():
     g=.007;S=[]
     S+=door([(.82,.50),*archedge(2.0,R,.50,.88),(2.09,1.02),(2.11,1.24),(1.97,1.53),(1.445,2.17),(.82,2.17)],.05)
     S+=door([(-.34,.50),(.74,.50),(.74,2.25),(-.34,2.25)],.10,(1,))
-    for q in (-1,1):S.append(pr('x',rect(-1.55,-.42,2.30-g,2.30+g),q*.8,q*1.4))
     S+=[pr('y',rect(-g,g,.52,2.32),B-.3,B+.25),pr('y',rect(-.88,.88,2.32-g,2.32+g),B-.3,B+.25)]
     for q in (-1,1):S.append(pr('y',rect(q*.88-g,q*.88+g,.52,2.32),B-.3,B+.25))
     sk.seam(S)
@@ -150,7 +159,9 @@ def ambulance():
     for box_ in (pr('y',rect(-1.3,1.3,0,.46),F-.8,F+.4),pr('y',rect(-1.3,1.3,0,.52),B-.4,B+.5),pr('x',rect(-2.4,2.2,0,.44),-1.4,1.4)):sk.band(box_,TRIM)
     P=sk.done()
     P+=liners(ax,R,W)+mirrors(1.20,1.72,1.52)
-    P.append(hood_text('구급차',.30,b,2.37,RED))
+    P.append(hood_text('구급차',.20,b,2.40,RED))
+    # 와이퍼 두 개
+    P+=wipers(b,[((.62,2.10),(.02,1.90)),((-.10,2.12),(-.70,1.90))])
     fy=lambda x:F-.24*(abs(x)/W)**2.2
     for z,w in ((.715,.60),(.77,.62),(.825,.64)):P.append(Part('detail',sweep('sl',[(x,fy(x)-.006,z) for x in np.linspace(-w,w,9)],.011,5),SILVER))
     P.append(Part('detail',box('pl',(0,F+.004,.43),(.50,.03,.105)),PLATE,flat=True))

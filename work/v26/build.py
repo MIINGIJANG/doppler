@@ -910,4 +910,7 @@ s=_scene76(s)
 _sys.path.insert(0,str(r.parent.joinpath("ui76").resolve()))
 from ui76 import apply as _ui76
 s=_ui76(s)
+_sys.path.insert(0,str(r.parent.joinpath("real77").resolve()))
+from real77 import apply as _real77
+s=_real77(s)
 (r/'v26.html').write_text(s)

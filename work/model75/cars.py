@@ -5,7 +5,7 @@ DARK=hexc(0x15191f);PILLAR=hexc(0x3a434d);TRIM=hexc(0x262c34);SILVER=hexc(0xb9c2
 
 SPEC={
  # 낮고 긴 패스트백. 내 차
- 'sedan':dict(tag='도 플러 76',L=2.39,W=.955,front=1.45,rear=-1.456,R=.376,
+ 'sedan':dict(tag='도 플러 77',L=2.39,W=.955,front=1.45,rear=-1.456,R=.376,
   top=[(-2.42,.915),(-2.30,.955),(-2.0,.955),(-1.5,.955),(-.8,.94),(.4,.935),(1.0,.935),(1.5,.92),(2.0,.84),(2.42,.715)],
   bottom=[(-2.42,.36),(-2.1,.24),(-1.6,.19),(1.6,.18),(2.1,.2),(2.42,.27)],
   plan=[(-2.42,.86),(-2.1,.925),(-1.45,.965),(-.5,.945),(.5,.94),(1.45,.955),(2.0,.90),(2.42,.79)],
@@ -219,10 +219,10 @@ def car(kind):
     hz0=float(curve(s['top'],L-.12))
     for q in (-1,1):hl.append(prism('headl',[(q*x,z) for x,z in [(.36,hz0-.150),(1.2,hz0-.095),(1.2,hz0-.010),(.60,hz0-.050),(.36,hz0-.105)]],'y',L-.62,L+.4))
     low=[]
-    v=s['valance'];low.append(prism('valance',roundpoly([(-.50,.05),(.50,.05),(.46,v),(-.46,v)],.05),'y',-L-.3,-L+.80))
+    v=s['valance']+.055;low.append(prism('valance',roundpoly([(-.86,.05),(.86,.05),(.86,v-.115),(.70,v-.07),(.50,v),(-.50,v),(-.70,v-.07),(-.86,v-.115)],.03),'y',-L-.3,-L+.62))
     gz=float(curve(s['bottom'],L-.05))
-    low.append(prism('intake',roundpoly([(-.60,gz+.035),(.60,gz+.035),(.52,gz+.15),(-.52,gz+.15)],.03),'y',L-.40,L+.4))
-    for q in (-1,1):low.append(prism('duct',[(q*x,z) for x,z in roundpoly([(Wd*.66,gz+.06),(Wd*.79,gz+.085),(Wd*.77,gz+.21),(Wd*.70,gz+.20)],.02)],'y',L-.42,L+.4))
+    low.append(prism('intake',roundpoly([(-.66,gz+.030),(.66,gz+.030),(.55,gz+.175),(-.55,gz+.175)],.03),'y',L-.40,L+.4))
+    for q in (-1,1):low.append(prism('duct',[(q*x,z) for x,z in roundpoly([(Wd*.765,gz+.075),(Wd*.81,gz+.10),(Wd*.80,gz+.285),(Wd*.735,gz+.255)],.012)],'y',L-.42,L+.4))
     pz=s['plate'];pl=[prism('platep',roundpoly([(-.30,pz-.075),(.30,pz-.075),(.30,pz+.075),(-.30,pz+.075)],.02),'y',-L-.3,-L+.42)]
     skin=boolean(skin,tl+hl+low+pl)
     if kind=='suv':
@@ -275,7 +275,17 @@ def car(kind):
     for q in (-1,1):parts.append(Part('detail',boolean(rim,[ribbon(openloop(loop),.0095,q*.30,q*1.3)],'INTERSECT'),hexc(0x0b0e12),src=cab))
     # 번호판
     y=min(v.co.y for v in body.data.vertices if abs(v.co.z-pz)<.12 and abs(v.co.x)<.3)
-    parts.append(Part('detail',box('platef',(0,y+.030,pz),(.53,.018,.125)),DARK,flat=True))
+    parts.append(Part('detail',box('platef',(0,y+.052,pz),(.58,.045,.142)),DARK,flat=True))
+    # 뒤 반사판, 앞 번호판과 흡기구 살
+    vz=s['valance']-.045
+    rl=boolean(core,[prism('rf',[(q*a,b) for a,b in ((.545,vz-.014),(.79,vz-.052),(.79,vz-.030),(.545,vz+.010))],'y',-L-.3,-L+.45) for q in (1,)],'INTERSECT');parts.append(Part('ruby',shrink(rl,-.004),src=body));parts.append(Part('ruby',mirror(parts[-1].o)))
+    fy=lambda x,z:max([v.co.y for v in body.data.vertices if abs(v.co.z-z)<.09 and abs(v.co.x-x)<.10] or [L-.05])
+    fz=float(curve(s['bottom'],L-.05))+.105;yf=fy(0,fz)
+    for k in range(4):
+        zz=fz-.052+.034*k;parts.append(Part('detail',sweep('gr',[(x,fy(abs(x),fz)-.030-.02*abs(x),zz) for x in np.linspace(-.52,.52,9)],.0065,5),hexc(0x2b3036)))
+    parts.append(Part('detail',box('fpf',(0,yf+.004,fz+.115),(.55,.022,.130)),DARK,flat=True));parts.append(Part('detail',box('fp',(0,yf+.012,fz+.115),(.52,.02,.110)),PLATE,flat=True))
+    from heavy import text,facing
+    parts.append(Part('detail',facing(text(s['tag'],.088,lambda u,v:(-u,yf+.0235,fz+.115+v),hexc(0x1b2430)),(0,1,0)),hexc(0x1b2430),flat=True,keep=True,occlude=False,ao=False))
     parts.append(Part('detail',box('plate',(0,y+.028,pz),(.50,.02,.105)),PLATE,flat=True))
     from heavy import rear_text
     parts.append(rear_text(s['tag'],.088,y+.0165,pz,hexc(0x1b2430)))

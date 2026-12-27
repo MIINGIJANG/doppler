@@ -11,13 +11,15 @@
 
 ## 2026-12-27 개발 브랜치
 
-[인수인계와 빌드 방법](CLAUDE.md) · [주행 화면](work/qa76/drive.jpg) · [통합 검사](work/qa73/verify.sh)
+[인수인계와 빌드 방법](CLAUDE.md) · [주행 화면](work/qa77/drive.jpg) · [통합 검사](work/qa73/verify.sh)
+
+주행 장면을 실사에 가깝게 바꿨어요. 실제 하늘 사진의 빛을 쓰고, 차 도장과 유리에 거리가 비치며, 도로에는 금과 닳은 차선이, 나무에는 가지와 잎이 있어요. 기기가 버거워하면 화질을 스스로 낮춰요.
 
 낮은 시점에서 거리와 차 실내가 보이도록 장면을 다시 만들었고, 경고 빛은 사이렌이 들리는 쪽에만 켜져요. 어두운 화면을 켜면 거리도 밤이 되고, 휴대폰을 가로로 눕히면 장면과 결과가 나란히 보여요.
 
 차량 8종과 건물, 나무, 가로 시설을 Blender로 새로 만들고 하늘과 빛을 바꿨어요. 휴대폰 첫 화면에서 도로 장면, 감지 결과, 재생 버튼이 함께 보이도록 화면을 다시 짰어요.
 
-<img src="work/qa76/start.jpg" width="240"> <img src="work/qa76/drive.jpg" width="240"> <img src="work/qa76/dark.jpg" width="240">
+<img src="work/qa77/start.jpg" width="240"> <img src="work/qa77/drive.jpg" width="240"> <img src="work/qa77/dark.jpg" width="240">
 
 카메라와 터널 조명, 내비게이션, 교통 흐름, 구급차 양보, 경고 재확인도 함께 업데이트했어요.
 

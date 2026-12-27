@@ -186,46 +186,8 @@ def tower():
     T.box(-1.8,.3,-2.6,2.6,3.7,3.95);b.ends(h1,F,H,frame=0x8fa1ad,cols=(1.6,4.3,7.0,9.7),w=1.15,lit=.45);b.roof(h,1);return b.parts(),h+.6
 BUILD=dict(arcade=arcade,tower=tower,retail=retail,brick=brick,fins=fins,curtain=curtain,homes=homes,terrace=terrace)
 
-def blob(c,r,seed,sub=2,sq=(1,1,1),amp=.16):
-    bm=bmesh.new();bmesh.ops.create_icosphere(bm,subdivisions=sub,radius=1);rr=random.Random(seed);ph=[rr.uniform(0,6.28) for _ in range(6)]
-    for v in bm.verts:
-        p=v.co;k=1+amp*(math.sin(4.1*p.x+ph[0])*math.cos(3.7*p.y+ph[1])+.6*math.sin(7.3*p.z+5*p.x+ph[2])*math.cos(6.1*p.y+ph[3]))
-        v.co=Vector((c[0]+p.x*r*k*sq[0],c[1]+p.y*r*k*sq[1],c[2]+p.z*r*k*sq[2]))
-    me=bpy.data.meshes.new('b');bm.to_mesh(me);bm.free();me.shade_smooth();o=bpy.data.objects.new('b',me);bpy.context.scene.collection.objects.link(o);return o
-def cards(centers,seed,size,n,tone,down=.0):
-    """잎 다발 판. 색의 R, G가 텍스처 좌표이고 B가 밝기다. 법선은 수관 중심에서 바깥으로 향한다"""
-    rr=random.Random(seed);P=[];N=[];C=[];I=[];g=(1+5**.5)/2;tot=sum(R.x*R.y+R.z*R.x for _,R in centers);lo=min(c.z-R.z for c,R in centers);hi=max(c.z+R.z for c,R in centers)
-    mid=sum((c for c,_ in centers),Vector())/len(centers)
-    for c,R in centers:
-        m=max(4,round(n*(R.x*R.y+R.z*R.x)/tot))
-        for i in range(m):
-            z=1-2*(i+.5)/m;a=2*math.pi*i/g+rr.random()*.5;q=math.sqrt(1-z*z);d=Vector((q*math.cos(a),q*math.sin(a),z));p=c+Vector((d.x*R.x,d.y*R.y,d.z*R.z))*(.74+.30*rr.random()**1.5+(.16 if rr.random()<.12 else 0))
-            # 다른 덩어리 속에 묻힌 잎은 버린다
-            if any(((p-e)[0]/S.x)**2+((p-e)[1]/S.y)**2+((p-e)[2]/S.z)**2<.45 for e,S in centers if e!=c):continue
-            f=(d+Vector((rr.uniform(-.7,.7),rr.uniform(-.7,.7),rr.uniform(-.5,.7)))).normalized();u=f.cross(Vector((0,0,1)));u=u.normalized() if u.length>.05 else Vector((1,0,0));v=u.cross(f);w=rr.uniform(0,6.28);u,v=u*math.cos(w)+v*math.sin(w),v*math.cos(w)-u*math.sin(w)
-            s=size*rr.uniform(.78,1.2);out=((p-mid).normalized()*.55+d*.6+Vector((0,0,.25))).normalized()
-            h=(p.z-lo)/(hi-lo);b=min(1,max(.12,.34+.48*h+.16*d.z+rr.uniform(-.09,.09)));k=len(P)
-            for x,y in ((-1,-1),(1,-1),(1,1),(-1,1)):P.append(tuple(p+u*x*s+v*y*s));N.append(tuple((out+(u*x+v*y)*.32).normalized()));C.append(((x+1)/2,(y+1)/2,b))
-            I+=[(k,k+1,k+2),(k,k+2,k+3)]
-    return (np.array(P,'f4'),np.array(N,'f4'),np.array(C,'f4'),np.array(I,'u4'))
-def crown(kind):
-    rr=random.Random(4 if kind=='round' else 9);V=Vector
-    if kind=='round':return [(V((0,0,4.55)),V((1.25,1.25,1.15))),(V((.95,.25,4.05)),V((.95,.95,.80))),(V((-.85,.55,4.15)),V((.98,.92,.82))),(V((-.25,-.95,4.0)),V((1.0,.90,.80))),(V((.25,.90,3.80)),V((.85,.85,.66))),(V((.62,-.62,4.75)),V((.80,.80,.72)))]
-    return [(V((0,0,3.25)),V((.88,.88,.85))),(V((.22,.12,4.15)),V((.96,.92,.90))),(V((-.20,-.16,4.95)),V((.86,.88,.90))),(V((.08,.05,5.75)),V((.62,.62,.82))),(V((-.42,.35,3.85)),V((.66,.66,.72))),(V((.35,-.42,3.55)),V((.62,.62,.66)))]
-def tree(kind):
-    P=[];bark=hexc(0x7a6552);tr=1.0 if kind=='round' else .85;K=crown(kind);deep=hexc(0x2c4a24 if kind=='round' else 0x284629)
-    P.append(Part('bark',sweep('t',[(0,0,-.05),(.03,.02,.9),(.0,.05,1.9),(.05,0,2.9),(0,0,3.8)],[.17*tr,.12*tr,.10*tr,.08*tr,.04],8),bark))
-    for i,(c,R) in enumerate(K[1:]):
-        z=1.9+.16*i;P.append(Part('bark',sweep('br',[(0,0,z),tuple(Vector((c.x*.35,c.y*.35,(z+c.z)/2-.1))),tuple(c)],[.06,.045,.02],5),bark))
-    # 안쪽을 채우는 어두운 수관
-    for i,(c,R) in enumerate(K):P.append(Part('core',blob(c,1.0,i+5,2 if i==0 else 1,tuple(R*.74),.16),lambda p,n:tuple(a*(.55+.55*max(0,min(1,(p.z-2.9)/2.8))) for a in deep),angle=180))
-    return P
-LEAVES=dict(tree_round=lambda:cards(crown('round'),3,.34,430,None),tree_tall=lambda:cards(crown('tall'),5,.31,400,None),
- shrub=lambda:cards([(Vector((0,-.95,.42)),Vector((.50,.50,.38))),(Vector((.04,-.22,.46)),Vector((.54,.54,.42))),(Vector((-.02,.48,.43)),Vector((.50,.52,.39))),(Vector((.02,1.06,.38)),Vector((.44,.44,.34)))],8,.20,130,None))
-def shrub():
-    P=[];deep=hexc(0x2c4d26)
-    for i,(x,y,r) in enumerate([(0,-.95,.46),(.04,-.22,.50),(-.02,.48,.46),(.02,1.06,.41)]):P.append(Part('core',blob((x,y,.38),r,i+31,1,(1.0,1.0,.74),.10),lambda p,n:tuple(a*(.6+.6*max(0,min(1,p.z/.8))) for a in deep),angle=180))
-    return P
+from plants import tree,leaves,shrub,shrub_leaves
+LEAVES=dict(tree_round=lambda:leaves('round'),tree_tall=lambda:leaves('tall'),shrub=shrub_leaves)
 def lamp():
     P=[];st=hexc(0x59646f);pts=[(1.35,0,0),(1.35,0,4.9)]+[(1.35-1.75*(1-math.cos(t)),0,4.9+1.47*math.sin(t)) for t in np.linspace(.15,1.5,8)]+[(-.75,0,6.37)]
     P.append(Part('metal',sweep('p',pts,[.085]*2+[.062]*(len(pts)-2),10),st));P.append(Part('metal',cylz((1.35,0),.15,0,.42,14),st));P.append(Part('metal',cylz((1.35,0),.21,0,.06,14),st))
@@ -246,7 +208,7 @@ def bench():
 def planter():
     P=[];g=hexc(0xb9bfc2)
     for q in (-1,1):P.append(Part('metal',box('a',(q*.96,0,.12),(.14,5.6,.24)),g,flat=True));P.append(Part('metal',box('b',(0,q*2.73,.12),(1.8,.14,.24)),g,flat=True))
-    P.append(Part('metal',box('soil',(0,0,.13),(1.8,5.34,.16)),hexc(0x4d6a35),flat=True,ao=False))
+    P.append(Part('metal',box('soil',(0,0,.13),(1.8,5.34,.16)),hexc(0x4b4136),flat=True,ao=False))
     return P
 def signal_pole():
     st=hexc(0x4d5863);return [Part('metal',cylz((0,0),.17,0,.95,14),st),Part('metal',sweep('p',[(0,0,0),(0,0,5.0),(0,0,5.95)],[.12,.095,.085],12),st),Part('metal',cylz((0,0),.24,0,.07,14),st),Part('metal',rbox('cab',5,5,6,lambda x,y,z:(x*.16,y*.12-.2,1.6+z*.30),r=.2),hexc(0x8d979f)),Part('metal',box('btn',(0,-.13,1.12),(.13,.10,.22)),hexc(0xe0b23c))]
