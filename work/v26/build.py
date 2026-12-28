@@ -976,4 +976,7 @@ s=_shade98(s)
 _sys.path.insert(0,str(r.parent.joinpath("wet99").resolve()))
 from wet99 import apply as _wet99
 s=_wet99(s)
+_sys.path.insert(0,str(r.parent.joinpath("fit100").resolve()))
+from fit100 import apply as _fit100
+s=_fit100(s)
 (r/'v26.html').write_text(s)
