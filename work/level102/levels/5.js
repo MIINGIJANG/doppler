@@ -36,7 +36,7 @@
    // x 멀어지며 묻히는 정도, y 햇살의 세기
    if(tun){u.thick.value.set(.0019,0,0,0);u.skyInk.value.set(.105,.092,.074);u.lampInk.value.set(1,.80,.55)}
    else if(at.rain){u.thick.value.set(.0020,.0007,0,0);u.sunInk.value.set(1.1,.70,.44);u.skyInk.value.set(.17,.145,.17);u.lampInk.value.set(1,.68,.38)}
-   else{u.thick.value.set(.0012,.0019,0,0);u.sunInk.value.set(1.35,.74,.34);u.skyInk.value.set(.42,.31,.33);u.lampInk.value.set(1,.68,.38)}
+   else{u.thick.value.set(.0008,.0013,0,0);u.sunInk.value.set(1.35,.72,.34);u.skyInk.value.set(.36,.27,.33);u.lampInk.value.set(1,.68,.38)}
    const m=at.meters;u.rows.value.set(at.rain?.013:.012,tun?8.45:10.37,tun?6.90:6.15,0);u.rowAt.value.set(tun?(tunnel.position.z%8+8)%8:m%16-8+(m%16<8?16:0)-8,tun?8:16)
    const p=pulse62;u.spark.value.set(p.position.x,p.position.y,p.position.z,p.intensity>0?p.intensity*(tun?.0016:.0010):0);u.sparkInk.value.set(p.color.r,p.color.g,p.color.b)
    // 터널 끝: 바깥이 환한 만큼 출구 둘레가 번진다
