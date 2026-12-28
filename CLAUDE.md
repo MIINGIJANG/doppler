@@ -64,7 +64,7 @@
   - frame: 장면을 그리기 직전. at은 {t, live, tick, meters, speed, night, dusk, rain, tunnel}. 이미 정해진 빛 값을 덮어쓰려면 여기서 한다(매 장 다시 정해진다).
   - hdr: 색을 화면용으로 바꾸기 전, 화면 전체에. o는 {input, output, depth, width, height, camera}. input과 output은 half float이고 depth는 장면 깊이 텍스처다. `t.pass(셰이더, uniforms)`로 만든 함수를 `(o.output)`으로 부른다. 예시는 try.mjs에 있다.
   - 화면에 늘 붙어 있는 물건은 t.pinned.scene에 넣는다. 카메라와 그림판이 따로라 도로의 물건에 파묻히지 않는다. 지금 화면에 붙어 있는 것은 뒤쪽 거울뿐이고, 거울은 원래부터 제 카메라(mirror46)와 제 그림판(side)으로 그려 맨 끝에 얹는다.
-- **그리는 순서**: 그림자 → 장면(HDR main, 깊이 텍스처) → 절반 크기 틈새 그늘 → 단계별 hdr → 색 변환 한 번(post.js의 end) → 2D 화면으로 옮겨 번짐(bloom76)과 가장자리 어둠(finish77), 거울. 번짐과 가장자리 어둠은 색 변환 뒤에 2D로 얹는 옛 방식이다. LEVEL 0을 그대로 두려고 남겼으니, HDR 번짐을 넣는 단계에서는 bloom76을 그 단계에서만 끈다.
+- **그리는 순서**: 그림자 → 장면(HDR main, 깊이 텍스처) → 단계별 hdr → 깊이로 절반 크기 틈새 그늘 계산 → 그늘을 얹고 붙박이 물건을 겹친 뒤 색 변환 한 번(post.js의 end) → 2D 화면으로 옮겨 번짐(bloom76)과 가장자리 어둠(finish77), 거울. 번짐과 가장자리 어둠은 색 변환 뒤에 2D로 얹는 옛 방식이다. LEVEL 0을 그대로 두려고 남겼으니, HDR 번짐을 넣는 단계에서는 bloom76을 그 단계에서만 끈다.
 - **시간**: 그림에 쓰는 시각은 clock102.now()와 clock102.next()만 쓴다. performance.now, requestAnimationFrame, Math.random을 그림 코드에 새로 쓰지 않는다. 무작위 값은 clock102.random(씨앗)으로 만든다. 주행은 칸(1/60초)마다 소리 만들기, 분석, 경고 판단을 차례로 하므로 화면이 느려도 같은 순간의 결과가 같다.
 - **확인**: `node screenshot.mjs 3`은 level-3.png를 만든다(크롬만 있으면 되고 따로 설치할 것은 없다. 클라우드에서는 /tmp/chromium 또는 CHROME=경로). 옵션은 --scene, --at, --light, --weather, --env, --cam, --size, --scale, --dark, --out. 고친 뒤에는 `node work/level102/compare.mjs <개발판 101의 html>`로 LEVEL 0이 그대로인지, `node work/level102/try.mjs`로 켜고 끄기가 되돌아오는지 본다. 개발판 101의 html은 `git show ae3609a:Doppler-v24-3D.html`로 꺼낸다.
 
