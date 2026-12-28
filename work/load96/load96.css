@@ -1,0 +1,10 @@
+.scene.warm96 #view3d{visibility:hidden}
+.scene.warm96,.scene:has(#view3d:not(.road-ready)){background:linear-gradient(180deg,#b9cbe0 0,#dfe6ee 42%,#c9ced4 43%,#b4b9c0 100%)!important;animation:none!important}
+[data-appearance=dark] .scene.warm96,[data-appearance=dark] .scene:has(#view3d:not(.road-ready)){background:linear-gradient(180deg,#0d1524 0,#1d2940 42%,#1a2130 43%,#11161f 100%)!important}
+.load96{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);z-index:3;display:grid;gap:12px;justify-items:center;color:#22314a;font-size:15px;pointer-events:none;animation:load96 .25s .3s both}
+.load96 b{font-weight:600}
+.load96 i{display:block;width:148px;height:4px;border-radius:9px;background:#22314a26;overflow:hidden}
+.load96 s{display:block;height:100%;border-radius:9px;background:#1d62f0;transform:scaleX(.04);transform-origin:0 50%;transition:transform .2s ease-out}
+[data-appearance=dark] .load96{color:#e6edf8}[data-appearance=dark] .load96 i{background:#ffffff2b}
+@keyframes load96{from{opacity:0}}
+@media (prefers-reduced-motion:reduce){.load96{animation:none}.load96 s{transition:none}}

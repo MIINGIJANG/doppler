@@ -1456,6 +1456,16 @@ dialog .close svg{width:18px;height:18px}
 .replayBar :is(#reportAgain,#reviewExit){padding:0 12px;border:0;background:color-mix(in srgb,var(--ink) 8%,transparent);color:var(--ink);font-size:13.5px;font-weight:650;white-space:nowrap}
 .replayBar #reportAgain{margin-left:auto}
 @media(max-width:719px){.replayBar .rates button{min-width:38px;padding:0 6px}.replayBar .scrubRow{gap:7px}.replayBar #reviewPlay{min-width:74px;padding:0 10px}.replayBar :is(#reportAgain,#reviewExit){padding:0 10px;font-size:13px}}
+</style><style>.scene.warm96 #view3d{visibility:hidden}
+.scene.warm96,.scene:has(#view3d:not(.road-ready)){background:linear-gradient(180deg,#b9cbe0 0,#dfe6ee 42%,#c9ced4 43%,#b4b9c0 100%)!important;animation:none!important}
+[data-appearance=dark] .scene.warm96,[data-appearance=dark] .scene:has(#view3d:not(.road-ready)){background:linear-gradient(180deg,#0d1524 0,#1d2940 42%,#1a2130 43%,#11161f 100%)!important}
+.load96{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);z-index:3;display:grid;gap:12px;justify-items:center;color:#22314a;font-size:15px;pointer-events:none;animation:load96 .25s .3s both}
+.load96 b{font-weight:600}
+.load96 i{display:block;width:148px;height:4px;border-radius:9px;background:#22314a26;overflow:hidden}
+.load96 s{display:block;height:100%;border-radius:9px;background:#1d62f0;transform:scaleX(.04);transform-origin:0 50%;transition:transform .2s ease-out}
+[data-appearance=dark] .load96{color:#e6edf8}[data-appearance=dark] .load96 i{background:#ffffff2b}
+@keyframes load96{from{opacity:0}}
+@media (prefers-reduced-motion:reduce){.load96{animation:none}.load96 s{transition:none}}
 </style></head>
 <body>
 <header class="top">
@@ -1487,7 +1497,7 @@ dialog .close svg{width:18px;height:18px}
 <div id="hud75" aria-hidden="true"><b>60</b><span>km/h</span></div>
 <div class="lens focusStatus" aria-label="시뮬레이션 상태"><span id="focusSpeed"></span><span id="focusRead"></span></div>
   <div class="scene">
-  <svg id="road" viewBox="-40 -102 680 544" role="img" aria-label="편도 3차선 도로에서 내 차와 긴급차량의 위치">
+  <div id="load96" class="load96" role="status"><b>도로를 준비하고 있어요</b><i><s></s></i></div><svg id="road" viewBox="-40 -102 680 544" role="img" aria-label="편도 3차선 도로에서 내 차와 긴급차량의 위치">
     <defs>
       <radialGradient id="glowR"><stop offset="0" stop-color="#f04452" stop-opacity=".75"/><stop offset="1" stop-color="#f04452" stop-opacity="0"/></radialGradient>
       <radialGradient id="glowB"><stop offset="0" stop-color="#3182f6" stop-opacity=".75"/><stop offset="1" stop-color="#3182f6" stop-opacity="0"/></radialGradient>
@@ -7947,6 +7957,7 @@ const post84=(()=>{
  const view=(m,to)=>{quad.material=m;const auto=r.shadowMap.autoUpdate;r.shadowMap.autoUpdate=false;r.setRenderTarget(to);r.render(stage,flat);r.shadowMap.autoUpdate=auto}
  // w, h는 화면 점. 뒤쪽 거울처럼 작은 그림은 그늘 없이 그린다
  return (scene,cam,w,h,small)=>{
+  if(warm96.step===1){fit(main,w,h);r.setRenderTarget(main);if(!small)warm96.job=r.compileAsync(scene,cam);r.setRenderTarget(null);return}
   const t=small?side:main,rich=!small&&pace77.level<2;fit(t,w,h)
   r.setRenderTarget(t);r.setClearColor(0,1);r.render(scene,cam)
   end.uniforms.picture.value=t.texture;end.uniforms.power.value=rich?1:0
@@ -7955,8 +7966,10 @@ const post84=(()=>{
  }
 })()
 // 처음 몇 장은 그림이 정말 나왔는지 작은 그림으로 확인하고, 새까맣게 나오는 기기에서는 예전 방식으로 바꾼다
-const proof84={left:post84?3:0,off:false,c:document.createElement('canvas')}
+const proof84={left:post84?1:0,off:false,c:document.createElement('canvas')}
+const warm96={step:0,job:null,timer:0}
 function draw84(scene,cam){
+ if(warm96.step===1){post84?.(scene,cam,r.domElement.width,r.domElement.height);return}
  if(!post84||proof84.off){r.render(scene,cam);solid77();return}
  post84(scene,cam,r.domElement.width,r.domElement.height)
  if(proof84.left<=0)return
@@ -8242,7 +8255,7 @@ const settings61=document.getElementById('driveView').dataset
  weather61(settings61.weather==='rain'&&(!tun||portal66<50),live?t:mx*.06,speed,night47,useDusk,reduced,over?rx:null,tun?portal66:-Infinity,tun?1-warmth60:1)
 if(tun&&warmth60>.5)scene.fog.far=-scene.fog.far
 lighting62(mx,t,night47,useDusk,tun,over,rx,settings61.weather==='rain',target,sir,VT,reduced,my,isRiver61,warmth60,portal66)
-if(!tun&&city.visible)strip77(look77)
+if(warm96.step!==1&&!tun&&city.visible)strip77(look77)
 draw84(scene,cam)
 g.drawImage(r.domElement,0,0,W,H)
 if(pace77.level<3)bloom76(g,W,H,night47?.62:tun?.42*warmth60:useDusk?.30:settings61.weather==='rain'?.2:.10)
@@ -8282,7 +8295,23 @@ if(behind&&target&&target[0]<-3&&H>205){
 }
 
 }
+// 개발판 96: 그림 준비를 뒤에서 하고, 그동안 화면은 멈추지 않는다. 준비 전에 출발하면 바로 이어 그린다
+{const draw=globalThis.dopplerGL,note=document.getElementById('load96'),box=note?.parentNode,bar=note?.querySelector?.('s')
+ if(!bar)warm96.step=3
+ const done=()=>{if(warm96.step===3)return;warm96.step=3;box?.classList.remove('warm96');note.remove();clearInterval(warm96.timer)}
+ globalThis.dopplerGL=a=>{
+  if(warm96.step===3)return draw(a)
+  if(a.live){done();return draw(a)}
+  if(warm96.step===2)return
+  warm96.step=1;try{draw(a)}catch(e){done();throw e}
+  if(!warm96.job){done();return draw(a)}
+  warm96.step=2;box?.classList.add('warm96');
+  warm96.timer=setInterval(()=>{const l=r.info.programs,n=l.filter(p=>p.isReady()).length;bar.style.transform=`scaleX(${Math.max(.04,n/Math.max(1,l.length))})`},120)
+  const go=()=>{if(warm96.step===3)return;done();globalThis.refreshDrive?.()}
+  warm96.job.then(go,go);setTimeout(go,20000)
+ }
+}
 globalThis.refreshDrive?.()
-}catch(e){console.error(e);globalThis.pearlFallback?.(e)}
+}catch(e){console.error(e);document.getElementById('load96')?.remove?.();globalThis.pearlFallback?.(e)}
 </script></body>
 </html>
