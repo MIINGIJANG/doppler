@@ -6985,12 +6985,19 @@ function prop75(name,x,y,z,o={}){for(const [g,geo] of Object.entries(kit75(name)
  if(g==='leaf'){put75(geo,skin77(name,g),x,y,z,{...o,color:null,lod:'near'});put75(thin76(geo),skin77(name,g),x,y,z,{...o,color:null,lod:'far'});continue}
  put75(geo,skin77(name,g),x,y,z,g==='wall'?o:{...o,color:null,far:/^(sign|neon|rail)$/.test(g)})}}
 // 보도 블록: 회색 판석과 노란 점자 블록 한 줄
+const wet99={value:0}
 const paving75=matte76({color:0xffffff,map:maps77.walk,normalMap:maps77.walk_n});paving75.normalScale.set(.8,.8);paving75.customProgramCacheKey=()=>'walk87'
-{const base=paving75.onBeforeCompile;paving75.onBeforeCompile=function(p,q){base.call(this,p,q);AT77(p);p.uniforms.night75=night75;p.uniforms.meters76=street76.meters;p.fragmentShader='uniform float night75,meters76;varying vec3 at77;\n'+p.fragmentShader.replace('#include <lights_fragment_maps>',`#include <lights_fragment_maps>
+{const base=paving75.onBeforeCompile;paving75.onBeforeCompile=function(p,q){base.call(this,p,q);AT77(p);p.uniforms.night75=night75;p.uniforms.meters76=street76.meters;p.uniforms.wet99=wet99;share77(p);p.uniforms.lane77=u77.lane77;p.fragmentShader='uniform float night75,wet99;uniform sampler2D lane77;'+world77+'\n'+p.fragmentShader.replace('#include <lights_fragment_maps>',`#include <lights_fragment_maps>
   if(night75>.01){float away=abs(at77.x+5.25),z=at77.z-meters76,lot=floor(z/16.+.5),hue=fract(sin(lot*12.9898+step(at77.x,-5.25)*4.1)*43758.5),open=.35+.65*smoothstep(8.,6.2,abs(z-lot*16.));
    irradiance+=night75*mix(vec3(1.,.70,.42),vec3(.80,.90,1.),step(.68,hue))*(.45+.8*hue)*open*2.6*exp(-max(0.,18.4-away)*.62);
    float lamp=(fract(z/16.)-.5)*16.;irradiance+=night75*vec3(1.,.72,.42)*2.1*exp(-(lamp*lamp+(away-10.6)*(away-10.6))*.075);}`).replace('#include <lights_fragment_end>',`#include <lights_fragment_end>
-  reflectedLight.directDiffuse*=1.+.42*(1.-night75);reflectedLight.indirectDiffuse*=1.-.40*(1.-night75);`)}}
+  reflectedLight.directDiffuse*=1.+.42*(1.-night75);reflectedLight.indirectDiffuse*=1.-.40*(1.-night75);`).replace('#include <opaque_fragment>',`
+  // 젖은 보도: 물을 머금어 짙고, 낮은 자리에 고인 물은 거울처럼 비친다
+  if(wet99>.5){vec2 q99=vec2(at77.x,at77.z-meters76);float low99=texture2D(lane77,q99/vec2(6.3,9.7)).b+.35*(texture2D(lane77,q99/vec2(2.3,3.1)).r-.5);
+   float pool99=smoothstep(.44,.66,low99)*step(.5,inverseTransformDirection(normal,viewMatrix).y);vec3 v99=normalize(cameraPosition-at77);
+   vec3 n99=normalize(mix(inverseTransformDirection(normalize(normal),viewMatrix),vec3(0.,1.,0.),.80+.19*pool99));float f99=.03+.97*pow(1.-clamp(dot(v99,n99),0.,1.),5.);
+   outgoingLight*=mix(.60,.42,pool99);outgoingLight+=world77(at77,reflect(-v99,n99),1.)*f99*mix(.35,.95,pool99);}
+  #include <opaque_fragment>`)}}
 // 보도 판의 윗면만 무늬 방향을 길 쪽에 맞춘다.
 const slab75=new T.BoxGeometry()
 const crown75=new T.IcosahedronGeometry(1,1),palette75=[0xd6cfc2,0x8d6450,0xe0dcd2,0xa7a49d,0xc8b79f,0x7d5748,0xcdc9c1,0xb4a48f,0x9aa0a3]
@@ -7699,7 +7706,7 @@ function lighting62(mx,t,night,dusk,tun,over,rx,rain,target,sir,vt,reduced,my,ri
  sky.strength.value=night||rain?0:dusk?1.2:.73;sky.cloud75.value=night?.5:rain?.5:dusk?.8:1;sky.drift75.value=mx*.00006+t*.0012
  sun.position.set(dusk?-15:night?34:-21,dusk?21:night?52:33,dusk?-58:night?-12:-7).normalize().multiplyScalar(64).add(sun.target.position)
  sky.solar.value.subVectors(sun.position,sun.target.position).normalize()
- distance62.value=mx
+ distance62.value=mx;wet99.value=rain&&!tun?1:0
  if(duskRoad.map)duskRoad.map.offset.y=mx*148/490%1
  if(!tun&&dusk&&!rain)scene.fog.color.setHex(0xc9a18c)
  if(tun&&portal!==Infinity&&!reduced){
