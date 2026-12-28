@@ -1,5 +1,6 @@
 """개발판 102 · 그래픽 단계: LEVEL 0~9 스위치, 1/60초씩 흐르는 그림 시계, 단계별 효과를 끼우는 자리."""
 from pathlib import Path
+import base64
 r=Path(__file__).parent
 def apply(s):
     def R(a,b,k=1):
@@ -106,11 +107,19 @@ def apply(s):
     R(" const fit=(t,w,h)=>{if(t.width!==w||t.height!==h)t.setSize(w,h)}\n const view=",""" // 붙박이 물건이 있을 때만 쓰는 마지막 그림. 도로의 틈새 그늘이 끝난 뒤에 겹쳐서 그늘이 묻지 않는다
  const endFront=new T.ShaderMaterial({uniforms:{...end.uniforms,front102:{value:null}},vertexShader:vert,depthTest:false,depthWrite:false,fragmentShader:end.fragmentShader.replace('uniform sampler2D picture','uniform sampler2D front102,picture').replace('gl_FragColor=vec4(c,1.);','{vec4 f=texture2D(front102,at);c=c*(1.-f.a)+f.rgb;}\\n   gl_FragColor=vec4(c,1.);')})
  const fit=(t,w,h)=>{if(t.width!==w||t.height!==h)t.setSize(w,h)}\n const view=""")
-    R("if(warm96.step!==1&&!tun&&city.visible)strip77(look77)\ndraw84(scene,cam)\n","if(warm96.step!==1&&!tun&&city.visible){const q=clock102.quiet;clock102.quiet=false;strip77(look77);clock102.quiet=q}\nif(level102.now)level102.frame({t,live,tick:clock102.tick,meters:mx,speed,night:night47,dusk:useDusk,rain:rain77,tunnel:!!tun})\ndraw84(scene,cam)\n")
-    R("draw84(scene,cam)\ng.drawImage(r.domElement,0,0,W,H)\nif(pace77.level<3)bloom76(","draw84(scene,cam)\nif(!clock102.quiet)g.drawImage(r.domElement,0,0,W,H)\nif(!clock102.quiet&&pace77.level<3)bloom76(")
+    R("if(warm96.step!==1&&!tun&&city.visible)strip77(look77)\ndraw84(scene,cam)\n","if(warm96.step!==1)level102.before()\nif(warm96.step!==1&&!tun&&city.visible){const q=clock102.quiet;clock102.quiet=false;strip77(look77);clock102.quiet=q;}\nif(level102.now)level102.frame({t,live,tick:clock102.tick,meters:mx,speed,night:night47,dusk:useDusk,rain:rain77,tunnel:!!tun})\ndraw84(scene,cam)\n")
+    # 단계용 반사 띠를 찍은 뒤에는 나무와 건물의 배치(멀고 가까운 모양)를 찍기 전 그대로 돌려놓는다. 다시 계산하면 몇 그루가 다른 모양으로 바뀐다
+    R(" const target=new T.WebGLRenderTarget(2048,384,"," const kept102=level102.now?streetTiles.flatMap(({batch})=>[batch,...(batch.userData.lite?[batch.userData.lite]:[])]).map(b=>[b,b.count,b.instanceMatrix.array.slice(),b.instanceColor?.array.slice()]):null,street102=lastStreet75\n const target=new T.WebGLRenderTarget(2048,384,")
+    R(" lastStreet75='';strips77.set(kind,target)"," if(kept102){lastStreet75=street102;for(const [b,n,m,c] of kept102){b.count=n;b.instanceMatrix.array.set(m);b.instanceMatrix.needsUpdate=true;if(c){b.instanceColor.array.set(c);b.instanceColor.needsUpdate=true}}}else lastStreet75='';strips77.set(kind,target)")
+    R(" const kind=look+mood79.v\n"," const kind=look+mood79.v+(level102.now?'·':'')\n")
+    R("draw84(scene,cam)\ng.drawImage(r.domElement,0,0,W,H)\nif(pace77.level<3)bloom76(","draw84(scene,cam)\nif(!clock102.quiet)g.drawImage(r.domElement,0,0,W,H)\nif(!clock102.quiet&&pace77.level<3&&!level102.lens)bloom76(")
     R("\nfinish77(g,W,H)\nif(behind","\nif(!clock102.quiet)finish77(g,W,H)\nif(behind")
     parts=''.join(p.read_text().rstrip('\n')+'\n' for p in sorted((r/'levels').glob('[1-9]*.js')))
-    R("// 개발판 96: 그림 준비를 뒤에서 하고",(r/'level.js').read_text()+parts+"// 개발판 96: 그림 준비를 뒤에서 하고")
+    # 하늘 그림은 sky/bake.mjs가 구운 것. 게임은 단계를 켤 때만 푼다
+    pics=','.join(f'{p.stem}:"data:image/webp;base64,{base64.b64encode(p.read_bytes()).decode()}"' for p in sorted((r/'sky').glob('*.webp')))
+    R("// 개발판 96: 그림 준비를 뒤에서 하고","const sky102={"+pics+"}\n"+(r/'level.js').read_text()+parts+"if(clock102.hold)await level102.load()\n// 개발판 96: 그림 준비를 뒤에서 하고")
+    # 2단계부터는 틈새 그늘을 단계 쪽에서 더 넓게 구하므로 옛 그늘은 쉰다
+    R("rich=!small&&pace77.level<2;fit(t,w,h)","rich=!small&&pace77.level<2&&!level102.shaded;fit(t,w,h)")
     # 단추와 알림
     s=s.replace('</style></head>','</style><style>'+(r/'level.css').read_text()+'</style></head>',1)
     R('<div id="load96" class="load96" role="status">','<div id="note102" role="status"></div><div id="load96" class="load96" role="status">')

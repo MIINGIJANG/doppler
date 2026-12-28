@@ -1,0 +1,57 @@
+<!doctype html><meta charset=utf-8><canvas id=c></canvas><script>
+// 구름 하늘 굽기: 부피가 있는 구름 속을 시선마다 걸으며 햇빛이 얼마나 스미는지 계산해 그림 한 장으로 남긴다.
+// 외부 사진이나 자료를 쓰지 않는다. 게임에서는 이 결과 그림만 읽으므로 휴대폰에 부담이 없다.
+const N=96,seed=[7];const rnd=()=>{let a=seed[0]=seed[0]+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}
+const cells=k=>{const p=new Float32Array(k*k*k*3);for(let i=0;i<p.length;i++)p[i]=rnd();return (x,y,z)=>{x*=k;y*=k;z*=k;const X=x|0,Y=y|0,Z=z|0;let m=9;for(let c=-1;c<=1;c++)for(let b=-1;b<=1;b++)for(let a=-1;a<=1;a++){const i=((X+a+k)%k+((Y+b+k)%k)*k+((Z+c+k)%k)*k*k)*3,u=X+a+p[i]-x,v=Y+b+p[i+1]-y,w=Z+c+p[i+2]-z,d=u*u+v*v+w*w;if(d<m)m=d}return 1-Math.min(1,Math.sqrt(m))}}
+const grad=k=>{const g=new Float32Array(k*k*k*3);for(let i=0;i<g.length;i+=3){const a=rnd()*6.2832,z=rnd()*2-1,r=Math.sqrt(1-z*z);g[i]=r*Math.cos(a);g[i+1]=r*Math.sin(a);g[i+2]=z}const f=t=>t*t*t*(t*(t*6-15)+10)
+ return (x,y,z)=>{x*=k;y*=k;z*=k;const X=Math.floor(x),Y=Math.floor(y),Z=Math.floor(z),u=x-X,v=y-Y,w=z-Z;let s=0;for(let c=0;c<2;c++)for(let b=0;b<2;b++)for(let a=0;a<2;a++){const i=((X+a)%k+((Y+b)%k)*k+((Z+c)%k)*k*k)*3;s+=(a?f(u):1-f(u))*(b?f(v):1-f(v))*(c?f(w):1-f(w))*(g[i]*(u-a)+g[i+1]*(v-b)+g[i+2]*(w-c))}return s}}
+function volume(){
+ const w=[4,8,16].map(cells),w2=[10,20].map(cells),w3=[18,32].map(cells),q=[4,8,16].map(grad),d=new Uint8Array(N*N*N*4);let o=0
+ for(let z=0;z<N;z++)for(let y=0;y<N;y++)for(let x=0;x<N;x++){const a=x/N,b=y/N,c=z/N
+  const p=.5+.5*1.5*(q[0](a,b,c)+.5*q[1](a,b,c)+.25*q[2](a,b,c)),v=w[0](a,b,c)*.625+w[1](a,b,c)*.25+w[2](a,b,c)*.125
+  const pw=Math.max(0,Math.min(1,(p-(v-1))/(1-(v-1))*1.0))
+  d[o++]=255*Math.max(0,Math.min(1,(pw-.45)*1.7));d[o++]=255*v;d[o++]=255*(w2[0](a,b,c)*.65+w2[1](a,b,c)*.35);d[o++]=255*(w3[0](a,b,c)*.65+w3[1](a,b,c)*.35)}
+ return d}
+const frag=`#version 300 es
+precision highp float;precision highp sampler3D;uniform sampler3D V;uniform vec4 box;uniform vec2 full;uniform vec3 sun,lamp,sunInk,zen,hor,amb,under;uniform vec4 set,set2,set3;out vec4 o;
+// box: 방위 시작·폭, 높이 시작·폭(도). set: 덮인 정도, 밀도, 구름 바닥(km), 두께(km). set2: 흐름, 위쪽 새털구름, 해 무리, 별
+const float R=6371.;
+float hash(vec2 p){p=fract(p*vec2(.1031,.1130));p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.y*31.);}
+float map(vec3 p,float h,bool fine){ // p km
+ vec4 a=texture(V,p*vec3(.052,.10,.052)+vec3(set2.x,0.,set2.x*.6)),b=texture(V,p*vec3(.0125,.02,.0125)+vec3(.3+set2.x,.2,.1));
+ float cover=clamp(set.x+(b.x-.5)*.9+(b.y-.5)*.35,0.,1.);
+ float top=mix(.35,1.,smoothstep(.25,.75,b.x)),shape=smoothstep(0.,.07,h)*smoothstep(top,top*.35,h);
+ float d=a.x*.62+a.y*.38;d=clamp((d*shape-(1.-cover))/max(cover,.05)*1.25,0.,1.);if(d<=0.)return 0.;
+ if(fine){vec4 c=texture(V,p*vec3(.23,.27,.23)+.37),e=texture(V,p*vec3(.71,.71,.71)+.11);vec4 g=texture(V,p*1.9+.23);float w=c.y*.38+c.z*.27+e.z*.22+g.z*.13,m=(1.-w)*mix(.62,.95,clamp(h*3.,0.,1.));d=clamp((d-m*.80)/(1.-m*.80),0.,1.);}
+ return d*set.y;}
+float reach(float y,float alt){float b=R*y;return -b+sqrt(b*b+2.*R*alt+alt*alt);}
+float hg(float c,float g){return (1.-g*g)/pow(1.+g*g-2.*g*c,1.5)*.0796;}
+vec3 sky(vec3 d){float u=max(d.y,0.),c=max(dot(d,sun),0.);vec3 s=mix(hor,zen,1.-exp(-u*set2.w));s+=sunInk*(.020*pow(c,5.)+.05*pow(c,40.)+.12*pow(c,300.))*set2.z;return s;}
+void main(){
+ vec2 g=(gl_FragCoord.xy+box.xz*0.)/full;float az=radians(box.x+box.y*g.x),el=radians(box.z+box.w*g.y);vec3 d=vec3(sin(az)*cos(el),sin(el),-cos(az)*cos(el));
+ vec3 s=sky(d);float up=max(d.y,.004);
+ // 높은 하늘의 새털구름
+ {float t=reach(up,9.);vec3 p=d*t;vec2 q=p.xz*.018;float a=texture(V,vec3(q.x*.7,q.y*2.6,.4)).x*.6+texture(V,vec3(q.x*2.1,q.y*6.3,.7)).x*.4,b=texture(V,vec3(q*.33,.2)).x;float k=smoothstep(.36,.95,a+b*.5-.18)*set2.y*exp(-t*.006);s=mix(s,mix(hor,sunInk*.12+vec3(.55),.6)*1.06,k*.55);}
+ float t0=reach(up,set.z),t1=min(reach(up,set.z+set.w),t0+42.),T=1.;vec3 L=vec3(0.);float mean=0.,wsum=0.;
+ if(t0<150.){float n=128.,dt=(t1-t0)/n,j=hash(gl_FragCoord.xy);float c=dot(d,sun),ph=mix(hg(c,.55),hg(c,-.2),.62)+.25*hg(c,.85);
+  for(float i=0.;i<n;i++){float t=t0+(i+j)*dt;vec3 p=d*t;float alt=length(p+vec3(0.,R,0.))-R,h=(alt-set.z)/set.w;if(h<0.||h>1.)continue;
+   vec3 q=vec3(p.x,alt,p.z);float k=map(q,h,true);if(k<=.001)continue;
+   float od=0.,st=.05;for(int m=0;m<7;m++){vec3 r=q+lamp*st;float hh=(r.y-set.z)/set.w;if(hh>1.)break;od+=map(r,hh,m<3)*st*(m==0?1.:.55);st*=1.62;}
+   float beer=exp(-od*2.6)*.62+.30*exp(-od*.62)+.13*exp(-od*.16),powder=1.-exp(-k*dt*14.-.35);
+   vec3 light=sunInk*beer*ph*mix(1.,powder,.35)*set3.x+amb*(.35+.65*h)*(.55+.45*exp(-od*1.5))+under*(1.-h)*.5;
+   float a=1.-exp(-k*dt*9.);L+=T*a*light;mean+=T*a*t;wsum+=T*a;T*=1.-a;if(T<.01)break;}
+  if(wsum>0.){mean/=wsum;float far_=1.-exp(-pow(mean/set2.w/8.,1.35));L=mix(L,sky(vec3(d.x,max(d.y,.02),d.z))*(1.-T),far_*.92);}
+  s=s*T+L;}
+ // 비구름: 하늘을 다 덮은 구름의 아랫면. 두꺼운 곳은 어둡고 얇은 곳은 밝다
+ if(set3.y>0.){float t=reach(up,1.1);vec2 q=d.xz*t;float a=texture(V,vec3(q*.021,.2)).x*.5+texture(V,vec3(q.yx*.049,.6)).y*.28+texture(V,vec3(q*.12,.4)).z*.15+texture(V,vec3(q*.31,.8)).z*.07;s*=mix(1.,mix(.52,1.42,smoothstep(.22,.66,a)),set3.y*exp(-t*.055));}
+ s=max(s,0.);s=s/(1.+max(vec3(0.),s-.62)*.72);
+ o=vec4(pow(clamp(s,0.,1.),vec3(1./2.2))+(hash(gl_FragCoord.xy+9.)-.5)/255.,1.);}`
+let gl,pr,U={}
+globalThis.ready=()=>{const c=document.getElementById('c');gl=c.getContext('webgl2',{preserveDrawingBuffer:true});const sh=(t,s)=>{const q=gl.createShader(t);gl.shaderSource(q,s);gl.compileShader(q);if(!gl.getShaderParameter(q,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(q));return q}
+ pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,`#version 300 es\nvoid main(){vec2 p=vec2(gl_VertexID==1?3.:-1.,gl_VertexID==2?3.:-1.);gl_Position=vec4(p,0.,1.);}`));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,frag));gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(pr));gl.useProgram(pr)
+ const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_3D,t);gl.texImage3D(gl.TEXTURE_3D,0,gl.RGBA8,N,N,N,0,gl.RGBA,gl.UNSIGNED_BYTE,volume());gl.generateMipmap(gl.TEXTURE_3D);gl.texParameteri(gl.TEXTURE_3D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_3D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);return 'ok'}
+// 큰 그림은 가로 띠로 나눠 그린다
+globalThis.start=(o)=>{const c=document.getElementById('c');c.width=o.w;c.height=o.h;gl.viewport(0,0,o.w,o.h);gl.enable(gl.SCISSOR_TEST);for(const [k,v] of Object.entries(o.u)){const l=gl.getUniformLocation(pr,k);gl['uniform'+v.length+'fv'](l,v)}gl.uniform2f(gl.getUniformLocation(pr,'full'),o.w,o.h);return 'ok'}
+globalThis.band=(y,h)=>{gl.scissor(0,y,gl.canvas.width,h);gl.drawArrays(gl.TRIANGLES,0,3);gl.finish();return y}
+globalThis.take=()=>gl.canvas.toDataURL('image/png')
+</script>

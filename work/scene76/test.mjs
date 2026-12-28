@@ -29,10 +29,8 @@ assert.equal(show({detected:'true'},'확인 중','방금 지나감'),undefined);
 show({detected:'true'},'앞 80%','멀어지는 중');assert.equal(p.card.dataset.calm,'true')
 show({detected:'false'},'','멀어지는 중');assert.equal(p.card.dataset.calm,'false')
 assert(!/target|\btruth|emergency|LAST|dopplerGL/.test(fs.readFileSync(new URL('../ui76/ui76.js',here),'utf8')),'must not read simulated positions')
-// 어두운 화면은 밤, 직접 고른 조명은 그대로
-p.root.dataset.appearance='dark';p.tell(p.root);p.root.dataset.appearance='light';p.tell(p.root);assert.deepEqual(p.clicks,['night','day'])
-p.lights[1].click(true);p.root.dataset.appearance='dark';p.tell(p.root);assert.deepEqual(p.clicks,['night','day','dusk'])
-assert.deepEqual(page({dark:true}).clicks,['night'])
+// 어두운 화면은 메뉴 색만 바꾼다. 거리의 빛은 건드리지 않는다(개발판 103부터 언제나 노을)
+p.root.dataset.appearance='dark';p.tell(p.root);p.root.dataset.appearance='light';p.tell(p.root);page({dark:true});assert.deepEqual(p.clicks,[])
 // 거울은 두 단추 사이에만
 Object.assign(p.ids.driveView,{rect:{left:0,right:390,top:0,bottom:496,width:390,height:496}})
 p.env.mirrorSlot76();p.ids.roadPicker.rect={left:12,right:150,width:138};p.ids.focusView.rect={left:336,right:378,top:12,width:42,height:42}

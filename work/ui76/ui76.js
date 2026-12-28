@@ -28,11 +28,4 @@
   if(!b?.width||!v.height||b.top>=v.bottom||b.bottom>v.bottom+4||document.body.classList.contains('focusDrive'))return 0
   return Math.round((v.bottom-b.top)*.62)
  }
- // 어두운 화면을 켜면 장면도 밤이 된다. 도시 조명을 직접 고른 뒤에는 그 선택을 따른다.
- let chosen=false
- const lights=[...document.querySelectorAll('[data-light]')]
- for(const b of lights)b.addEventListener('click',e=>{if(e.isTrusted)chosen=true})
- let last=null
- const follow=()=>{const dark=document.documentElement.dataset.appearance==='dark';if(dark===last)return;const first=last===null;last=dark;if(chosen||first&&!dark)return;lights.find(b=>b.dataset.light===(dark?'night':'day'))?.click()}
- new MutationObserver(follow).observe(document.documentElement,{attributes:true,attributeFilter:['data-appearance']});follow()
 })()

@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // 그래픽 단계 사진 도구: 창을 띄우지 않는 크롬으로 게임을 열고, 정해진 순간까지 달린 뒤 멈춰 한 장을 저장한다.
 //   node screenshot.mjs 0            → level-0.png
-//   node screenshot.mjs 3 --light night --weather rain --scene crossL --at 8.5 --size 1280x720 --out night.png
+//   node screenshot.mjs 3 --weather rain --scene crossL --at 8.5 --size 1280x720 --out rain.png
 // 따로 설치할 것은 없다. Node.js 22 이상과 크롬(또는 크로미움)만 있으면 된다. 크롬 위치를 못 찾으면 CHROME=경로 로 알려 준다.
 import fs from 'node:fs';import os from 'node:os';import path from 'node:path';import {spawn} from 'node:child_process';import {fileURLToPath,pathToFileURL} from 'node:url'
 const here=path.dirname(fileURLToPath(import.meta.url))
@@ -66,15 +66,15 @@ export async function openPage({file=GAME,width=390,height=844,scale=2,init=''}=
 export const shown=()=>new Promise(ok=>{const f=globalThis.__frame||requestAnimationFrame.bind(globalThis);f(()=>f(()=>ok()))})
 
 // 상황을 고르고 달려서 at초에 멈춘 그림을 돌려준다
-export async function shoot(page,{level=0,scene='oncoming',at=6,light,weather,cam,env,dark,loud=2}={}){
+export async function shoot(page,{level=0,scene='oncoming',at=6,weather,cam,env,dark,loud=2}={}){
  const {run,until}=page
  await until(()=>!!globalThis.level102&&!document.getElementById('load96'),180000,'도로 그림을 준비하지 못했어요')
  await run((n,o)=>document.fonts.ready.then(()=>{
   LEVEL=n;clock102.step()
   const press=q=>{const b=document.querySelector(q);if(!b)throw Error('이런 조건이 없어요: '+q);b.click()}
   if(o.dark)press('#themeSwitch');press(`[data-s=${o.scene}]`);if(o.env)press(`[data-env=${o.env}]`)
-  if(o.weather)press(`[data-weather=${o.weather}]`);if(o.light)press(`[data-light=${o.light}]`);if(o.cam)press(`[data-cam=${o.cam}]`)
-  if(o.at>0)document.querySelector('#play').click()}),level,{scene,at,light,weather,cam,env,dark})
+  if(o.weather)press(`[data-weather=${o.weather}]`);if(o.cam)press(`[data-cam=${o.cam}]`)
+  if(o.at>0)document.querySelector('#play').click()}),level,{scene,at,weather,cam,env,dark})
  // at이 0이면 출발 전 첫 화면을 찍는다
  if(!(at>0)){await new Promise(z=>setTimeout(z,300));await run(()=>clock102.step(30));return {png:await page.picture(),state:await run(()=>({level:LEVEL,filled:level102.filled(LEVEL),tick:clock102.tick,clock:'출발 전'}))}}
  await until(()=>!document.querySelector('#play').disabled&&document.querySelector('.lvbar.running'),120000,'주행 소리를 준비하지 못했어요')
