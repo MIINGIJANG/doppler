@@ -1478,6 +1478,12 @@ dialog .close svg{width:18px;height:18px}
  [data-im=flat] .hero .card.live .dial svg{height:100%!important;width:auto!important;max-width:100%;margin:0 auto;display:block}
 }
 [data-im=flat] body:not(.focusDrive) #roadPicker{display:flex}
+</style><style>/* 개발판 102: 그래픽 단계를 바꿨을 때 잠깐 보이는 알림과 환경 설정의 단계 줄 */
+#note102{position:absolute;left:50%;top:50%;z-index:9;transform:translate(-50%,-50%) scale(.96);padding:10px 18px;border-radius:999px;background:rgba(12,18,28,.74);color:#fff;font-size:17px;font-weight:650;letter-spacing:-.01em;white-space:nowrap;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .16s ease-out,transform .16s ease-out,visibility 0s .16s}
+#note102.on{opacity:1;visibility:visible;transform:translate(-50%,-50%);transition-delay:0s}
+#level43 .seg{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:14px}
+#level43 .seg button{min-width:0;padding-inline:0}
+@media (prefers-reduced-motion:reduce){#note102{transition:none}}
 </style></head>
 <body>
 <header class="top">
@@ -1509,7 +1515,7 @@ dialog .close svg{width:18px;height:18px}
 <div id="hud75" aria-hidden="true"><b>60</b><span>km/h</span></div>
 <div class="lens focusStatus" aria-label="시뮬레이션 상태"><span id="focusSpeed"></span><span id="focusRead"></span></div>
   <div class="scene">
-  <div id="load96" class="load96" role="status"><b>도로를 준비하고 있어요</b><i><s></s></i></div><svg id="road" viewBox="-40 -102 680 544" role="img" aria-label="편도 3차선 도로에서 내 차와 긴급차량의 위치">
+  <div id="note102" role="status"></div><div id="load96" class="load96" role="status"><b>도로를 준비하고 있어요</b><i><s></s></i></div><svg id="road" viewBox="-40 -102 680 544" role="img" aria-label="편도 3차선 도로에서 내 차와 긴급차량의 위치">
     <defs>
       <radialGradient id="glowR"><stop offset="0" stop-color="#f04452" stop-opacity=".75"/><stop offset="1" stop-color="#f04452" stop-opacity="0"/></radialGradient>
       <radialGradient id="glowB"><stop offset="0" stop-color="#3182f6" stop-opacity=".75"/><stop offset="1" stop-color="#3182f6" stop-opacity="0"/></radialGradient>
@@ -1711,6 +1717,7 @@ dialog .close svg{width:18px;height:18px}
 <p class="help">감지 점수는 신호의 특징을 종합한 값입니다. 실제 긴급차량이 있을 확률을 뜻하지 않습니다.</p></div></dialog>
 <dialog class="drawer" id="settings" aria-labelledby="settingsTitle"><div class="dialogTop"><h2 id="settingsTitle">환경 설정</h2><button class="iconbtn close" aria-label="닫기" data-close><svg class="ic i-close" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div>
  <div class="jump43" role="group" aria-label="설정 바로가기"><button aria-controls="inside43">차량 내부</button><button aria-controls="emergency43">긴급차량</button><button aria-controls="road43">도로 환경</button></div><div class="scroller">
+ <section id="level43"><h3><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5zM3 12.5l9 5 9-5M3 17l9 5 9-5"/></svg>그래픽 단계</h3><div class="seg" role="group" aria-label="그래픽 단계"><button data-level="0" aria-pressed="true">0</button><button data-level="1" aria-pressed="false">1</button><button data-level="2" aria-pressed="false">2</button><button data-level="3" aria-pressed="false">3</button><button data-level="4" aria-pressed="false">4</button><button data-level="5" aria-pressed="false">5</button><button data-level="6" aria-pressed="false">6</button><button data-level="7" aria-pressed="false">7</button><button data-level="8" aria-pressed="false">8</button><button data-level="9" aria-pressed="false">9</button></div><p class="help">0은 처음 모습이에요. 3을 고르면 1, 2, 3단계가 함께 켜지고, 주행은 멈추지 않아요.</p></section>
  <section class="vehicleInner" id="inside43"><h3><svg class="ic i-phone" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5.5" y="2" width="13" height="20" rx="3"/><path d="M11 18.5h2"/></svg>차량 내부</h3><div class="field row"><p class="lab">휴대폰 방향</p><div role="group" aria-label="휴대폰 방향" class="seg"><button data-p="fb" aria-pressed="true">세로</button><button data-p="lr" aria-pressed="false">가로</button></div></div><p id="placeNow" class="help"></p><p class="help">내 차는 시속 60km로 출발합니다.</p></section>
  <section class="vehicleOuter" id="emergency43"><h3><svg class="ic i-siren" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 18v-5a7 7 0 1 1 14 0v5M3 18h18v3H3zm9-16V1M2 6l2 1m16 0 2-1M9 13q0-2.4 2.4-3"/></svg>긴급차량</h3><div class="field row"><p class="lab">긴급차량 속도 (km/h)</p><div role="group" aria-label="긴급차량 속도 (km/h)" class="seg"><button data-o="ev:40" aria-pressed="false">40</button><button data-o="ev:60" aria-pressed="false">60</button><button data-o="ev:80" aria-pressed="true">80</button><button data-o="ev:100" aria-pressed="false">100</button></div></div><div class="field row"><p class="lab">사이렌 유형</p><div role="group" aria-label="사이렌 유형" class="seg"><button data-o="siren:wail" aria-pressed="true">웨일</button><button data-o="siren:yelp" aria-pressed="false">옐프</button><button data-o="siren:hilo" aria-pressed="false">하이로</button></div></div><p id="sirenInfo" class="help"></p></section>
  <section id="road43"><h3><svg class="ic i-road" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3 3 21M16 3l5 18M12 4v3m0 4v3m0 4v3"/></svg>도로 환경</h3><div class="field row"><p class="lab">날씨</p><div class="seg" role="group" aria-label="날씨"><button data-weather="dry" aria-pressed="true">맑음</button><button data-weather="rain" aria-pressed="false">비</button></div></div>
@@ -3469,6 +3476,27 @@ function driveReading(reading, geo) {
   return {...reading, dir:null, displayDir:null, limited:true};
 }
 const $ = (id) => document.getElementById(id);
+// 그림 시계(개발판 102): 게임 그림에 쓰는 시간은 모두 여기서 1/60초 한 칸씩만 흐른다.
+// 평소에는 실제 시간을 칸 단위로 따라가고, hold가 켜지면(사진 도구) step()을 부를 때만 흐른다.
+const clock102=globalThis.clock102=(()=>{
+ const queue=new Map();let id=0,asked=0,base=null,last=-1e9
+ const c={rate:60,tick:0,hold:!!globalThis.HOLD102,quiet:false}
+ // x칸 뒤처졌을 때 몇 칸 나아갈지. 바로 앞에서 나아간 만큼을 되도록 이어서, 화면 주기가 조금 흔들려도 멈칫하거나 건너뛰지 않는다
+ c.follow=()=>{let same=1;return x=>{const n=Math.abs(x-same)<.75?same:Math.max(0,Math.round(x));same=Math.max(1,n);return n}}
+ const lead=c.follow()
+ const real=()=>{const t=performance.now();base??=t;last=t;return (t-base)*c.rate/1000}
+ const run=()=>{for(const n of [...queue.keys()]){const f=queue.get(n);if(queue.delete(n))f(c.now())}}
+ const turn=()=>{asked=0;const go=lead(real()-c.tick);if(go>0){c.tick+=go;run()}if(queue.size&&!asked)asked=requestAnimationFrame(turn)}
+ // 지금 시각(밀리초). 한동안 아무것도 움직이지 않았으면 그사이 흐른 시간을 먼저 따라잡는다
+ c.now=()=>{if(!c.hold&&performance.now()-last>100)c.tick=Math.max(c.tick,Math.floor(real()));return c.tick*1000/c.rate}
+ c.next=f=>{queue.set(++id,f);if(!c.hold&&!asked)asked=requestAnimationFrame(turn);return id}
+ c.cancel=n=>{queue.delete(n)}
+ c.step=(n=1)=>{while(n-->0){c.tick++;run()}}
+ c.waiting=()=>queue.size
+ // 씨앗이 같으면 늘 같은 순서로 나오는 무작위 값. 단계 그림은 Math.random 대신 이것만 쓴다
+ c.random=seed=>{let a=seed>>>0;return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+ return c
+})()
 let scenario = 'pass', results = [], dur = 0, mode = 'sim', raf = 0, actx = null, src = null, t0 = 0, live = null, liveRes = [];
 const motionTxt = { approach: ['다가오는 중', 'var(--red)'], recede: ['멀어지는 중', 'var(--mute)'], pass: ['방금 지나감', 'var(--blue)'], steady: ['사이렌 감지 · 거리 비슷', 'var(--red)'], unknown: ['사이렌 감지 · 판단 중', 'var(--red)'] };
 
@@ -3628,7 +3656,7 @@ function show(r, stereo, tView) {
     q.setAttribute('opacity', r.detected ? '1' : '0');
     q.textContent = r.limited ? '방향 판단 보류' : known ? '추정: ' + sideTxt(r) : stereo ? '방향 판단 중' : '방향을 알 수 없어요 (모노 입력)';
   }
-  const on = Math.floor(performance.now() / 300) % 2; $('lt1').setAttribute('opacity', on ? 1 : .3); $('lt2').setAttribute('opacity', on ? .3 : 1);
+  const on = Math.floor(clock102.now() / 300) % 2; $('lt1').setAttribute('opacity', on ? 1 : .3); $('lt2').setAttribute('opacity', on ? .3 : 1);
 }
 
 function pointer59(ev){
@@ -3725,7 +3753,7 @@ function stopAll() {
   $('mic').classList.remove('activeInput');$('mic').textContent='마이크 켜기'
   $('prep59').hidden=true;prepID++;$('play').disabled=false;$('play').textContent='주행 시작';$('stop').textContent='일시정지';driveStatus('대기')
 
-  cancelAnimationFrame(raf); raf = 0; if (liveRun) { liveRun.stop(); liveRun = null; } if (livePaused) { livePaused.stop(); livePaused = null; } paintRoad(null); ducked = false; wasDet = false; $('pop').hidden = true; $('duck').textContent = ''; mGain = null;
+  clock102.cancel(raf); raf = 0; if (liveRun) { liveRun.stop(); liveRun = null; } if (livePaused) { livePaused.stop(); livePaused = null; } paintRoad(null); ducked = false; wasDet = false; $('pop').hidden = true; $('duck').textContent = ''; mGain = null;
   try { src && src.stop(); } catch (e) {} src = null;
   if(globalThis.driveOutput){globalThis.driveOutput.disconnect();globalThis.driveOutput=null}
   if (live) { try { live.node.disconnect(); live.stream.getTracks().forEach(t => t.stop()); } catch (e) {} live = null; $('mic').textContent = '마이크 켜기'; }
@@ -3816,15 +3844,16 @@ function playLoaded() {
       const s0 = src; src = { stop() { try { s0.stop(); ms.stop(); } catch (e) {} } };
     }
   } catch (e) { useAudio = false; }
-  const p0 = performance.now();
+  const p0 = clock102.now(), ahead = clock102.follow(); let tick = 0;
   const step = () => {
-    const tNow = useAudio ? heardT(a) - t0 : (performance.now() - p0) / 1000;
+    tick += ahead((useAudio ? heardT(a) - t0 : (clock102.now() - p0) / 1000) * clock102.rate - tick);
+    const tNow = tick / clock102.rate;
     let i = 0, lo = 0, hi = results.length - 1; while (lo <= hi) { const m = (lo + hi) >> 1; if (results[m].t <= tNow) { i = m; lo = m + 1; } else hi = m - 1; }
     const cur = tNow > 0 ? results[i] : null; show(cur, stereoNow, tNow); paintRoad(Math.max(0, tNow)); draw(results, Math.max(0, tNow), 0);
     if (cur) setDuck(cur.detected, cur);
-    if (tNow < dur) raf = requestAnimationFrame(step); else { raf = 0; setDuck(false); $('msg').textContent = '도착했어요. 다른 차선이나 음악, 폰 방향도 바꿔 보세요.'; }
+    if (tNow < dur) raf = clock102.next(step); else { raf = 0; setDuck(false); $('msg').textContent = '도착했어요. 다른 차선이나 음악, 폰 방향도 바꿔 보세요.'; }
   };
-  raf = requestAnimationFrame(step);
+  raf = clock102.next(step);
 }
 
 document.querySelectorAll('[data-s]').forEach(b => b.onclick = () => {
@@ -3966,8 +3995,8 @@ $('mic').onclick = async () => {
     live = { stream, node }; $('mic').textContent = '마이크 끄기'; stereoNow = two;
     $('msg').textContent = `듣는 중 (${two ? '2채널' : '모노'}). 소리는 이 기기 밖으로 나가지 않아요.`;
     $('roadNote').textContent = two ? '실시간 2채널: 채널 순서는 기기마다 달라요.' : '모노 입력이라 방향은 판단하지 않아요.';
-    const step = () => { const r = liveRes[liveRes.length - 1]; if (r) { show(r, stereoNow); draw(liveRes, r.t, 20); setDuck(r.detected, r); } raf = requestAnimationFrame(step); };
-    raf = requestAnimationFrame(step);
+    const step = () => { const r = liveRes[liveRes.length - 1]; if (r) { show(r, stereoNow); draw(liveRes, r.t, 20); setDuck(r.detected, r); } raf = clock102.next(step); };
+    raf = clock102.next(step);
   } catch (err) {
     $('msg').textContent = '이 미리보기 화면에서는 마이크를 쓸 수 없어요. 폰 녹음 앱으로 녹음한 뒤 "녹음 파일"로 확인해 주세요.';
   }
@@ -4101,7 +4130,10 @@ function playLive() {
     a.resume && a.resume(); t0 = a.currentTime + 0.15;
     musG = a.createGain(); musG.gain.value = lv.gM; mGain = a.createGain(); mGain.gain.value = 1; musG.connect(mGain); mGain.connect(speaker);
   } catch (e) { useAudio = false; }
-  let p0 = performance.now(), tPause = 0;
+  if (clock102.hold) useAudio = false;
+  let p0 = clock102.now(), tPause = 0, tick = 0, made = 0;
+  const ahead = clock102.follow();
+  const lastTick = Math.ceil(dur * clock102.rate), shown = () => Math.min(dur, tick / clock102.rate);
   // each block overlaps the next by F samples with matching fades, so the joins make no clicks
   const block = (chs, s0, e0, dst) => {
     const s = Math.max(0, s0), e = Math.min(n, e0 + F), len = e - s, b = a.createBuffer(chs.length, len, sr);
@@ -4113,15 +4145,26 @@ function playLive() {
     const src = a.createBufferSource(); src.buffer = b; src.connect(dst); src.start(t0 + s / sr);
     src.onended = () => { const i = srcs.indexOf(src); if (i >= 0) srcs.splice(i, 1); }; srcs.push(src);
   };
-  const pump = () => {
-    if (stopped) return;
-    const tA = useAudio ? a.currentTime - t0 : (performance.now() - p0) / 1000, want = Math.min(n, Math.ceil((tA + lead) * sr));
-    while (sched < want) {
-      const e = Math.min(n, sched + chunk), e2 = Math.min(n, e + F); mix.render(e2);
+  // 소리는 0.1초 묶음으로 만든다. 묶음을 만드는 때를 재생 장치의 시계가 아니라 칸이 정하므로 음악 음량을 줄이는 순간이 늘 같다
+  const make = (t) => {
+    const want = Math.min(n, Math.ceil((t + lead) * sr));
+    while (made < want) {
+      const e = Math.min(n, made + chunk), e2 = Math.min(n, e + F); mix.render(e2);
       // Playback is still raw in mixed mode and reference-cleaned in the
       // default mode. The analyzed audio can be downloaded independently.
       if (canc && e2 > cDone) { for (let k = 0; k < 2; k++) nl[k](mix.MIC[k], mix.RP, cDone, e2, CL[k]); cDone = e2; }
-      const S = canc ? CL : mix.MIC; heardSig = S;
+      made = e;
+    }
+  };
+  const pump = () => {
+    if (stopped) return;
+    make(shown());
+    // 화면이 멈칫하거나 다른 탭에 있어 소리가 끊기기 직전이면 칸을 기다리지 않고 이어 만든다
+    const tA = useAudio ? a.currentTime - t0 : 0;
+    if (useAudio && made < n && made / sr - tA < 0.12) make(tA);
+    const S = canc ? CL : mix.MIC; heardSig = S;
+    while (sched < made) {
+      const e = Math.min(made, sched + chunk);
       if (useAudio) { try { block([S[0], S[1]], sched, e, speaker); } catch (er) { useAudio = false; } }
       sched = e;
     }
@@ -4137,28 +4180,27 @@ function playLive() {
     },
     // pause: keep everything made so far and remember the point now being heard
     pause() {
-      tPause = Math.min(dur, Math.max(0, useAudio ? heardT(a) - t0 : (performance.now() - p0) / 1000));
+      tPause = shown();
       stopped = true; clearInterval(timer); for (const s of srcs.splice(0)) { try { s.stop(); } catch (e) {} }
       if (musG) { try { musG.gain.cancelScheduledValues(0); musG.gain.value = lv.gM; } catch (e) {} }
-      cancelAnimationFrame(raf); raf = 0; livePaused = this; liveRun = null; return tPause;
+      clock102.cancel(raf); raf = 0; livePaused = this; liveRun = null; return tPause;
     },
     // resume: play again from the paused point, the analysis carries on where it was
     resume() {
       stopped = false; livePaused = null; liveRun = this;
       try { a.resume && a.resume(); t0 = a.currentTime + 0.12 - tPause; } catch (e) { useAudio = false; }
-      p0 = performance.now() - tPause * 1000; sched = Math.min(n, Math.floor(tPause * sr));
-      pump(); timer = setInterval(pump, 50); raf = requestAnimationFrame(step);
+      p0 = clock102.now() - tPause * 1000; sched = Math.min(n, Math.floor(tPause * sr));
+      pump(); timer = setInterval(pump, 50); raf = clock102.next(step);
     },
     stop() { stopped = true; speaker.disconnect();if(globalThis.driveOutput===speaker)globalThis.driveOutput=null; clearInterval(timer); for (const s of srcs.splice(0)) { try { s.stop(); } catch (e) {} } try { mGain && mGain.disconnect(); musG && musG.disconnect(); } catch (e) {} }
   };
   pump(); timer = setInterval(pump, 50);
   const gate71=warningGate71()
-  let lastChart=-1,visualTime=0,held71=null
-  const step = () => {
-    if (stopped) return;
+  let lastChart=-1,held71=null,cur=null
+  const advance = () => {
     pump();
-    const tNow=visualTime=Math.min(dur,Math.max(visualTime,useAudio?heardT(a)-t0:(performance.now()-p0)/1000));
-    const upto = Math.min(mix.done, Math.max(0, Math.floor(tNow * sr)));
+    const tNow = shown();
+    const upto = Math.min(mix.done, Math.floor(tNow * sr));
     if (canc && upto > cDone) { for (let k = 0; k < 2; k++) nl[k](mix.MIC[k], mix.RP, cDone, upto, CL[k]); cDone = upto; }
     const S = canc ? CL : mix.CH;
     for (let g = 0; fs + N <= upto && g < 400; g++) {
@@ -4168,20 +4210,28 @@ function playLive() {
     }
     const current = tNow > 0 && results.length ? results[results.length - 1] : null;
     // Road context only limits the UI. Estimates and recordings remain unaltered.
-    let cur=presentDrive(current,L.geo);
+    cur=presentDrive(current,L.geo);
     if(cur?.detected&&held71!=null)
       cur={...cur,displayDir:null,dir:null,unresolved:true,rechecking:true,heldSeconds:held71,motion:'unknown'}
+    if(cur)setDuck(cur.detected,cur);
+    if (ducked !== duckIn) { duckIn = ducked; ctl.set(mix.done / sr, 'gM', lv.gM * (duckIn ? 0.15 : 1)); }
+    review.record(L,cur,tNow)
+  };
+  const step = () => {
+    if (stopped) return;
+    const heard = (useAudio ? heardT(a) - t0 : (clock102.now() - p0) / 1000) * clock102.rate;
+    const goal = Math.min(lastTick, tick + ahead(heard - tick));
+    do { if (tick < goal) tick++; advance(); } while (tick < goal && !stopped);
+    if (stopped) return;
+    const tNow = shown();
     const elapsed=Math.floor(Math.max(0,tNow))
     driveStatus(Math.floor(elapsed/60)+':'+String(elapsed%60).padStart(2,'0'),Math.max(0,tNow)/dur)
-    if(cur)setDuck(cur.detected,cur);
-    review.record(L,cur,tNow)
     show(cur, true, tNow); paintRoad(Math.max(0,tNow));
     if(tNow-lastChart>.15||tNow>=dur){lastChart=tNow;draw(results,Math.max(0,tNow),0)}
-    if (ducked !== duckIn) { duckIn = ducked; ctl.set(mix.done / sr, 'gM', lv.gM * (duckIn ? 0.15 : 1)); }
-    if (tNow < dur) raf = requestAnimationFrame(step);
+    if (tNow < dur) raf = clock102.next(step);
     else { raf = 0; if (liveRun) { liveRun.stop(); liveRun = null; } driveStatus('완료',1);setDuck(false);$('msg').textContent='';review.end(); }
   };
-  raf = requestAnimationFrame(step);
+  raf = clock102.next(step);
 }
 
 // 정지 pauses a running drive; 출발 then carries on from the same spot (a changed setting starts over)
@@ -4882,7 +4932,7 @@ const V3 = (() => {
       icon.classList.toggle('instant',!!review?.active)
     }
     if(PH.ban.getAttribute('aria-hidden')!==String(!a))PH.ban.setAttribute('aria-hidden',String(!a))
-    const d=new Date();put('phClock',String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0'))
+    const d=clock102.hold?new Date(2026,0,1,9,41):new Date();put('phClock',String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0'))
   }
   // ---- v21: the phone's map, drawn like a navigation app's driving view: the roads, my route in blue and my place as an
   // arrow. No cars (a navigation app does not see them). It moves with the same drive as the road view, at the same speed.
@@ -5207,7 +5257,7 @@ const V3 = (() => {
   const still = typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
   function idle(ts) {
     idleRaf = 0; if ($("play").disabled||review?.frozen||raf || liveRun || livePaused || !idleInView()) return;
-    if (idleT != null && ts != null) { const dt = Math.min(0.1, (ts - idleT) / 1000); if(exit58){
+    if (idleT != null && ts != null) for (let left = Math.min(6, Math.round((ts - idleT) * clock102.rate / 1000)); left > 0; left--) { const dt = 1 / clock102.rate; if(exit58){
       const e=exit58;e.time+=dt
       const v=(opt.my||60)/3.6
       const prev=e.v
@@ -5217,10 +5267,10 @@ const V3 = (() => {
       if(e.d>=e.length){settle74(e,v);exit58=null;idleS=0}
     }else{idleX+=dt*(opt.my||(home58?60:0))/3.6;idleS+=dt} } idleT = ts;
     render(last.r, null);
-    if ((!still||exit58) && typeof document !== 'undefined' && !document.hidden) idleRaf = requestAnimationFrame(idle);
+    if ((!still||exit58) && typeof document !== 'undefined' && !document.hidden) idleRaf = clock102.next(idle);
   }
   let held = null;
-  function kick() { if(review?.frozen){render(last.r,last.tv);return} if (livePaused && held) { render(held.r, held.tv); return; } if (!idleRaf && !raf && !liveRun && idleInView()) { idleT = null; idleRaf = requestAnimationFrame(idle); } }
+  function kick() { if(review?.frozen){render(last.r,last.tv);return} if (livePaused && held) { render(held.r, held.tv); return; } if (!idleRaf && !raf && !liveRun && idleInView()) { idleT = null; idleRaf = clock102.next(idle); } }
   if (typeof ResizeObserver !== 'undefined') {
     const onResize = new ResizeObserver(() => { if (!raf) render(last.r, last.tv); });
     onResize.observe(cv);
@@ -5233,7 +5283,7 @@ const V3 = (() => {
         else if (e.target === PH?.cv) phoneInView = e.isIntersecting;
       }
       if (idleInView()) kick();
-      else if (idleRaf) { cancelAnimationFrame(idleRaf); idleRaf = 0; idleT = null; }
+      else if (idleRaf) { clock102.cancel(idleRaf); idleRaf = 0; idleT = null; }
     });
     observePreview.observe(cv);
     if (PH?.cv) observePreview.observe(PH.cv);
@@ -5463,9 +5513,9 @@ $('mic').onclick = async () => {
       const r = liveRes[liveRes.length - 1];
       if (r) { show(r, stereoNow); draw(liveRes, r.t, spkAt >= 0 ? 0 : 20); setDuck(r.detected, r); }
       if (spkAt >= 0 && performance.now() - lastMsg > 500 && !shown) { lastMsg = performance.now(); $('msg').textContent = '스피커 시험: ' + spkLine(spkCompare(spkRef, liveRes), done); if (done) shown = true; }
-      raf = requestAnimationFrame(step);
+      raf = clock102.next(step);
     };
-    raf = requestAnimationFrame(step);
+    raf = clock102.next(step);
   } catch (err) {
     if(inputRequest!==request)return
     stopAll()
@@ -5543,7 +5593,7 @@ review=(()=>{
    globalThis.refreshDrive?.()
  }
  function pause(){
-   cancelAnimationFrame(task);task=0;toggle.textContent='재생'
+   clock102.cancel(task);task=0;toggle.textContent='재생'
  }
  function leave(restore=true){
   pause()
@@ -5631,12 +5681,12 @@ review=(()=>{
    if(!active)return
    paint(t+Math.max(0,now-then)*speed/1000)
    then=now
-   if(t>=last())pause();else task=requestAnimationFrame(step)
+   if(t>=last())pause();else task=clock102.next(step)
  }
  function play(){
    if(task){pause();return}
    if(t>=last())paint(0)
-   toggle.textContent='일시정지';then=performance.now();task=requestAnimationFrame(step)
+   toggle.textContent='일시정지';then=clock102.now();task=clock102.next(step)
  }
  function start(offset){
    report.close()
@@ -6210,6 +6260,27 @@ review=(()=>{
   const v=document.getElementById('driveView').getBoundingClientRect(),a=document.getElementById('roadPicker').getBoundingClientRect(),b=document.getElementById('focusView').getBoundingClientRect()
   if(!v.width||!b.width)return slot()
   const left=(a.width?a.right:v.left)-v.left+8,right=b.left-v.left-8;return right-left>=128?{left,right,top:b.top-v.top,row:b.height}:null}}
+
+;(()=>{
+ // 숫자 0~9: 그래픽 단계. 글자를 쓰는 중이거나 창이 열려 있으면 듣지 않는다
+ const view=document.getElementById('driveView'),note=document.getElementById('note102'),row=[...document.querySelectorAll('[data-level]')]
+ let timer=0
+ const say=n=>{
+  for(const b of row)b.setAttribute('aria-pressed',String(+b.dataset.level===n))
+  if(!note||clock102.hold)return
+  const own=n&&globalThis.level102?.slots[n].length
+  note.textContent=n===0?'LEVEL 0 · 처음 모습':own?'LEVEL '+n:'LEVEL '+n+' · 아직 비어 있어요'
+  note.classList.add('on');clearTimeout(timer);timer=setTimeout(()=>note.classList.remove('on'),1600)
+ }
+ const go=n=>{if(!globalThis.level102)return;LEVEL=n;say(LEVEL)}
+ document.addEventListener('keydown',e=>{
+  const m=/^(?:Digit|Numpad)([0-9])$/.exec(e.code)
+  if(!m||e.repeat||e.defaultPrevented||e.ctrlKey||e.altKey||e.metaKey||e.shiftKey||e.isComposing||e.target.isContentEditable||
+     view.hidden||document.querySelector('dialog[open]')||e.target.closest?.('input,select,textarea,[role=textbox]'))return
+  e.preventDefault();go(+m[1])
+ })
+ for(const b of row)b.onclick=()=>go(+b.dataset.level)
+})()
 </script>
 <script type=module>
 const blob=s=>URL.createObjectURL(new Blob([s],{type:'text/javascript'})),decode=s=>new TextDecoder().decode(Uint8Array.from(atob(s),c=>c.charCodeAt(0)))
@@ -7334,6 +7405,7 @@ function odometer(owner,id,t,path){
 }
 // One small road-space chevron, oriented to the same eight sectors as the estimate.
 // It never reads the position of the emergency vehicle.
+const clock102=globalThis.clock102??{tick:0,hold:false,quiet:false,now:()=>performance.now(),next:f=>requestAnimationFrame(f)}
 const senseMarker=group(scene)
 const markerShape=new T.Shape()
 markerShape.moveTo(-.49,0);markerShape.lineTo(0,.36);markerShape.lineTo(.49,0)
@@ -7362,7 +7434,7 @@ function moveCamera(mode,tunnel,eye,aim,live,speed){
   const adjusted=anchor-Math.atan(Math.tan(anchor-pitch)*baseZoom/zoom)
   aim.y=eye.y-(eye.z-aim.z)*Math.tan(adjusted)
  }
- const now=performance.now()
+ const now=clock102.now()
 
  if(cameraMotion.matches||!!tunnel!==wasTunnel||!shownMode)moveStart=-Infinity
  else if(shownMode!==mode){
@@ -7381,7 +7453,7 @@ function moveCamera(mode,tunnel,eye,aim,live,speed){
  if(tunnel)shownEye.y=Math.min(5.42,shownEye.y)
  cam.position.copy(shownEye);cam.lookAt(shownAim)
  shownMode=mode;wasTunnel=!!tunnel
- if(u<1&&!redraw)redraw=requestAnimationFrame(()=>{
+ if(u<1&&!redraw)redraw=clock102.next(()=>{
   redraw=0
   if(!document.querySelector('.lvbar.running'))globalThis.refreshDrive?.()
  })
@@ -7652,7 +7724,7 @@ function patch62(batch,x,y,z,w,h,color,intensity){
 const bounce66=new T.Color(0),rainTint66=new T.Color(0xb8c6d1)
  let previousTunnel66=null,start66=0,from66=0,level66=0
  function adapt66(tun,exit,reduced){
-  const now=performance.now()
+  const now=clock102.now()
   if(previousTunnel66!==!!tun){
    from66=previousTunnel66===null?+!!tun:level66
    start66=now;previousTunnel66=!!tun
@@ -8014,6 +8086,8 @@ const post84=(()=>{
    #include <tonemapping_fragment>
    #include <colorspace_fragment>
   }`})
+ // 붙박이 물건이 있을 때만 쓰는 마지막 그림. 도로의 틈새 그늘이 끝난 뒤에 겹쳐서 그늘이 묻지 않는다
+ const endFront=new T.ShaderMaterial({uniforms:{...end.uniforms,front102:{value:null}},vertexShader:vert,depthTest:false,depthWrite:false,fragmentShader:end.fragmentShader.replace('uniform sampler2D picture','uniform sampler2D front102,picture').replace('gl_FragColor=vec4(c,1.);','{vec4 f=texture2D(front102,at);c=c*(1.-f.a)+f.rgb;}\n   gl_FragColor=vec4(c,1.);')})
  const fit=(t,w,h)=>{if(t.width!==w||t.height!==h)t.setSize(w,h)}
  const view=(m,to)=>{quad.material=m;const auto=r.shadowMap.autoUpdate;r.shadowMap.autoUpdate=false;r.setRenderTarget(to);r.render(stage,flat);r.shadowMap.autoUpdate=auto}
  // w, h는 화면 점. 뒤쪽 거울처럼 작은 그림은 그늘 없이 그린다
@@ -8021,9 +8095,10 @@ const post84=(()=>{
   if(warm96.step===1){fit(main,w,h);r.setRenderTarget(main);if(!small)warm96.job=r.compileAsync(scene,cam);r.setRenderTarget(null);return}
   const t=small?side:main,rich=!small&&pace77.level<2;fit(t,w,h)
   r.setRenderTarget(t);r.setClearColor(0,1);r.render(scene,cam)
-  end.uniforms.picture.value=t.texture;end.uniforms.power.value=rich?1:0
+  const front102=small?null:level102.front(w,h)
+  end.uniforms.picture.value=small||!level102.now?t.texture:level102.hdr(t,w,h,cam);end.uniforms.power.value=rich?1:0
   if(rich){const m=cam.projectionMatrix.elements,hw=Math.max(8,w>>1),hh=Math.max(8,h>>1);fit(shade,hw,hh);lens.near.value=cam.near;lens.far.value=cam.far;lens.ray.value.set(1/m[0],1/m[5],m[8]/m[0],m[9]/m[5]);lens.size.value.set(hw,hh);end.uniforms.half84.value.set(hw,hh);view(ao,shade)}
-  view(end,null)
+  if(front102){endFront.uniforms.front102.value=front102;view(endFront,null)}else view(end,null)
  }
 })()
 // 처음 몇 장은 그림이 정말 나왔는지 작은 그림으로 확인하고, 새까맣게 나오는 기기에서는 예전 방식으로 바꾼다
@@ -8086,8 +8161,10 @@ roll(ego,paths?.ego?odometer(paths.key,'ego',t,paths.ego):mx)
 const reduced=mildLights.matches
 const braking=live&&(speed<.5||(paths?.key&&paths.key.myX(t+.16)-paths.key.myX(t)<speed*.16/3.6-.012))
 tailBlade.material.emissiveIntensity=braking?4.6:.20+.55*night75.value
-{const x76=paths?.key?.myX,a76=live&&x76&&t>.3?Math.max(-4,Math.min(3,(x76(t+.15)-2*x76(t)+x76(t-.15))/.0225)):0
- for(const list of [ego.userData.near75,ego.userData.far75])for(const m of list){m.rotation.x=reduced?0:a76*.0052;m.rotation.z=reduced?0:curve61.value.x*5.5;m.position.y=reduced?0:.0016*Math.sin(mx*1.9)*Math.min(1,speed/30)}}
+{const back102=live&&paths?.key?.myX?paths.key.myX(Math.max(0,t-1/60)):mx-speed/216,shape102=document.getElementById('driveView').dataset.roadshape
+ const lean102=shape102==='flat'||tun&&!exit?0:(tun?1-level66:1)*.00138*Math.cos(back102/132)
+ const x76=paths?.key?.myX,a76=live&&x76&&t>.3?Math.max(-4,Math.min(3,(x76(t+.15)-2*x76(t)+x76(t-.15))/.0225)):0
+ for(const list of [ego.userData.near75,ego.userData.far75])for(const m of list){m.rotation.x=reduced?0:a76*.0052;m.rotation.z=reduced?0:lean102*5.5;m.position.y=reduced?0:.0016*Math.sin(mx*1.9)*Math.min(1,speed/30)}}
 brakingGlow.visible=!!braking;brakingGlow.material.opacity=.34
 for(const {sign,lamp,glow} of indicators39){
  lamp.visible=glow.visible=signal===sign&&(reduced||((live?t:mx/16.667)% .82)<.44)
@@ -8316,11 +8393,12 @@ const settings61=document.getElementById('driveView').dataset
  weather61(settings61.weather==='rain'&&(!tun||portal66<50),live?t:mx*.06,speed,night47,useDusk,reduced,over?rx:null,tun?portal66:-Infinity,tun?1-warmth60:1)
 if(tun&&warmth60>.5)scene.fog.far=-scene.fog.far
 lighting62(mx,t,night47,useDusk,tun,over,rx,settings61.weather==='rain',target,sir,VT,reduced,my,isRiver61,warmth60,portal66)
-if(warm96.step!==1&&!tun&&city.visible)strip77(look77)
+if(warm96.step!==1&&!tun&&city.visible){const q=clock102.quiet;clock102.quiet=false;strip77(look77);clock102.quiet=q}
+if(level102.now)level102.frame({t,live,tick:clock102.tick,meters:mx,speed,night:night47,dusk:useDusk,rain:rain77,tunnel:!!tun})
 draw84(scene,cam)
-g.drawImage(r.domElement,0,0,W,H)
-if(pace77.level<3)bloom76(g,W,H,night47?.62:tun?.42*warmth60:useDusk?.30:settings61.weather==='rain'?.2:.10)
-finish77(g,W,H)
+if(!clock102.quiet)g.drawImage(r.domElement,0,0,W,H)
+if(!clock102.quiet&&pace77.level<3)bloom76(g,W,H,night47?.62:tun?.42*warmth60:useDusk?.30:settings61.weather==='rain'?.2:.10)
+if(!clock102.quiet)finish77(g,W,H)
 if(behind&&target&&target[0]<-3&&H>205){
  const slot=globalThis.mirrorSlot76?.(),room=slot&&slot.right-slot.left,wide=room>420
  const width=slot?Math.min(room,wide?Math.min(340,H*.62):room):Math.min(W*.48,295,H*1.05),height=slot?Math.min(width/3.3,wide?96:58):Math.min(width/3.75,H*.178)
@@ -8335,7 +8413,7 @@ if(behind&&target&&target[0]<-3&&H>205){
  try{
   ego.visible=route.visible=senseMarker.visible=false;rearCity75.visible=true;for(const {batch} of streetTiles)batch.visible=false
   for(const o of rearSet)o.visible=true
-  const sh80=Math.round(height*pixels),sw80=Math.round(width*pixels),fresh80=!live||mirror80.width!==sw80||mirror80.height!==sh80||(mirror80.turn^=1)
+  const sh80=Math.round(height*pixels),sw80=Math.round(width*pixels),fresh80=!live||clock102.hold||mirror80.width!==sw80||mirror80.height!==sh80||(mirror80.turn^=1)
   if(fresh80){
   r.setViewport(0,0,width,height);r.setScissor(0,0,width,height);r.setScissorTest(true)
   r.shadowMap.autoUpdate=false
@@ -8356,6 +8434,56 @@ if(behind&&target&&target[0]<-3&&H>205){
 }
 
 }
+// 그래픽 단계(개발판 102): LEVEL 숫자 하나로 1~9단계의 변화를 켜고 끈다. LEVEL 3이면 1, 2, 3이 함께 켜진다.
+// 단계 코드는 levels/1.js ~ levels/9.js에 넣고 level102.add(번호,{...})로 알린다. LEVEL 0에서는 아무것도 실행하지 않는다.
+const level102=(()=>{
+ const slots=Array.from({length:10},()=>[]),lit=new Set()
+ let now=0,pair=null,front=null
+ // 화면에 늘 붙어 있는 물건의 자리. 도로와 다른 장면, 다른 카메라, 다른 깊이를 써서 벽이나 차를 뚫지 않는다. 비어 있으면 그리지 않는다
+ const pinned={scene:new T.Scene(),cam:new T.PerspectiveCamera(40,1,.01,20)}
+ const tool={T,scene,cam,renderer:r,ego,pinned,uniforms:u77,clock:clock102,random:clock102.random}
+ const half=o=>new T.WebGLRenderTarget(8,8,{type:T.HalfFloatType,...o}),fit=(t,w,h)=>{if(t.width!==w||t.height!==h)t.setSize(w,h)}
+ // 화면 전체에 한 번 덧그리는 도구. at은 화면 자리(0~1), 넣고 싶은 값은 uniforms로 넘긴다
+ let quad=null,stage=null,flat=null
+ tool.pass=(fragment,uniforms={})=>{
+  const m=new T.ShaderMaterial({uniforms,vertexShader:'varying vec2 at;void main(){at=uv;gl_Position=vec4(position.xy,0.,1.);}',fragmentShader:'varying vec2 at;'+fragment,depthTest:false,depthWrite:false})
+  return to=>{if(!quad){quad=new T.Mesh(new T.PlaneGeometry(2,2));quad.frustumCulled=false;stage=new T.Scene();stage.add(quad);flat=new T.OrthographicCamera(-1,1,1,-1,0,1)}
+   const auto=r.shadowMap.autoUpdate;quad.material=m;r.shadowMap.autoUpdate=false;r.setRenderTarget(to);r.render(stage,flat);r.shadowMap.autoUpdate=auto}
+ }
+ const each=(n,f)=>{for(const p of slots[n])f(p)}
+ const api={slots,tool,pinned,get now(){return now},
+  // 단계 하나에 여러 조각을 넣을 수 있다. on/off는 켜고 끌 때 한 번, frame은 그리기 직전, hdr은 색을 바꾸기 전 화면 전체에
+  add(n,part){if(!(n>=1&&n<=9))throw Error('LEVEL '+n);slots[n].push(part);if(now>=n)part.on?.(tool);return part},
+  set(n){
+   n=Math.min(9,Math.max(0,Math.trunc(+n)||0));if(n===now)return now
+   for(let k=now;k>n;k--)each(k,p=>p.off?.(tool))
+   for(let k=now+1;k<=n;k++)each(k,p=>p.on?.(tool))
+   now=n;for(const f of lit)f(n);globalThis.refreshDrive?.();return now
+  },
+  watch(f){lit.add(f)},
+  filled(n){let k=0;for(let i=1;i<=n;i++)k+=slots[i].length;return k},
+  frame(at){for(let k=1;k<=now;k++)each(k,p=>p.frame?.(tool,at))},
+  // 장면을 그린 HDR 그림을 받아 단계별 효과를 차례로 얹고, 마지막 그림을 돌려준다
+  hdr(world,w,h,camera){
+   let at=world.texture
+   for(let k=1;k<=now;k++)for(const p of slots[k])if(p.hdr){
+    pair??=[half({depthBuffer:false}),half({depthBuffer:false})]
+    const to=pair.find(t=>t.texture!==at);fit(to,w,h)
+    p.hdr(tool,{input:at,output:to,depth:world.depthTexture,width:w,height:h,camera});at=to.texture}
+   return at
+  },
+  // 붙박이 물건은 제 그림판에 따로 그려 두고 색을 바꾸기 직전에 겹친다
+  front(w,h){
+   if(!now||!pinned.scene.children.some(o=>o.visible))return null
+   front??=half({samples:4});fit(front,w,h);pinned.cam.aspect=w/h;pinned.cam.updateProjectionMatrix()
+   const auto=r.shadowMap.autoUpdate;r.shadowMap.autoUpdate=false;r.setRenderTarget(front);r.setClearColor(0,0);r.clear();r.render(pinned.scene,pinned.cam);r.shadowMap.autoUpdate=auto
+   return front.texture
+  }}
+ Object.defineProperty(globalThis,'LEVEL',{configurable:true,get:()=>now,set:api.set})
+ return globalThis.level102=api
+})()
+// 사진 도구가 시간을 건너뛸 때는 계산만 하고 그리지 않는다. 평소 화면에는 이 줄이 걸리지 않는다
+if(clock102.hold){globalThis.fixedQuality77=true;const draw=r.render;r.render=(...a)=>{if(!clock102.quiet)return draw.apply(r,a)}}
 // 개발판 96: 그림 준비를 뒤에서 하고, 그동안 화면은 멈추지 않는다. 준비 전에 출발하면 바로 이어 그린다
 {const draw=globalThis.dopplerGL,note=document.getElementById('load96'),box=note?.parentNode,bar=note?.querySelector?.('s')
  if(!bar)warm96.step=3

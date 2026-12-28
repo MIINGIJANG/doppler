@@ -982,4 +982,7 @@ s=_fit100(s)
 _sys.path.insert(0,str(r.parent.joinpath("flat101").resolve()))
 from flat101 import apply as _flat101
 s=_flat101(s)
+_sys.path.insert(0,str(r.parent.joinpath("level102").resolve()))
+from level102 import apply as _level102
+s=_level102(s)
 (r/'v26.html').write_text(s)
