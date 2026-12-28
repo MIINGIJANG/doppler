@@ -1,0 +1,6 @@
+/* 개발판 101 · 주소창이 보이는 가로 화면: 방향 원이 아래 글자와 겹치지 않게 줄인다 */
+@media(max-height:374px) and (min-width:560px) and (max-width:1030px) and (orientation:landscape){
+ [data-im=flat] .hero .card.live .dial{height:calc(100svh - 236px)!important;min-height:0!important;align-self:center}
+ [data-im=flat] .hero .card.live .dial svg{height:100%!important;width:auto!important;max-width:100%;margin:0 auto;display:block}
+}
+[data-im=flat] body:not(.focusDrive) #roadPicker{display:flex}

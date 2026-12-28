@@ -1,5 +1,5 @@
 /* 개발판 89 · 출발 전에는 할 일 하나만 크게 */
-@media(max-width:719px){
+@media(max-width:559px),(max-width:719px) and (min-height:501px){
  [data-im=phone] .lvbar.idle{grid-template-columns:none}
  [data-im=phone] .lvbar.idle :is(#rewind,.timeline){display:none}
  [data-im=phone] .lvbar.idle #play{flex:1;width:auto;min-height:52px;font-size:17px;letter-spacing:-.01em}

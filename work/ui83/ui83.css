@@ -29,7 +29,7 @@
  [data-im] .card.live{transition:box-shadow .24s linear}
 }
 @media(prefers-reduced-transparency:reduce){[data-im] .card.live{background:#101c30;backdrop-filter:none;-webkit-backdrop-filter:none}[data-im] .card.live:before{background:var(--alert75)}[data-im] .card.live:after{background:var(--calm76)}}
-@media(max-width:719px){
+@media(max-width:559px),(max-width:719px) and (min-height:501px){
  [data-im] main.dashboardWrap{padding-top:0;gap:14px}
  [data-im] body:not(.focusDrive) #driveView:not([hidden]){height:100svh;min-height:480px;max-height:1000px}
  [data-im] nav{background:#0e1828a8;box-shadow:inset 0 0 0 1px #ffffff1f}

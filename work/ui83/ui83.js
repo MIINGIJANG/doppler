@@ -1,7 +1,7 @@
 ;(()=>{
  // 장면을 화면 끝까지 채우는 배치. 주행 화면일 때만 켠다
  const $=id=>document.getElementById(id),root=document.documentElement,view=$('driveView'),card=document.querySelector('.card.live'),put=(o,k,v)=>{if(o[k]!==v)o[k]=v}
- const small=matchMedia('(max-width:719px)'),wide=matchMedia('(min-width:1031px)'),flat=matchMedia('(max-height:500px) and (min-width:560px) and (max-width:1030px) and (orientation:landscape)')
+ const small=matchMedia('(max-width:559px),(max-width:719px) and (min-height:501px)'),wide=matchMedia('(min-width:1031px)'),flat=matchMedia('(max-height:500px) and (min-width:560px) and (max-width:1030px) and (orientation:landscape)')
  const px=(k,v)=>{v=Math.round(v)+'px';if(root.style.getPropertyValue(k)!==v)root.style.setProperty(k,v)}
  function place(){
   const on=!view.hidden&&!document.body.classList.contains('focusDrive')&&(small.matches?'phone':wide.matches?'wide':flat.matches?'flat':'')

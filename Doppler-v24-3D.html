@@ -1108,7 +1108,7 @@ dialog{border-radius:26px}
  #say75{grid-column:1/-1;margin:2px 0 6px}
  .hero:has(#driveView:not([hidden])) .card.live{grid-template:auto auto 1fr auto/1.36fr 1fr}
 }
-@media(max-width:719px){
+@media(max-width:559px),(max-width:719px) and (min-height:501px){
  body{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
  .barWidth{display:flex;height:56px;gap:8px;padding:0 max(12px,env(safe-area-inset-right)) 0 max(12px,env(safe-area-inset-left))}
  .brand span,nav #chooseScenario,nav button .ic{display:none}
@@ -1180,7 +1180,7 @@ dialog{border-radius:26px}
  body:not(.focusDrive) .viewer .lvbar{display:flex}
  .viewer .lvbar .timeline{grid-template-columns:1fr;gap:3px}
 }
-@media(max-width:719px) and (max-height:700px){body:not(.focusDrive) #driveView:not([hidden]){height:clamp(270px,45svh,330px)}}
+@media(max-width:559px) and (max-height:700px),(max-width:719px) and (min-height:501px) and (max-height:700px){body:not(.focusDrive) #driveView:not([hidden]){height:clamp(270px,45svh,330px)}}
 @media(max-height:500px) and (max-width:960px) and (orientation:landscape){.top{position:static}}
 @media(prefers-reduced-motion:no-preference){
  #say75.swap75{animation:say75 .26s var(--ease75)}
@@ -1222,13 +1222,13 @@ dialog{border-radius:26px}
 .axis75 span{position:relative;height:8px;border-radius:9px;background:linear-gradient(90deg,transparent calc(50% - 1px),var(--mute) 0 calc(50% + 1px),transparent 0),var(--fill)}
 .axis75 em{position:absolute;top:50%;left:calc(var(--at75,50)*1%);width:20px;height:20px;margin:-10px;border-radius:50%;background:var(--red);border:4px solid var(--surface,#fff);box-shadow:0 2px 7px #14274540;transition:left .24s var(--ease75),opacity .2s}
 .axis75[data-on=false] em{opacity:0}
-@media(max-width:719px){
+@media(max-width:559px),(max-width:719px) and (min-height:501px){
  /* 창은 손이 닿는 아래에서 올라온다 */
  dialog:not(.drawer):not(#phonePreview){width:100vw;max-width:none;margin:auto 0 0;border-radius:28px 28px 0 0;transform-origin:50% 100%}
  dialog:not(.drawer):not(#phonePreview) .scroller{padding-bottom:calc(22px + env(safe-area-inset-bottom))}
  .detail .scroller{padding-inline:18px}.detail .dialogTop{padding-inline:20px 16px}
 }
-@media(max-width:719px) and (prefers-reduced-motion:no-preference){
+@media(max-width:559px) and (prefers-reduced-motion:no-preference),(max-width:719px) and (min-height:501px) and (prefers-reduced-motion:no-preference){
  dialog[open]:not(.drawer):not(#phonePreview){animation:sheet75 .34s var(--ease75)}
 }
 @keyframes sheet75{from{transform:translateY(60%);opacity:.4}}
@@ -1249,7 +1249,7 @@ dialog{border-radius:26px}
 /* 속도: 어떤 배경에서도 읽히게 같은 유리판 위에 둔다 */
 #hud76{display:none}
 .cameraBar,.view-tools .lens,#hud75{backdrop-filter:blur(14px) saturate(1.3);-webkit-backdrop-filter:blur(14px) saturate(1.3)}
-@media(max-width:719px){
+@media(max-width:559px),(max-width:719px) and (min-height:501px){
  body:not(.focusDrive) #driveView:not([hidden]){height:clamp(320px,calc(100svh - 56px - 92px - 200px),640px)}
  #hud75{right:12px;bottom:38px;height:50px;align-items:center;gap:5px;padding:0 14px;border-radius:16px;background:#0e1828b8;box-shadow:0 6px 18px #0b152733,inset 0 0 0 1px #ffffff24;text-shadow:none}
  #hud75 b{font-size:30px}#hud75 span{font-size:12px;color:#c9d6e8;padding-top:7px}
@@ -1262,7 +1262,7 @@ dialog{border-radius:26px}
  .card.live{padding-top:16px}
  #say75{margin-top:5px}
 }
-@media(max-width:719px) and (max-height:700px){body:not(.focusDrive) #driveView:not([hidden]){height:clamp(250px,calc(100svh - 340px),400px)}}
+@media(max-width:559px) and (max-height:700px),(max-width:719px) and (min-height:501px) and (max-height:700px){body:not(.focusDrive) #driveView:not([hidden]){height:clamp(250px,calc(100svh - 340px),400px)}}
 @media(prefers-reduced-motion:no-preference){
  .hero:has(.live[data-detected=true]:not([data-calm=true])) #driveView[data-from]:after{animation:near76 1.5s ease-in-out infinite}
  @keyframes near76{50%{opacity:.62}}
@@ -1323,7 +1323,7 @@ dialog{border-radius:26px}
  [data-im] .card.live{transition:box-shadow .24s linear}
 }
 @media(prefers-reduced-transparency:reduce){[data-im] .card.live{background:#101c30;backdrop-filter:none;-webkit-backdrop-filter:none}[data-im] .card.live:before{background:var(--alert75)}[data-im] .card.live:after{background:var(--calm76)}}
-@media(max-width:719px){
+@media(max-width:559px),(max-width:719px) and (min-height:501px){
  [data-im] main.dashboardWrap{padding-top:0;gap:14px}
  [data-im] body:not(.focusDrive) #driveView:not([hidden]){height:100svh;min-height:480px;max-height:1000px}
  [data-im] nav{background:#0e1828a8;box-shadow:inset 0 0 0 1px #ffffff1f}
@@ -1404,7 +1404,7 @@ dialog .close svg{width:18px;height:18px}
 #driveReport #bands{height:26px;border-radius:9px;overflow:hidden}
 .chartwrap{min-height:250px}
 #audioView .legend span:before{border-radius:3px}
-@media(max-width:719px){
+@media(max-width:559px),(max-width:719px) and (min-height:501px){
  .chartwrap{min-height:236px;margin:8px 0 8px}
  dialog:not(.drawer):not(#phonePreview) .dialogTop{padding-top:20px;touch-action:none;cursor:grab;position:relative;user-select:none;-webkit-user-select:none}
  dialog:not(.drawer):not(#phonePreview) .dialogTop:before{content:"";position:absolute;top:8px;left:50%;width:38px;height:5px;margin-left:-19px;border-radius:9px;background:var(--line)}
@@ -1419,7 +1419,7 @@ dialog .close svg{width:18px;height:18px}
  [data-im] .hero:has(#driveView:not([hidden])) .card.live{height:calc(100svh - 62px)!important;min-height:0!important;overflow:hidden}
 }
 </style><style>/* 개발판 89 · 출발 전에는 할 일 하나만 크게 */
-@media(max-width:719px){
+@media(max-width:559px),(max-width:719px) and (min-height:501px){
  [data-im=phone] .lvbar.idle{grid-template-columns:none}
  [data-im=phone] .lvbar.idle :is(#rewind,.timeline){display:none}
  [data-im=phone] .lvbar.idle #play{flex:1;width:auto;min-height:52px;font-size:17px;letter-spacing:-.01em}
@@ -1455,7 +1455,7 @@ dialog .close svg{width:18px;height:18px}
 .replayBar #reviewPlay{min-width:84px;font-size:15px;font-weight:700}
 .replayBar :is(#reportAgain,#reviewExit){padding:0 12px;border:0;background:color-mix(in srgb,var(--ink) 8%,transparent);color:var(--ink);font-size:13.5px;font-weight:650;white-space:nowrap}
 .replayBar #reportAgain{margin-left:auto}
-@media(max-width:719px){.replayBar .rates button{min-width:38px;padding:0 6px}.replayBar .scrubRow{gap:7px}.replayBar #reviewPlay{min-width:74px;padding:0 10px}.replayBar :is(#reportAgain,#reviewExit){padding:0 10px;font-size:13px}}
+@media(max-width:559px),(max-width:719px) and (min-height:501px){.replayBar .rates button{min-width:38px;padding:0 6px}.replayBar .scrubRow{gap:7px}.replayBar #reviewPlay{min-width:74px;padding:0 10px}.replayBar :is(#reportAgain,#reviewExit){padding:0 10px;font-size:13px}}
 </style><style>.scene.warm96 #view3d{visibility:hidden}
 .scene.warm96,.scene:has(#view3d:not(.road-ready)){background:linear-gradient(180deg,#b9cbe0 0,#dfe6ee 42%,#c9ced4 43%,#b4b9c0 100%)!important;animation:none!important}
 [data-appearance=dark] .scene.warm96,[data-appearance=dark] .scene:has(#view3d:not(.road-ready)){background:linear-gradient(180deg,#0d1524 0,#1d2940 42%,#1a2130 43%,#11161f 100%)!important}
@@ -1472,6 +1472,12 @@ dialog .close svg{width:18px;height:18px}
  [data-im=phone]:not(:has([data-s=over][aria-pressed=true])) .card.live #detailOpen{grid-area:1/2;justify-self:end;align-self:center;width:auto;min-height:44px;margin:-11px -8px -11px 0;padding:0 6px;border:0}
  [data-im=phone]:not(:has([data-s=over][aria-pressed=true])) .card.live #detailOpen #sub{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 }
+</style><style>/* 개발판 101 · 주소창이 보이는 가로 화면: 방향 원이 아래 글자와 겹치지 않게 줄인다 */
+@media(max-height:374px) and (min-width:560px) and (max-width:1030px) and (orientation:landscape){
+ [data-im=flat] .hero .card.live .dial{height:calc(100svh - 236px)!important;min-height:0!important;align-self:center}
+ [data-im=flat] .hero .card.live .dial svg{height:100%!important;width:auto!important;max-width:100%;margin:0 auto;display:block}
+}
+[data-im=flat] body:not(.focusDrive) #roadPicker{display:flex}
 </style></head>
 <body>
 <header class="top">
@@ -6089,7 +6095,7 @@ review=(()=>{
 ;(()=>{
  // 장면을 화면 끝까지 채우는 배치. 주행 화면일 때만 켠다
  const $=id=>document.getElementById(id),root=document.documentElement,view=$('driveView'),card=document.querySelector('.card.live'),put=(o,k,v)=>{if(o[k]!==v)o[k]=v}
- const small=matchMedia('(max-width:719px)'),wide=matchMedia('(min-width:1031px)'),flat=matchMedia('(max-height:500px) and (min-width:560px) and (max-width:1030px) and (orientation:landscape)')
+ const small=matchMedia('(max-width:559px),(max-width:719px) and (min-height:501px)'),wide=matchMedia('(min-width:1031px)'),flat=matchMedia('(max-height:500px) and (min-width:560px) and (max-width:1030px) and (orientation:landscape)')
  const px=(k,v)=>{v=Math.round(v)+'px';if(root.style.getPropertyValue(k)!==v)root.style.setProperty(k,v)}
  function place(){
   const on=!view.hidden&&!document.body.classList.contains('focusDrive')&&(small.matches?'phone':wide.matches?'wide':flat.matches?'flat':'')
@@ -6140,7 +6146,7 @@ review=(()=>{
 })()
 
 ;(()=>{
- const $=id=>document.getElementById(id),small=matchMedia('(max-width:719px)'),still=matchMedia('(prefers-reduced-motion:reduce)'),ease='cubic-bezier(.22,1,.36,1)'
+ const $=id=>document.getElementById(id),small=matchMedia('(max-width:559px),(max-width:719px) and (min-height:501px)'),still=matchMedia('(prefers-reduced-motion:reduce)'),ease='cubic-bezier(.22,1,.36,1)'
  // 아래에서 올라온 창은 손가락으로 끌어내려 닫는다. 손을 뗀 속도를 이어받고, 덜 끌었으면 제자리로 돌아온다
  for(const id of ['pickRoute','driveReport','inspector']){
   const d=$(id),top=d.querySelector('.dialogTop'),shut=HTMLDialogElement.prototype.close;let leaving=null,grab=null,y=0
@@ -6196,6 +6202,14 @@ review=(()=>{
 // 개발판 100: 화면이 낮은 휴대폰에서는 장면을 조금 더 올려 내 차 뒤의 방향 화살표 자리를 남긴다
 {const lift=globalThis.sceneLift76
  globalThis.sceneLift76=()=>{const y=lift?.()??0;return document.documentElement.dataset.im==='phone'&&innerHeight<=760&&!document.body.classList.contains('focusDrive')?Math.round(y*1.2):y}}
+
+// 개발판 101: 가로 화면의 뒤쪽 거울은 상황 단추와 크게 보기 단추 사이에 놓는다
+{const slot=globalThis.mirrorSlot76
+ globalThis.mirrorSlot76=()=>{
+  if(document.documentElement.dataset.im!=='flat')return slot()
+  const v=document.getElementById('driveView').getBoundingClientRect(),a=document.getElementById('roadPicker').getBoundingClientRect(),b=document.getElementById('focusView').getBoundingClientRect()
+  if(!v.width||!b.width)return slot()
+  const left=(a.width?a.right:v.left)-v.left+8,right=b.left-v.left-8;return right-left>=128?{left,right,top:b.top-v.top,row:b.height}:null}}
 </script>
 <script type=module>
 const blob=s=>URL.createObjectURL(new Blob([s],{type:'text/javascript'})),decode=s=>new TextDecoder().decode(Uint8Array.from(atob(s),c=>c.charCodeAt(0)))

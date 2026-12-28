@@ -979,4 +979,7 @@ s=_wet99(s)
 _sys.path.insert(0,str(r.parent.joinpath("fit100").resolve()))
 from fit100 import apply as _fit100
 s=_fit100(s)
+_sys.path.insert(0,str(r.parent.joinpath("flat101").resolve()))
+from flat101 import apply as _flat101
+s=_flat101(s)
 (r/'v26.html').write_text(s)

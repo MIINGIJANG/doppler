@@ -1,5 +1,5 @@
 ;(()=>{
- const $=id=>document.getElementById(id),small=matchMedia('(max-width:719px)'),still=matchMedia('(prefers-reduced-motion:reduce)'),ease='cubic-bezier(.22,1,.36,1)'
+ const $=id=>document.getElementById(id),small=matchMedia('(max-width:559px),(max-width:719px) and (min-height:501px)'),still=matchMedia('(prefers-reduced-motion:reduce)'),ease='cubic-bezier(.22,1,.36,1)'
  // 아래에서 올라온 창은 손가락으로 끌어내려 닫는다. 손을 뗀 속도를 이어받고, 덜 끌었으면 제자리로 돌아온다
  for(const id of ['pickRoute','driveReport','inspector']){
   const d=$(id),top=d.querySelector('.dialogTop'),shut=HTMLDialogElement.prototype.close;let leaving=null,grab=null,y=0

@@ -11,7 +11,7 @@
 
 ## 2026-12-27 개발 브랜치
 
-[인수인계와 빌드 방법](CLAUDE.md) · [주행 화면](work/qa80/drive.jpg) · [통합 검사](work/qa73/verify.sh)
+[인수인계와 빌드 방법](CLAUDE.md) · [주행 화면](work/qa100/drive.jpg) · [통합 검사](work/qa73/verify.sh)
 
 배경을 대구 거리로 바꿨어요. 히말라야시다가 늘어선 큰길, 층마다 간판이 달린 상가, 길 위를 지나는 모노레일, 분지를 두른 산이 있고, 밤에는 젖은 길에 가게 불빛이 비쳐요.
 
@@ -23,7 +23,7 @@
 
 차량 8종과 건물, 나무, 가로 시설을 Blender로 새로 만들고 하늘과 빛을 바꿨어요. 휴대폰 첫 화면에서 도로 장면, 감지 결과, 재생 버튼이 함께 보이도록 화면을 다시 짰어요.
 
-<img src="work/qa80/start.jpg" width="240"> <img src="work/qa80/drive.jpg" width="240"> <img src="work/qa80/dark.jpg" width="240">
+<img src="work/qa100/start.jpg" width="240"> <img src="work/qa100/drive.jpg" width="240"> <img src="work/qa100/dark.jpg" width="240">
 
 카메라와 터널 조명, 내비게이션, 교통 흐름, 구급차 양보, 경고 재확인도 함께 업데이트했어요.
 
