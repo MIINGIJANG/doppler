@@ -988,4 +988,10 @@ s=_level102(s)
 _sys.path.insert(0,str(r.parent.joinpath("dusk103").resolve()))
 from dusk103 import apply as _dusk103
 s=_dusk103(s)
+_sys.path.insert(0,str(r.parent.joinpath("load104").resolve()))
+from load104 import apply as _load104,pack as _pack104
+s=_load104(s)
+# 검사용: 큰 자료를 떼어 내기 전의 글. 3D 코드를 통째로 돌려 보는 검사가 읽는다
+(r/'plain.html').write_text(s)
+s=_pack104(s)
 (r/'v26.html').write_text(s)

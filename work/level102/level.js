@@ -54,7 +54,7 @@ const level102=(()=>{
  // 단계에서만 쓰는 그림(sky102): 1단계 이상을 처음 켤 때 비로소 푼다. LEVEL 0만 쓰면 읽지 않는다
  const pictures=new Map()
  tool.picture=(name,set={})=>{const t=new T.Texture();t.colorSpace=T.SRGBColorSpace;t.generateMipmaps=false;t.minFilter=T.LinearFilter;Object.assign(t,set);pictures.set(name,t);return t}
- const load=()=>typeof Image!=='function'?Promise.resolve():Promise.all([...pictures].filter(q=>!q[1].image).map(async([k,t])=>{const i=new Image();i.src=sky102[k];await i.decode();t.image=i;t.needsUpdate=true})).catch(e=>console.error(e))
+ const load=()=>typeof Image!=='function'?Promise.resolve():Promise.all([...pictures].filter(q=>!q[1].image).map(async([k,t])=>{t.image=await open104(k,sky102[k]);t.needsUpdate=true})).catch(e=>console.error(e))
  // 작은 그림판: 화면의 1/k 크기. 효과는 대개 절반이나 4분의 1로 구한 뒤 매끈하게 키워 얹는다
  tool.sheet=(k=1,o={})=>{const t=half({depthBuffer:false,...o});t.fit=(w,h)=>{fit(t,Math.max(8,Math.ceil(w/k)),Math.max(8,Math.ceil(h/k)));return t};return t}
  const each=(n,f)=>{for(const p of slots[n])f(p)}
@@ -66,12 +66,17 @@ const level102=(()=>{
   now=n;for(const f of lit)f(n);globalThis.refreshDrive?.()
  }
  // 처음 켤 때 한 번: 9단계까지의 프로그램을 뒤에서 만들게 시키고, 다 될 때까지는 지금 화면을 그대로 둔다
+ // 오래 걸리는 계산은 단계가 잘게 나눈 일(early)로 내놓는다. 화면이 멈추지 않게 먼저 조금씩 끝내 둔다
  const prepare=()=>{
   if(rich.job)return
+  const chores=slots.flat().flatMap(p=>p.early?.()??[]),next=()=>{const s=performance.now();while(chores.length&&performance.now()-s<8)chores.shift()();if(chores.length)rich.job=setTimeout(next,16);else build()}
+  rich.job=setTimeout(next,16)
+ }
+ const build=()=>{
   const back=r.getRenderTarget(),like=half({samples:4}),at=now
   for(let k=now+1;k<=9;k++)each(k,p=>p.on?.(tool));if(last)for(let k=1;k<=9;k++)each(k,p=>p.frame?.(tool,last))
   dress(true);r.setRenderTarget(like)
-  try{r.compile(scene,cam);if(passes.length){const s=new T.Scene();for(const m of passes)s.add(new T.Mesh(new T.PlaneGeometry(),m));r.compile(s,cam)}}catch(e){console.error(e);rich.broken=true}
+  try{r.compile(scene,cam);if(dark104){const L=[];scene.traverse(o=>L.push(o));dark104(L,cam)}if(passes.length){const s=new T.Scene();for(const m of passes)s.add(new T.Mesh(new T.PlaneGeometry(),m));r.compile(s,cam)}}catch(e){console.error(e);rich.broken=true}
   r.setRenderTarget(back);like.dispose();dress(false);for(let k=9;k>at;k--)each(k,p=>p.off?.(tool))
   let here=false;load().then(()=>{here=true})
   const began=performance.now(),look=()=>{if(performance.now()-began<20000&&(!here||r.info.programs.some(p=>!p.isReady())))return;clearInterval(rich.job);rich.job=0;if(rich.broken){want=0;for(const f of lit)f(0);return}rich.ready=true;turn(want)}

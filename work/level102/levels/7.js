@@ -77,6 +77,7 @@
     if(hair7<.5){vec3 w7=vec3(body82.x,body82.y,deep7)*vec3(9.,13.,9.)+who82*31.;w7+=.9*sin(w7.yzx*1.3+1.);float f=sin(w7.y+w7.x*1.4+sin(w7.z*1.7)*1.2)*.6+sin(w7.y*2.3-w7.x*1.9+w7.z)*.4;f=f*.5+.5;diffuseColor.rgb*=mix(.80,1.14,f*f);diffuseColor.rgb+=vec3(.010,.010,.012)*(1.-smoothstep(.0,.05,dark));}}
    #include <lights_lambert_fragment>`)})
  level102.add(7,{
+  early:()=>[...new Set([1,2,4].flatMap(M=>LOTS79[M]))].map(name=>()=>spots(name)),
   on(){if(!made)make();group7.visible=true;seen7='';for(const b of leafy())extra(b).visible=true},
   off(){group7.visible=false;for(const q of lush.values())q.visible=false},
   frame(){

@@ -2,7 +2,8 @@ globalThis.matchMedia=()=>({matches:true})
 globalThis.frames=[]
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
-const html=fs.readFileSync(process.argv[2],'utf8'),src=html.split('<script>\n{')[1].split('</script>')[0];
+// 배포 파일은 큰 자료를 코드 뒤로 떼어 놓았다(개발판 104). 3D 코드를 돌려 보려면 build.py가 함께 만드는 떼기 전의 글을 읽는다
+const given=fs.readFileSync(process.argv[2],'utf8'),html=given.includes('data104.put(')?fs.readFileSync(new URL('../v26/plain.html',import.meta.url),'utf8'):given,src=html.split('<script>\n{')[1].split('</script>')[0];
 new Function('{'+src);
 const script=html.split('<script type=module>')[1].split('</script>')[0];
 const gradient=()=>({addColorStop(){}});
