@@ -970,4 +970,7 @@ s=_load96(s)
 _sys.path.insert(0,str(r.parent.joinpath("cross97").resolve()))
 from cross97 import apply as _cross97
 s=_cross97(s)
+_sys.path.insert(0,str(r.parent.joinpath("shade98").resolve()))
+from shade98 import apply as _shade98
+s=_shade98(s)
 (r/'v26.html').write_text(s)
