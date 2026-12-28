@@ -967,4 +967,7 @@ s=_replay95(s)
 _sys.path.insert(0,str(r.parent.joinpath("load96").resolve()))
 from load96 import apply as _load96
 s=_load96(s)
+_sys.path.insert(0,str(r.parent.joinpath("cross97").resolve()))
+from cross97 import apply as _cross97
+s=_cross97(s)
 (r/'v26.html').write_text(s)
