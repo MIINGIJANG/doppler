@@ -3,6 +3,9 @@
 // 원본에는 그림 시계가 없으므로, 이 도구가 브라우저의 시계와 소리 장치의 시각을 밖에서 붙잡아 같은 순간까지 달리게 한다.
 import fs from 'node:fs';import os from 'node:os';import path from 'node:path';import zlib from 'node:zlib';import {openPage,shoot,shown,GAME} from '../../screenshot.mjs'
 const [,,old,...names]=process.argv,scale=Number(process.env.SCALE||1),out=process.env.OUT
+// 105부터는 감지 판단과 환경음이 달라 결과 카드의 글과 경고 빛이 원본과 다르다. 거리 그림만 견주려고, 임시 사본에서 감지를 104의 것으로 되돌리고 환경음을 끈다
+let made;const now=()=>made??=(()=>{let s=fs.readFileSync(GAME,'utf8');const i=s.indexOf('    if (this.ridges) { if (confirm105(this, t,'),k='    else if (!this.detected && this.onT >= 1) this.detected = true;',j=s.indexOf(k,i),q='S={auto:1,alert:1,ear:1';if(i<0||j<0||s.split(q).length!==2)throw Error('105의 감지 자리를 찾지 못했어요')
+ s=s.slice(0,i)+'    if (!this.detected && (this.onT >= 1 || this.ridgeT>=.29)) this.detected = true;'+s.slice(j+k.length);const f=path.join(os.tmpdir(),`doppler-ear104-${process.pid}.html`);fs.writeFileSync(f,s.replace(q,'S={auto:0,alert:0,ear:0'));process.on('exit',()=>fs.rmSync(f,{force:true}));return f})()
 const all={
  첫화면:{at:0},기본:{},뒤에서:{scene:'pass',at:28.5},교차로:{scene:'crossL',at:8.5},고가도로:{scene:'over',at:9.5},터널:{scene:'pass',at:10.5,env:'tunnel'},
  비:{scene:'oncoming',at:5.5,weather:'rain'},PC:{at:6.5,size:[1280,720]},가로:{at:4.5,size:[844,390]},차량시점:{at:5.5,cam:'clay'},광역:{at:5.5,cam:'wide'},주소창:{at:7.5,size:[390,664],dark:true}}
@@ -47,7 +50,7 @@ async function one(name){
  const f=path.join(fs.mkdtempSync(path.join(os.tmpdir(),'doppler-old-')),'old.html'),mark='globalThis.refreshDrive?.()\n}catch(e)',src=fs.readFileSync(old,'utf8');if(src.split(mark).length!==2)throw Error('원본에서 끼울 자리를 찾지 못했어요')
  fs.writeFileSync(f,src.replace(mark,()=>'globalThis.HOOK=mirror80;{const f=r.render;r.render=(...a)=>{if(!V.quiet)return f.apply(r,a)}}\n'+mark))
  const job=async(opt,go)=>{const page=await openPage({...box,...opt});try{return await go(page)}finally{await page.close()}}
- const [a,b]=await Promise.all([job({file:f,init:`(${held})()`},p=>original(p,o)),job({file:GAME,init:'globalThis.HOLD102=true'},p=>shoot(p,o).then(r=>r.png))])
+ const [a,b]=await Promise.all([job({file:f,init:`(${held})()`},p=>original(p,o)),job({file:now(),init:'globalThis.HOLD102=true'},p=>shoot(p,o).then(r=>r.png))])
  fs.rmSync(path.dirname(f),{recursive:true});if(out){fs.writeFileSync(path.join(out,name+'-원본.png'),a);fs.writeFileSync(path.join(out,name+'-LEVEL0.png'),b)}
  const d=differ(a,b);console.log(name,'다른 화소',d.n,'/',d.total,d.n?'가장 큰 차이 '+d.most+' 자리 '+d.box:'');return d.n}
 if(process.argv[1]?.endsWith('compare.mjs')){let bad=0;for(const n of names.length?names:Object.keys(all))bad+=await one(n)>0;process.exitCode=bad?1:0}

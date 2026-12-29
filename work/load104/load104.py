@@ -61,6 +61,8 @@ def pack(s):
     for k in [k for k in first if k in pics]+[k for k in pics if k not in first]:
         u=pics[k];n=u.index(',')+1;head[k]=u[:n]+'@';data[k]=u[n:]
     s=s[:i]+json.dumps(head,separators=(',',':'))+s[j:]
+    # 개발판 105의 소리 묶음은 출발할 때 처음 쓰므로 그림 뒤에
+    m=re.search(r"const data105=\(\)=>'([A-Za-z0-9+/=]+)'",s);assert m;data['sound']=m[1];s=s[:m.start()]+"const data105=()=>data104.take('sound')"+s[m.end():]
     # 단계용 하늘 그림은 첫 그림에 쓰지 않으므로 맨 뒤에
     i=s.index('const sky102={')+13;j=s.index('}\n',i)+1;head={}
     for k,t,v in re.findall(r'(\w+):"(data:image/\w+;base64,)([A-Za-z0-9+/=]+)"',s[i:j]):assert k not in data;head[k]=t+'@';data[k]=v
@@ -70,6 +72,6 @@ def pack(s):
     for k,v in data.items():
         sent+=len(v);block[k]=f'<script type="text/plain">{v}</script><script>data104.put({json.dumps(k)},{sent/total:.3f})</script>\n'
     a='<script type=module>\n';assert s.count(a)==1
-    s=s.replace(a,'<script>\n'+T('data.js')+'</script>\n'+block.pop('three')+'<script type=module async>\nconst inflate104=(src,raw)=>{\n'+inflate+' return raw}\n'+T('unzip.js')+f"const kit104=data104.take('kit').then(s=>unzip104(s,{size}));kit104.catch(()=>{{}})\n")
+    s=s.replace(a,'<script>\n'+T('data.js')+'</script>\n'+block.pop('three')+'<script type=module async>\nconst inflate104=(src,raw)=>{\n'+inflate+' return raw}\n'+T('unzip.js')+f"globalThis.unzip104=unzip104\nconst kit104=data104.take('kit').then(s=>unzip104(s,{size}));kit104.catch(()=>{{}})\n")
     a='</script></body>\n</html>';assert s.count(a)==1,s[-60:]
     return s.replace(a,'</script>\n'+''.join(block.values())+'</body>\n</html>')

@@ -1,0 +1,23 @@
+#list105{margin-top:14px;border-top:1px solid var(--line)}
+#list105 details,#list105>.row105{border-bottom:1px solid var(--line)}
+#list105 summary{display:flex;justify-content:space-between;align-items:center;min-height:46px;cursor:pointer;font-size:14px;font-weight:620;list-style:none}
+#list105 summary::-webkit-details-marker{display:none}
+#list105 summary small{display:flex;align-items:center;font-size:12.5px;font-weight:560;color:var(--sub)}
+#list105 summary small:after{content:"";display:inline-block;width:7px;height:7px;margin:0 3px 2px 9px;border:solid;border-width:0 1.7px 1.7px 0;transform:rotate(45deg);transition:transform .2s}
+#list105 details[open] summary small:after{transform:rotate(225deg) translate(-2px,-2px)}
+#list105 details[open]{padding-bottom:6px}
+.row105{display:grid;grid-template-columns:minmax(0,1fr) 104px 42px;gap:12px;align-items:center}
+.row105 button{justify-content:space-between;min-height:44px;gap:10px;font-size:13.5px;text-align:left;color:var(--ink);min-width:0}
+.row105 output{font-size:12.5px;color:var(--sub);text-align:right;font-variant-numeric:tabular-nums}
+.row105 input{-webkit-appearance:none;appearance:none;width:100%;height:30px;margin:0;background:none;cursor:pointer;touch-action:pan-y}
+.row105 input::-webkit-slider-runnable-track{height:4px;border-radius:4px;background:linear-gradient(90deg,var(--blue) var(--at105),var(--line) 0)}
+.row105 input::-moz-range-track{height:4px;border-radius:4px;background:linear-gradient(90deg,var(--blue) var(--at105),var(--line) 0)}
+.row105 input::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;margin-top:-7px;border-radius:50%;background:#fff;box-shadow:0 1px 4px #14294850,0 0 0 1px #1429481a}
+.row105 input::-moz-range-thumb{border:0;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 4px #14294850,0 0 0 1px #1429481a}
+.row105 input:focus-visible{outline:3px solid #528eff;outline-offset:1px;border-radius:8px}
+.row105.off105 :is(input,output){opacity:.45}
+.trial105 .lab{margin:0}.trial105{display:grid;grid-template-columns:1fr auto;align-items:center}.trial105 :is(.help,#found105){grid-column:1/-1}
+#found105 p{display:flex;justify-content:space-between;gap:12px;margin:0;padding:7px 0;border-top:1px solid var(--line);font-size:13px;color:var(--sub)}
+#found105 p:first-child{border:0;padding-top:12px;color:var(--ink);font-weight:620}
+#found105 b{font-weight:600}#found105 .bad105 b{color:var(--red)}
+[data-appearance=dark] .row105 [aria-pressed=true] .switch{background:#2262d5}

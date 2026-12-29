@@ -12,7 +12,8 @@ const maps=fs.readdirSync(new URL('maps/',import.meta.url)).filter(f=>/jpg|webp/
 assert.deepEqual(maps,['day.jpg','dusk.jpg','lane.jpg','leaf.webp','road.jpg','road_n.jpg','walk.jpg','walk_n.jpg','wall.jpg','wall_n.jpg'])
 for(const f of maps)assert(html.includes(fs.readFileSync(new URL('maps/'+f,import.meta.url)).toString('base64')),f+' is not the packed one')
 assert(!/src=["']https?:|fetch\(["']https?:|\.src=["']https?:/.test(html),'pictures and code must not load from the network')
-assert(html.length<13_000_000,'page too heavy '+html.length)
+// 무게는 실제로 배포하는 파일로 잰다. 104부터 이 검사가 받는 plain.html은 압축해 떼어 내기 전의 글이라 더 크다
+const ship=fs.readFileSync(new URL('../../Doppler-v24-3D.html',import.meta.url)).length;assert(ship<13_000_000,'page too heavy '+ship)
 const drawing=['maps.js','world.js','car.js','street.js','road.js','pane.js','leaf.js','light.js','finish.js'].map(read).join('\n')
 assert(!/truth|estimate|detected|confidence|liveDir|emergency/.test(drawing),'drawing code must not read detection or simulated positions')
 

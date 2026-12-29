@@ -14,8 +14,9 @@ assert.equal(get('kit').data,kit);assert.equal(zlib.inflateRawSync(raw(kit)).len
 const at=plain.indexOf('src77={'),pics=Object.fromEntries([...plain.slice(at,plain.indexOf('}\nfor(const [k,o]',at)).matchAll(/"?(\w+)"?:"(data:image\/\w+;base64,)([A-Za-z0-9+/=]+)"/g)].map(m=>[m[1],[m[2],m[3]]]))
 const list=JSON.parse(/src77=(\{[^}]*\})/.exec(h.slice(code))[1]);assert.deepEqual(Object.keys(list).sort(),Object.keys(pics).sort());
 const at2=plain.indexOf('const sky102={'),sky=Object.fromEntries([...plain.slice(at2,plain.indexOf('}\n',at2)).matchAll(/(\w+):"(data:image\/\w+;base64,)([A-Za-z0-9+/=]+)"/g)].map(m=>[m[1],[m[2],m[3]]])),list2=JSON.parse(/const sky102=(\{[^}]*\})/.exec(h.slice(code))[1])
-assert.deepEqual(Object.keys(list2).sort(),Object.keys(sky).sort());assert.equal(blocks.length,Object.keys(pics).length+Object.keys(sky).length+2);assert(blocks.slice(-Object.keys(sky).length).every(b=>sky[b.name]),'단계용 하늘은 맨 뒤')
+assert.deepEqual(Object.keys(list2).sort(),Object.keys(sky).sort());assert.equal(blocks.length,Object.keys(pics).length+Object.keys(sky).length+3);assert(blocks.slice(-Object.keys(sky).length).every(b=>sky[b.name]),'단계용 하늘은 맨 뒤')
 for(const [k,[type,data]] of Object.entries({...pics,...sky})){assert.equal({...list,...list2}[k],type+'@',k);assert.equal(get(k).data,data,k)}
+{const m=/const data105=\(\)=>'([A-Za-z0-9+/=]+)'/.exec(plain);assert.equal(get('sound').data,m[1],'소리 묶음');assert(h.includes("const data105=()=>data104.take('sound')")&&h.includes('globalThis.unzip104=unzip104\n'))}
 // 2. three: 원본과 같은 판에서 나왔고, 내보내는 이름과 셰이더 글이 모두 같다
 const meta=JSON.parse(d('three.json')),min=zlib.inflateRawSync(raw(get('three').data));assert.equal(min.length,meta.size);assert(h.includes(`await data104.take('three'),${meta.size})`))
 const from=[...plain.slice(plain.indexOf('<script type=module>')).matchAll(/decode\('([A-Za-z0-9+/=]+)'\)/g)].map(m=>raw(m[1]));assert.deepEqual(from.map(sha),meta.from)
@@ -25,7 +26,7 @@ assert.deepEqual(Object.keys(B).sort(),Object.keys(A).sort());assert.equal(B.REV
 const cut=(s,a,b,put='')=>{const i=s.indexOf(a),j=s.indexOf(b,i);assert(i>=0&&j>=0,a.slice(0,60));return s.slice(0,i)+put+s.slice(j)}
 let x=h,y=plain;for(const b of blocks)x=x.replace(`<script type="text/plain">${b.data}</script><script>data104.put("${b.name}",${b.part.toFixed(3)})</script>\n`,()=>'')
 x=x.replace('</script>\n</body>','</script></body>');x=x.replace('<script>\n'+d('data.js')+'</script>\n',()=>'');x=cut(x,'<script type=module async>\nconst inflate104','const blob=s=>','<script type=module>\n').replace("const T=await import(blob(new TextDecoder().decode(await unzip104(await data104.take('three'),"+meta.size+'))))','#three').replace(JSON.stringify(list),'#pics').replace(JSON.stringify(list2),'#sky').replace('const raw104=await kit104\n','').replace(',raw=raw104','#kit')
-y=cut(y,"const core=blob(decode('",'\nT.ColorManagement','#three');y=cut(y,'src77={','\nfor(const [k,o] of Object.entries({day:','src77=#pics');y=cut(y,'const sky102={','\n','const sky102=#sky');y=cut(y,",src=Uint8Array.from(atob('",'\n // RFC 1951','#kit');y=cut(y,' // RFC 1951',' const lin=new Float32Array(256)')
+y=cut(y,"const core=blob(decode('",'\nT.ColorManagement','#three');y=cut(y,'src77={','\nfor(const [k,o] of Object.entries({day:','src77=#pics');y=cut(y,'const sky102={','\n','const sky102=#sky');y=cut(y,"const data105=()=>'",'\n// ---- 개발판 105: 주행 소리 켜고',"const data105=()=>data104.take('sound')");y=cut(y,",src=Uint8Array.from(atob('",'\n // RFC 1951','#kit');y=cut(y,' // RFC 1951',' const lin=new Float32Array(256)')
 assert.equal(x.length,y.length);assert(x===y,'코드가 다르다')
 // 4. 옛 브라우저용 풀기가 브라우저의 것과 같은 값을 낸다
 const old=new Function('src','raw',h.slice(h.indexOf('const inflate104=(src,raw)=>{')+29,h.indexOf(' return raw}\n'))+';return raw');assert.equal(sha(old(raw(kit),new Uint8Array(size))),sha(zlib.inflateRawSync(raw(kit))))
